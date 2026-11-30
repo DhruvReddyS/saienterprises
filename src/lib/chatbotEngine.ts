@@ -349,6 +349,37 @@ const useCaseMap: Array<{ keywords: string[]; categorySlug: string; search: stri
   },
 ];
 
+/* One machine, with the machines that complete its line and one alternative. */
+const machineReply = (top: SearchableMachine, state: ChatbotSessionState): ChatbotReply => {
+  const companions = getWorkflowDependencies(top, indexedMachines);
+  const related = alternativesTo(top, 3).filter((machine) => !companions.some((item) => item.id === machine.id));
+  return {
+    text: `${top.description}${top.features?.length ? `\n\n**Highlights:** ${top.features.slice(0, 3).join(' · ')}` : ''}${top.sizes?.length ? `\n**Sizes:** ${top.sizes.slice(0, 4).join(', ')}` : ''}`,
+    cards: [
+      toMachineCard(top, 'Best match'),
+      ...companions.slice(0, 2).map((machine) => toMachineCard(machine, 'Completes the line')),
+      ...related.slice(0, 1).map((machine) => toMachineCard(machine, 'Alternative')),
+    ],
+    suggestions: [{ label: 'What else do I need with it?' }, { label: 'Show similar machines' }],
+    state: { ...state, lastMachineId: top.id, lastCategorySlug: top.categorySlug },
+  };
+};
+
+/* The machine a question is about, if it names one: an exact name inside the
+   question wins, otherwise search whatever is left once the question words go. */
+const QUESTION_WORDS = new Set(['what', 'else', 'do', 'i', 'need', 'with', 'it', 'goes', 'go', 'pair', 'pairs', 'complete', 'line', 'workflow', 'a', 'an', 'the', 'for', 'this', 'that', 'before', 'after', 'my', 'dependencies', 'should', 'buy', 'along', 'machine']);
+const namedMachine = (normalized: string) => {
+  const padded = ` ${normalized} `;
+  const exact = productionMachines
+    .filter((machine) => padded.includes(` ${normalize(machine.name)} `))
+    .sort((a, b) => b.name.length - a.name.length)[0];
+  if (exact) return exact;
+  const rest = normalized.split(' ').filter((word) => !QUESTION_WORDS.has(word)).join(' ');
+  if (!rest) return undefined;
+  const found = searchMachines(rest, productionMachines, 1)[0];
+  return found && found.score >= 60 ? found.machine : undefined;
+};
+
 /* ── Main entry ──────────────────────────────────────────────────────── */
 
 const GREETINGS = ['hi', 'hello', 'hey', 'hii', 'namaste', 'good morning', 'good afternoon', 'good evening', 'yo'];
@@ -361,6 +392,11 @@ export const getChatbotReply = (query: string, state: ChatbotSessionState = {}):
   if (!normalized) {
     return { text: 'Ask by machine name, what you produce, a size, or a brand.', state };
   }
+
+  /* An exact machine name (typed in full or picked from type-ahead) always
+     opens that machine, even mid-wizard. */
+  const exact = indexedMachines.find((machine) => normalize(machine.name) === normalized);
+  if (exact) return machineReply(exact, base('machine'));
 
   /* Guided advisor in progress: feed the answer in, unless the person has
      clearly moved on to something else. */
@@ -489,7 +525,18 @@ export const getChatbotReply = (query: string, state: ChatbotSessionState = {}):
   }
 
   const lastMachine = machineById(state.lastMachineId);
-  if (lastMachine && hasAny(normalized, ['what else', 'complete line', 'pair with', 'goes with', 'workflow', 'dependencies', 'before this', 'after this'])) {
+  const asksForLine = hasAny(normalized, ['what else', 'complete line', 'pair with', 'goes with', 'go with', 'workflow', 'dependencies', 'before this', 'after this']);
+  /* "What goes with an HPM cutter?" names its subject; otherwise use the last machine discussed. */
+  const lineSubject = asksForLine ? (namedMachine(normalized) ?? lastMachine) : undefined;
+  if (asksForLine && !lineSubject) {
+    return {
+      text: 'Which machine are you planning around? Name it, or pick one and I’ll map what goes before and after it.',
+      suggestions: [{ label: 'What goes with an HPM cutter?' }, { label: 'What goes with a perfect binder?' }, { label: 'Find my machine' }],
+      state: base(),
+    };
+  }
+  if (lineSubject && asksForLine) {
+    const lastMachine = lineSubject;
     const companions = getWorkflowDependencies(lastMachine, indexedMachines);
     return {
       text: companions.length
@@ -529,24 +576,11 @@ export const getChatbotReply = (query: string, state: ChatbotSessionState = {}):
 
   /* A specific machine named: show it with what goes around it. */
   if (matches[0] && matches[0].score > 105 && !(useCase && matches[0].score < 140)) {
-    const top = matches[0].machine;
-    const companions = getWorkflowDependencies(top, indexedMachines);
-    const related = alternativesTo(top, 3)
-      .filter((machine) => !companions.some((item) => item.id === machine.id));
-    return {
-      text: `${top.description}${top.features?.length ? `\n\n**Highlights:** ${top.features.slice(0, 3).join(' · ')}` : ''}${top.sizes?.length ? `\n**Sizes:** ${top.sizes.slice(0, 4).join(', ')}` : ''}`,
-      cards: [
-        toMachineCard(top, 'Best match'),
-        ...companions.slice(0, 2).map((machine) => toMachineCard(machine, 'Completes the line')),
-        ...related.slice(0, 1).map((machine) => toMachineCard(machine, 'Alternative')),
-      ],
-      suggestions: [{ label: 'What else do I need with it?' }, { label: 'Show similar machines' }],
-      state: { ...base('machine'), lastMachineId: top.id, lastCategorySlug: top.categorySlug },
-    };
+    return machineReply(matches[0].machine, base('machine'));
   }
 
   if (useCase) {
-    const picks = searchMachines(useCase.search, indexedMachines, 3).map((item) => item.machine);
+    const picks = searchMachines(useCase.search, productionMachines, 3).map((item) => item.machine);
     return {
       text: useCase.reply,
       cards: picks.map((machine, index) => toMachineCard(machine, index === 0 ? 'Start here' : undefined)),
@@ -581,4 +615,13 @@ export const getChatbotReply = (query: string, state: ChatbotSessionState = {}):
     ],
     state: base(),
   };
+};
+
+/** Live type-ahead: the machines a half-typed query is heading towards. */
+export const quickMatches = (query: string, limit = 3): MachineCard[] => {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return [];
+  return searchMachines(trimmed, productionMachines, limit)
+    .filter((result) => result.score >= 40)
+    .map((result) => toMachineCard(result.machine));
 };

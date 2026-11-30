@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardList, Compass, Headphones
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   getMachineCardById,
+  quickMatches,
   type AdvisorStep,
   type ChatbotReply,
   type ChatbotSessionState,
@@ -15,7 +16,7 @@ import { getChatbotRAGReply } from '@/lib/chatbotRAG';
 import { buildEnquiryUrl, useEnquiryList } from '@/lib/agentSaiEnquiry';
 import SaiAvatar, { type SaiAvatarAnimation } from '@/components/SaiAvatar';
 import { AdvisorChoices, CompareCard, ContactActions, MachineCards, RichText } from '@/components/AgentSaiBlocks';
-import { AGENT_SAI_EVENT, type AgentMachine, type AgentSaiInteraction } from '@/lib/agentSaiEvents';
+import { AGENT_SAI_EVENT, AGENT_SAI_OPEN, type AgentMachine, type AgentSaiInteraction, type AgentSaiOpenRequest } from '@/lib/agentSaiEvents';
 import './ChatbotWidget.css';
 
 type SpeechRecognitionResultLike = { 0: { transcript: string }; isFinal: boolean };
@@ -63,12 +64,15 @@ const getGuide = (path: string, heading: string): Guide => {
   return { label: 'Explore Sai', tip: 'Find the right machine and the people behind it.', action: 'View the workflow', ...(path === '/' ? { selector: '#workflow-title' } : { route: '/' }) };
 };
 
-const starters = [
-  'Which paper cutter is right for me?',
-  'Compare CTP vs CTCP',
-  'Do you install and service machines?',
-  'Where can I meet your team?',
-];
+/* Starter questions follow the page, so the first tap is relevant. */
+const getStarters = (path: string): string[] => {
+  if (path === '/hpm') return ['Which paper cutter is right for me?', 'What goes with an HPM cutter?', 'Do you install and service machines?'];
+  if (path === '/brochure') return ['Show corrugation machines', 'Book finishing line', 'Compare CTP vs CTCP'];
+  if (path === '/contact') return ['Where can I meet your team?', 'How long does delivery take?', 'Do you install and service machines?'];
+  if (path === '/about') return ['Where can I meet your team?', 'Do you install and service machines?', 'Which paper cutter is right for me?'];
+  if (path.startsWith('/machinery')) return ['Compare CTP vs CTCP', 'Recommend a laminator', 'Machines for corrugated boxes'];
+  return ['Which paper cutter is right for me?', 'Compare CTP vs CTCP', 'Do you install and service machines?', 'Where can I meet your team?'];
+};
 
 /* The conversation survives page changes and reloads within the tab. */
 const CHAT_KEY = 'agent-sai-chat-v2';
@@ -116,6 +120,8 @@ const ChatbotWidget = () => {
   const [trayOpen, setTrayOpen] = useState(false);
   const [dockSide, setDockSide] = useState<'left' | 'right'>(location.pathname === '/brochure' ? 'left' : 'right');
   const enquiry = useEnquiryList();
+  const typeahead = input.trim().length >= 2 && !responding ? quickMatches(input) : [];
+  const starters = getStarters(location.pathname);
 
   const isBrochurePage = location.pathname === '/brochure';
   const guide = getGuide(location.pathname, activeHeading);
@@ -321,6 +327,31 @@ const ChatbotWidget = () => {
     send('Find my machine');
   }, [send]);
 
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<AgentSaiOpenRequest>).detail ?? {};
+      setInsight(null); setHintVisible(false); setOpen(true); cue('excited');
+      if (detail.wizard) startAdvisor();
+      else if (detail.prompt) send(detail.prompt);
+      else setView(msgs.length ? 'chat' : 'guide');
+    };
+    window.addEventListener(AGENT_SAI_OPEN, onOpen);
+    return () => window.removeEventListener(AGENT_SAI_OPEN, onOpen);
+  }, [startAdvisor, send, cue, msgs.length]);
+
+  const pickTypeahead = (card: MachineCard) => { setInput(''); send(card.name); };
+  const typeaheadList = typeahead.length > 0 && (
+    <div className="sai-typeahead" role="listbox" aria-label="Matching machines">
+      {typeahead.map(card => (
+        <button type="button" role="option" aria-selected="false" key={card.id} onClick={() => pickTypeahead(card)}>
+          {card.image ? <img src={card.image} alt="" loading="lazy" /> : <span className="sai-typeahead-dot" />}
+          <span><strong>{card.name}</strong><small>{card.categoryName}</small></span>
+          <ArrowUpRight size={13} />
+        </button>
+      ))}
+    </div>
+  );
+
   const actOnInsight = () => {
     if (!insight) return;
     if (insight.kind === 'machine' && insight.machine) { openMachineChat(insight.machine); return; }
@@ -492,6 +523,7 @@ const ChatbotWidget = () => {
                   {starters.map(question => <button type="button" key={question} onClick={() => send(question)}><span>{question}</span><ArrowRight size={14} /></button>)}
                 </div>
                 {enquiryTray && <div className="sai-agent-guide-tray">{enquiryTray}</div>}
+                {typeaheadList}
                 <div className="sai-agent-compose sai-agent-compose--guide">
                   <textarea ref={inputRef} rows={1} value={input} maxLength={500} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder="Ask about a machine, a job or a size…" aria-label="Ask Agent Sai" />
                   <button type="button" onClick={() => send(input)} disabled={!input.trim() || responding} aria-label="Send message"><ArrowUpRight size={17} /></button>
@@ -519,7 +551,7 @@ const ChatbotWidget = () => {
                   {responding && <div className="sai-agent-message sai-agent-message--bot"><div className="sai-agent-typing" aria-label="Agent Sai is typing"><i /><i /><i /></div></div>}
                 </div>
                 <div className="sai-agent-chat-footer">
-                  {enquiryTray}
+                  {typeahead.length ? typeaheadList : enquiryTray}
                   <div className="sai-agent-compose">
                     <textarea ref={inputRef} rows={1} value={input} maxLength={500} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder={listening ? 'Listening…' : 'Ask a follow-up…'} aria-label="Message Agent Sai" />
                     {SpeechRecognition && <button type="button" onClick={toggleVoice} className={listening ? 'is-listening' : ''} aria-label={listening ? 'Stop voice input' : 'Start voice input'}><Mic size={17} /></button>}
