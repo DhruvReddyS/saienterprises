@@ -38,7 +38,7 @@ const BrandPartnersSection = () => {
         {/* Divider with line-draw */}
         <div ref={dividerRef} className="brand-divider" style={{ display: 'flex', alignItems: 'center', marginBottom: 80 }}>
           <div style={{
-            height: 1, flex: 1, background: '#0D1421', opacity: 0.12,
+            height: 1, flex: 1, background: '#0E141F', opacity: 0.12,
             transform: revealed ? 'scaleX(1)' : 'scaleX(0)',
             transformOrigin: 'right',
             transition: 'transform 0.9s cubic-bezier(0.16,1,0.3,1)',
@@ -52,7 +52,7 @@ const BrandPartnersSection = () => {
             Exclusive Indian Partner
           </div>
           <div style={{
-            height: 1, flex: 1, background: '#0D1421', opacity: 0.12,
+            height: 1, flex: 1, background: '#0E141F', opacity: 0.12,
             transform: revealed ? 'scaleX(1)' : 'scaleX(0)',
             transformOrigin: 'left',
             transition: 'transform 0.9s cubic-bezier(0.16,1,0.3,1)',
@@ -73,91 +73,13 @@ const BrandPartnersSection = () => {
               style={{ height: 28 }}
             />
 
-            <div style={{
-              position: 'relative',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 16,
-              padding: '14px 22px 14px 14px',
-              marginBottom: 24,
-              borderRadius: 4,
-              background: '#fff',
-              border: '1px solid rgba(13,20,33,0.1)',
-              boxShadow: '0 1px 2px rgba(10,20,40,0.05), 0 18px 40px -22px rgba(10,20,40,0.35)',
-            }}>
-              {/* Ruled inner frame, the way a certification plate is set. */}
-              <span aria-hidden style={{
-                position: 'absolute', inset: 5,
-                border: '1px solid rgba(46,144,255,0.2)',
-                borderRadius: 2,
-                pointerEvents: 'none',
-              }} />
-              <span style={{
-                width: 54,
-                height: 54,
-                display: 'grid',
-                placeItems: 'center',
-                borderRadius: 2,
-                background: '#fff',
-                border: '1px solid rgba(203,40,40,0.14)',
-                flexShrink: 0,
-                position: 'relative',
-              }}>
-                <img
-                  src={largestSellingBadge}
-                  alt="India's Largest Selling Paper Cutter"
-                  loading="lazy"
-                  decoding="async"
-                  style={{
-                    width: 42,
-                    height: 42,
-                    objectFit: 'contain',
-                  }}
-                />
-              </span>
-              <span style={{ position: 'relative' }}>
-                <span className="font-mono" style={{
-                  display: 'block',
-                  fontSize: 9,
-                  letterSpacing: '0.22em',
-                  textTransform: 'uppercase',
-                  color: '#1565E0',
-                  fontWeight: 700,
-                  marginBottom: 6,
-                }}>
-                  India leadership
-                </span>
-                <span className="font-display" style={{
-                  display: 'block',
-                  fontSize: 15,
-                  lineHeight: 1.2,
-                  color: '#070C16',
-                  fontWeight: 700,
-                  letterSpacing: '-0.025em',
-                }}>
-                  Largest Paper Cutter Distributor
-                </span>
-                <span className="font-mono" style={{
-                  display: 'block',
-                  marginTop: 6,
-                  fontSize: 8.5,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: 'rgba(13,20,33,0.42)',
-                  fontWeight: 500,
-                }}>
-                  90% market share · Since 2000
-                </span>
-              </span>
-            </div>
-
             <h2 style={{
               fontFamily: "'Manrope', sans-serif",
               fontSize: 'clamp(36px,4vw,54px)', fontWeight: 600,
-              lineHeight: 1.05, color: '#060A10', letterSpacing: '-0.02em',
+              lineHeight: 1.05, color: '#05080E', letterSpacing: '-0.02em',
               marginBottom: 20,
             }}>
-              India's Sole HPM<br />Agent Since 2000.
+              India's Sole HPM<br /><span className="text-gradient-blue-light">Agent Since 2000.</span>
             </h2>
 
             <p style={{
@@ -182,14 +104,14 @@ const BrandPartnersSection = () => {
                   }}>{f.k}</span>
                   <span style={{
                     fontFamily: "'Manrope', sans-serif",
-                    fontSize: 13, color: '#060A10', fontWeight: 500,
+                    fontSize: 13, color: '#05080E', fontWeight: 500,
                   }}>{f.v}</span>
                 </div>
               ))}
             </div>
 
             <div style={{ marginTop: 36 }}>
-              <Link to="/machinery?category=post-press" className="cta-blue" style={{ color: '#3B82F6' }}>
+              <Link to="/machinery?category=post-press" className="cta-blue" style={{ color: '#2E90FF' }}>
                 Explore HPM Machines <span className="arr">→</span>
               </Link>
             </div>
@@ -200,17 +122,17 @@ const BrandPartnersSection = () => {
             <div style={{ position: 'relative' }}>
               {/* Machine card */}
               <div style={{
-                background: 'linear-gradient(145deg, #060A10 0%, #0B182A 100%)',
+                background: 'linear-gradient(145deg, #05080E 0%, #0B182A 100%)',
                 aspectRatio: '4/3',
                 overflow: 'hidden',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 position: 'relative',
-                borderRadius: 30,
+                borderRadius: 8,
                 boxShadow: '0 30px 80px rgba(6,10,16,0.22)',
               }}>
                 <div style={{
                   position: 'absolute', inset: 0,
-                  background: 'radial-gradient(circle at 50% 60%, rgba(59,130,246,0.12) 0%, transparent 65%)',
+                  background: 'radial-gradient(circle at 50% 60%, rgba(46,144,255,0.12) 0%, transparent 65%)',
                   pointerEvents: 'none',
                 }} />
                 <img
@@ -225,22 +147,9 @@ const BrandPartnersSection = () => {
                     willChange: 'transform',
                   }}
                 />
-                <div style={{
-                  position: 'absolute',
-                  left: 24,
-                  bottom: 22,
-                  padding: '10px 14px',
-                  borderRadius: 999,
-                  background: 'rgba(255,255,255,0.08)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  color: 'rgba(255,255,255,0.78)',
-                  fontFamily: "'Manrope', sans-serif",
-                  fontSize: 11,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  backdropFilter: 'blur(12px)',
-                }}>
-                  HPM cutting systems
+                <div className="hpm-image-stamp" aria-label="India leadership: Largest Paper Cutter Distributor">
+                  <img src={largestSellingBadge} alt="India's Largest Selling Paper Cutter" />
+                  <span><small>INDIA LEADERSHIP</small><strong>Largest Paper Cutter Distributor</strong><em>Trusted machinery partner · Since 2000</em></span>
                 </div>
               </div>
               {/* Stats grid */}
@@ -252,7 +161,7 @@ const BrandPartnersSection = () => {
                   <div key={s.label} style={{ background: '#F0F4FF', padding: '20px' }}>
                     <div style={{
                       fontFamily: "'Manrope', sans-serif",
-                      fontSize: 32, color: '#060A10', fontWeight: 600, lineHeight: 1,
+                      fontSize: 32, color: '#05080E', fontWeight: 600, lineHeight: 1,
                     }}>{s.val}</div>
                     <div style={{
                       fontFamily: "'Manrope', sans-serif",
@@ -266,6 +175,12 @@ const BrandPartnersSection = () => {
           </div>
         </div>
       </div>
+      <style>{`
+        .hpm-image-stamp{position:absolute;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:13px;width:min(88%,410px);padding:18px 20px;background:#f8fbff;border:2px solid #70a9df;border-right:0;border-bottom:0;box-shadow:-12px -12px 36px rgba(0,0,0,.22);transform:rotate(-2deg);transform-origin:bottom right}
+        .hpm-image-stamp::after{content:'';position:absolute;inset:4px;border:1px solid rgba(40,116,191,.25);pointer-events:none}
+        .hpm-image-stamp img{width:62px;height:62px;object-fit:contain;flex:none}.hpm-image-stamp span{min-width:0;display:flex;flex-direction:column;gap:4px}.hpm-image-stamp small{font:700 9px/1.1 var(--font-mono);letter-spacing:.16em;color:#1767b9}.hpm-image-stamp strong{font:750 16px/1.2 var(--font-display);color:#071321}.hpm-image-stamp em{font:600 9px/1.2 var(--font-mono);font-style:normal;color:#536779}
+        @media(max-width:560px){.hpm-image-stamp{width:92%;padding:11px 12px;gap:8px}.hpm-image-stamp img{width:48px;height:48px}.hpm-image-stamp strong{font-size:12px}.hpm-image-stamp small,.hpm-image-stamp em{font-size:7px}}
+      `}</style>
     </section>
   );
 };

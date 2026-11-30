@@ -31,25 +31,22 @@ function useReveal(threshold = 0.12) {
 const SmoothCounter = memo(({ target, started }: { target: number; started: boolean }) => {
   const [value, setValue] = useState(0);
   useEffect(() => {
-    if (!started) {
-      setValue(0);
-      return;
-    }
-    setValue(0);
+    if (!started) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setValue(target); return; }
     let frame = 0;
-    const totalFrames = 70;
-    const timer = window.setInterval(() => {
-      frame = Math.min(totalFrames, frame + 1);
-      const progress = frame / totalFrames;
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const nextValue = Math.max(0, Math.min(target, Math.round(target * eased)));
-      setValue(nextValue);
-      if (frame >= totalFrames) {
-        setValue(target);
-        window.clearInterval(timer);
+    let lastPaint = 0;
+    const start = performance.now();
+    const update = (now: number) => {
+      const progress = Math.min(1, (now - start) / 1050);
+      if (now - lastPaint >= 45 || progress === 1) {
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setValue(Math.round(target * eased));
+        lastPaint = now;
       }
-    }, 18);
-    return () => window.clearInterval(timer);
+      if (progress < 1) frame = window.requestAnimationFrame(update);
+    };
+    frame = window.requestAnimationFrame(update);
+    return () => window.cancelAnimationFrame(frame);
   }, [started, target]);
   return <>{value.toLocaleString()}</>;
 });
@@ -78,7 +75,7 @@ const timeline = [
     year: '2000',
     title: 'Founded in Hyderabad',
     body: 'Operations began with a sharp focus on production-ready graphic machinery. From day one, Sai secured the exclusive HPM agency for India, making it the sole authorised source for HPM paper cutters in the country. Founded by Mr. S. Dayaker Reddy and Mr. G. Phani Kumar.',
-    accent: '#3B82F6',
+    accent: '#2E90FF',
   },
   {
     year: '2010',
@@ -95,7 +92,7 @@ const timeline = [
   {
     year: '2026',
     title: 'One Partner, Every Production Stage',
-    body: '4000+ machines placed. 2000+ customers served across commercial printers, packaging converters, newspaper groups, and stationery manufacturers. 490+ programmable HPM paper cutters sold, 90% market share in fully automatic paper cutters across India. One supplier for the entire production chain.',
+    body: '4000+ machines placed. 2000+ customers served across commercial printers, packaging converters, newspaper groups, and stationery manufacturers. 490+ programmable HPM paper cutters sold across India. One supplier for the entire production chain.',
     accent: '#10B981',
   },
 ];
@@ -125,7 +122,7 @@ const team = [
 ];
 
 /* ── Stats row ── */
-const STAT_ACCENTS = ['#3B82F6', '#60A5FA', '#3B82F6', '#60A5FA'];
+const STAT_ACCENTS = ['#2E90FF', '#66B5FF', '#2E90FF', '#66B5FF'];
 
 const StatsRow = () => {
   const { ref, on } = useReveal(0.3);
@@ -169,7 +166,7 @@ const StatsRow = () => {
             <div style={{
               fontFamily: "'Manrope', sans-serif",
               fontSize: 'clamp(36px,4.5vw,58px)', fontWeight: 700,
-              color: '#060A10', lineHeight: 1, letterSpacing: '-0.025em',
+              color: '#05080E', lineHeight: 1, letterSpacing: '-0.025em',
               position: 'relative',
             }}>
               {vals[i].toLocaleString()}{s.suffix}
@@ -210,7 +207,7 @@ const TimelineProgress = ({ children }: { children: React.ReactNode }) => {
         <motion.div style={{
           position: 'absolute', top: 0, left: 0, right: 0, height: '100%',
           scaleY, transformOrigin: 'top',
-          background: 'linear-gradient(to bottom, #3B82F6 0%, #6366F1 33%, #0EA5E9 66%, #10B981 100%)',
+          background: 'linear-gradient(to bottom, #2E90FF 0%, #6366F1 33%, #0EA5E9 66%, #10B981 100%)',
         }} />
       </div>
       {children}
@@ -222,7 +219,7 @@ const TimelineProgress = ({ children }: { children: React.ReactNode }) => {
 const TimelineItem = ({ ch, i, total }: { ch: typeof timeline[0]; i: number; total: number }) => {
   const isLast = i === total - 1;
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '88px 44px 1fr' }}
+    <div id={`milestone-${ch.year}`} style={{ display: 'grid', gridTemplateColumns: '88px 44px 1fr', scrollMarginTop: 100 }}
       className="max-[767px]:!grid-cols-[36px_1fr]"
     >
       {/* Year, desktop */}
@@ -275,7 +272,7 @@ const TimelineItem = ({ ch, i, total }: { ch: typeof timeline[0]; i: number; tot
             position: 'relative',
             overflow: 'hidden',
             padding: 'clamp(20px,2.8vw,32px)',
-            borderRadius: 22,
+            borderRadius: 5,
             background: `linear-gradient(135deg, ${ch.accent}12 0%, rgba(255,255,255,0.045) 42%, rgba(255,255,255,0.018) 100%)`,
             border: `1px solid ${ch.accent}24`,
             boxShadow: '0 26px 80px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.055)',
@@ -315,7 +312,7 @@ const TimelineItem = ({ ch, i, total }: { ch: typeof timeline[0]; i: number; tot
             gap: 10,
             padding: '8px 12px',
             marginBottom: 18,
-            borderRadius: 999,
+            borderRadius: 3,
             background: `${ch.accent}14`,
             border: `1px solid ${ch.accent}26`,
             color: ch.accent,
@@ -382,7 +379,7 @@ const TeamCard = ({ person, i }: { person: typeof team[0]; i: number }) => {
         {/* Animated top bar */}
         <div style={{
           position: 'absolute', top: 0, left: 0, right: 0, height: 2,
-          background: 'linear-gradient(90deg, #3B82F6, #60A5FA)',
+          background: 'linear-gradient(90deg, #2E90FF, #66B5FF)',
           transform: hov ? 'scaleX(1)' : 'scaleX(0)', transformOrigin: 'left',
           transition: 'transform 0.5s cubic-bezier(0.16,1,0.3,1)',
         }} />
@@ -390,16 +387,16 @@ const TeamCard = ({ person, i }: { person: typeof team[0]; i: number }) => {
         <div style={{
           position: 'absolute', top: 20, right: 28,
           fontFamily: "'Manrope', sans-serif",
-          fontSize: 64, fontWeight: 700, color: '#3B82F6',
+          fontSize: 64, fontWeight: 700, color: '#2E90FF',
           opacity: hov ? 0.06 : 0.03, lineHeight: 1,
           transition: 'opacity 0.4s', userSelect: 'none',
           letterSpacing: '-0.04em',
         }}>
           {String(i + 1).padStart(2, '0')}
         </div>
-        {hov && <BorderBeam colorFrom="#3B82F6" colorTo="#60A5FA" duration={6} delay={0} borderWidth={1} size={160} />}
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(210px, 0.72fr) 1.28fr', minHeight: 320 }} className="max-[700px]:!grid-cols-1">
-          <div style={{ minHeight: 320, overflow: 'hidden', background: '#E9EEF5', position: 'relative' }} className="max-[700px]:!min-h-[370px]">
+        {hov && <BorderBeam colorFrom="#2E90FF" colorTo="#66B5FF" duration={6} delay={0} borderWidth={1} size={160} />}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr' }}>
+          <div style={{ height: 'clamp(300px,31vw,430px)', overflow: 'hidden', background: '#E9EEF5', position: 'relative' }}>
             <img
               src={person.image}
               alt={`${person.name}, ${person.role} at Sai Enterprises`}
@@ -408,24 +405,24 @@ const TeamCard = ({ person, i }: { person: typeof team[0]; i: number }) => {
                 width: '100%', height: '100%', display: 'block', objectFit: 'cover',
                 objectPosition: person.imagePosition,
                 filter: hov ? 'saturate(1.03) contrast(1.02)' : 'saturate(0.94)',
-                transform: hov ? 'scale(1.09)' : 'scale(1.065)', transformOrigin: i === 0 ? '50% 8%' : '50% 12%',
+                transform: hov ? 'scale(1.035)' : 'scale(1)', transformOrigin: 'center 22%',
                 transition: 'transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.4s ease',
               }}
             />
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,transparent 68%,rgba(6,10,16,0.18))', pointerEvents: 'none' }} />
           </div>
-          <div style={{ padding: 'clamp(26px,4vw,44px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative' }}>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8.5, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 18, fontWeight: 700 }}>
+          <div style={{ padding: 'clamp(18px,2vw,26px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative' }}>
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8.5, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 18, fontWeight: 700 }}>
               {i === 0 ? 'Founder' : 'Co-Founder'} · Leadership
             </div>
-            <h3 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(26px,2.7vw,36px)', fontWeight: 650, color: '#060A10', lineHeight: 1.05, marginBottom: 10, letterSpacing: '-0.025em' }}>
+            <h3 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(26px,2.7vw,36px)', fontWeight: 650, color: '#05080E', lineHeight: 1.05, marginBottom: 10, letterSpacing: '-0.025em' }}>
               {person.name}
             </h3>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.17em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.38)', marginBottom: 26 }}>
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.17em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.38)', marginBottom: 12 }}>
               {person.role}
             </div>
-            <div style={{ width: 34, height: 2, background: '#3B82F6', marginBottom: 24 }} />
-            <p style={{ fontFamily: "'Manrope', sans-serif", fontSize: 14, color: 'rgba(0,0,0,0.52)', lineHeight: 1.9, margin: 0, maxWidth: 520 }}>
+            <div style={{ width: 34, height: 2, background: 'linear-gradient(90deg,#2E90FF,#66B5FF)', marginBottom: 12 }} />
+            <p style={{ fontFamily: "'Manrope', sans-serif", fontSize: 12.5, color: 'rgba(0,0,0,0.52)', lineHeight: 1.6, margin: 0, maxWidth: 520 }}>
               {person.desc}
             </p>
           </div>
@@ -437,7 +434,7 @@ const TeamCard = ({ person, i }: { person: typeof team[0]; i: number }) => {
 
 /* ── Main page ── */
 const AboutPage = () => {
-  const quoteReveal = useReveal(0.2);
+  const quoteReveal = useReveal(0.01);
   const foundersReveal = useReveal(0.1);
   const heroOn = true;
 
@@ -454,14 +451,14 @@ const AboutPage = () => {
 
       {/* ── HERO, premium redesign ── */}
       <div style={{
-        background: '#060A10',
+        background: '#05080E',
         position: 'relative', overflow: 'hidden',
-        height: '100dvh', minHeight: 680, display: 'flex', flexDirection: 'column',
+        minHeight: '100dvh', display: 'flex', flexDirection: 'column',
       }} className="max-[767px]:!h-auto max-[767px]:!min-h-0">
         {/* Dot grid */}
         <div style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
-          backgroundImage: 'radial-gradient(circle, rgba(59,130,246,0.045) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(circle, rgba(46,144,255,0.045) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }} />
 
@@ -469,7 +466,7 @@ const AboutPage = () => {
         <div style={{
           position: 'absolute', top: '42%', left: '50%', transform: 'translate(-50%,-50%)',
           width: '85vw', height: '60vw', maxWidth: 1200, maxHeight: 760,
-          background: 'radial-gradient(ellipse, rgba(59,130,246,0.10) 0%, transparent 65%)',
+          background: 'radial-gradient(ellipse, rgba(46,144,255,0.10) 0%, transparent 65%)',
           pointerEvents: 'none',
         }} />
 
@@ -483,7 +480,7 @@ const AboutPage = () => {
             fontFamily: "'Manrope', sans-serif",
             fontSize: 'clamp(180px,25vw,380px)', fontWeight: 700, fontStyle: 'italic',
             color: 'transparent',
-            WebkitTextStroke: '1px rgba(59,130,246,0.065)',
+            WebkitTextStroke: '1px rgba(46,144,255,0.065)',
             pointerEvents: 'none', userSelect: 'none', zIndex: 1,
             letterSpacing: '-0.06em', lineHeight: 1,
           }}
@@ -492,7 +489,7 @@ const AboutPage = () => {
         {/* Top accent line */}
         <div style={{
           position: 'absolute', top: 0, left: 0, right: 0, height: 1,
-          background: 'linear-gradient(90deg, transparent, rgba(59,130,246,0.55) 45%, transparent)',
+          background: 'linear-gradient(90deg, transparent, rgba(46,144,255,0.55) 45%, transparent)',
           pointerEvents: 'none',
         }} />
 
@@ -506,8 +503,8 @@ const AboutPage = () => {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 'clamp(16px,2.5vh,26px)' }}
           >
-            <div style={{ width: 30, height: 1, background: '#3B82F6' }} />
-            <div style={{ fontFamily: "'Manrope',sans-serif", fontSize: 9, fontWeight: 800, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#60A5FA' }}>
+            <div style={{ width: 30, height: 1, background: '#2E90FF' }} />
+            <div style={{ fontFamily: "'Manrope',sans-serif", fontSize: 9, fontWeight: 800, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#66B5FF' }}>
               About Sai Enterprises
             </div>
           </motion.div>
@@ -524,9 +521,9 @@ const AboutPage = () => {
               className="order-2 justify-self-end max-[700px]:!hidden"
               style={{ width: '100%', position: 'relative', padding: '12px 0' }}
             >
-              <div style={{ position: 'absolute', top: 0, right: 0, width: '72%', height: 1, background: 'linear-gradient(90deg,transparent,#3B82F6)' }} />
-              <div style={{ position: 'absolute', bottom: 0, right: 0, width: '42%', height: 1, background: 'linear-gradient(90deg,transparent,rgba(96,165,250,0.45))' }} />
-              <div style={{ position: 'absolute', inset: '-25%', background: 'radial-gradient(circle,rgba(59,130,246,0.12),transparent 64%)', pointerEvents: 'none' }} />
+              <div style={{ position: 'absolute', top: 0, right: 0, width: '72%', height: 1, background: 'linear-gradient(90deg,transparent,#2E90FF)' }} />
+              <div style={{ position: 'absolute', bottom: 0, right: 0, width: '42%', height: 1, background: 'linear-gradient(90deg,transparent,rgba(102,181,255,0.45))' }} />
+              <div style={{ position: 'absolute', inset: '-25%', background: 'radial-gradient(circle,rgba(46,144,255,0.12),transparent 64%)', pointerEvents: 'none' }} />
               <img src={saiLogo} alt="Sai Enterprises" style={{ width: '100%', height: 'auto', display: 'block', position: 'relative', filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.42))' }} />
             </motion.div>
 
@@ -540,7 +537,7 @@ const AboutPage = () => {
               style={{
                 position: 'absolute', left: 'clamp(-20px,-2vw,-30px)', top: 8, bottom: 8,
                 width: 2,
-                background: 'linear-gradient(to bottom, transparent, #3B82F6 30%, #60A5FA 70%, transparent)',
+                background: 'linear-gradient(to bottom, transparent, #2E90FF 30%, #66B5FF 70%, transparent)',
                 transformOrigin: 'top',
               }}
               className="max-md:!hidden"
@@ -549,13 +546,14 @@ const AboutPage = () => {
             {[
               { text: 'Machines move production.', size: 'clamp(28px,3.8vw,50px)', weight: 300, color: 'rgba(255,255,255,0.58)', italic: true, delay: 0.08 },
               { text: 'Relationships move', size: 'clamp(46px,7vw,90px)', weight: 700, color: '#fff', italic: false, delay: 0.16 },
-              { text: 'business.', size: 'clamp(42px,6.4vw,82px)', weight: 600, color: '#3B82F6', italic: false, delay: 0.24, glow: true },
+              { text: 'business.', size: 'clamp(42px,6.4vw,82px)', weight: 600, color: '#2E90FF', italic: false, delay: 0.24, glow: true },
             ].map((line) => (
               <motion.span
                 key={line.text}
+                className={line.glow ? 'text-gradient-brand' : undefined}
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 1, delay: line.delay, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.78, delay: line.delay, ease: [0.16, 1, 0.3, 1] }}
                 style={{
                   fontFamily: "'Manrope', sans-serif",
                   fontSize: line.size, fontWeight: line.weight,
@@ -563,7 +561,7 @@ const AboutPage = () => {
                   color: line.color,
                   lineHeight: 1.0, letterSpacing: '-0.03em',
                   display: 'block',
-                  textShadow: line.glow ? '0 0 40px rgba(59,130,246,0.4), 0 0 80px rgba(59,130,246,0.18)' : 'none',
+                  textShadow: line.glow ? '0 0 40px rgba(46,144,255,0.4), 0 0 80px rgba(46,144,255,0.18)' : 'none',
                 }}
               >
                 {line.text}
@@ -593,11 +591,11 @@ const AboutPage = () => {
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <Link to="/contact" style={{
                 fontFamily: "'Manrope', sans-serif", fontSize: 10.5, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700,
-                padding: '13px 28px', background: '#3B82F6', color: '#fff',
+                padding: '13px 28px', background: '#2E90FF', color: '#fff',
                 textDecoration: 'none', borderRadius: 4, transition: 'background 0.2s', whiteSpace: 'nowrap',
               }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = '#2563EB'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#3B82F6'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#2E90FF'; }}
               >Talk to us →</Link>
               <Link to="/machinery" style={{
                 fontFamily: "'Manrope', sans-serif", fontSize: 10.5, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 600,
@@ -605,7 +603,7 @@ const AboutPage = () => {
                 border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.5)',
                 textDecoration: 'none', borderRadius: 4, transition: 'all 0.2s', whiteSpace: 'nowrap',
               }}
-                onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#3B82F6'; el.style.color = '#3B82F6'; }}
+                onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#2E90FF'; el.style.color = '#2E90FF'; }}
                 onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = 'rgba(255,255,255,0.12)'; el.style.color = 'rgba(255,255,255,0.5)'; }}
               >Machinery →</Link>
             </div>
@@ -625,8 +623,8 @@ const AboutPage = () => {
             className="max-[767px]:!grid-cols-2"
           >
             {[
-              { suffix: '+', label: 'Years in business', hint: 'Since the year 2000', accent: '#3B82F6', target: 24 },
-              { suffix: '+', label: 'Machines placed', hint: 'Pre-press to packaging', accent: '#60A5FA', target: 4000 },
+              { suffix: '+', label: 'Years in business', hint: 'Since the year 2000', accent: '#2E90FF', target: 24 },
+              { suffix: '+', label: 'Machines placed', hint: 'Pre-press to packaging', accent: '#66B5FF', target: 4000 },
               { suffix: '+', label: 'Customers served', hint: 'Across every print floor', accent: '#A78BFA', target: 2000 },
               { suffix: '+', label: 'Countries reached', hint: 'India · Gulf · Africa · Asia', accent: '#34D399', target: 15 },
             ].map((s, i) => (
@@ -759,41 +757,43 @@ const AboutPage = () => {
         textAlign: 'center', position: 'relative', overflow: 'hidden',
         borderTop: '1px solid rgba(0,0,0,0.07)',
       }}
-        className="about-deferred max-md:!px-7 max-[767px]:!px-5"
+        ref={quoteReveal.ref}
+        className="max-md:!px-7 max-[767px]:!px-5"
       >
         {/* Subtle decorative lines */}
         <div style={{
           position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)',
-          width: 1, height: 48, background: 'linear-gradient(to bottom, transparent, #3B82F6)',
+          width: 1, height: 48, background: 'linear-gradient(to bottom, transparent, #2E90FF)',
           opacity: quoteReveal.on ? 1 : 0, transition: 'opacity 0.6s',
         }} />
-        <div ref={quoteReveal.ref} style={{ maxWidth: 820, margin: '48px auto 0' }}>
+        <div style={{ maxWidth: 820, margin: '48px auto 0' }}>
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 12, marginBottom: 24,
             fontFamily: "'Manrope', sans-serif", fontSize: 9, fontWeight: 800,
-            letterSpacing: '0.25em', textTransform: 'uppercase', color: '#3B82F6',
+            letterSpacing: '0.25em', textTransform: 'uppercase', color: '#2E90FF',
             opacity: quoteReveal.on ? 1 : 0, transition: 'opacity 0.6s 0.05s',
           }}>
-            <span style={{ width: 28, height: 1, background: '#3B82F6', display: 'inline-block' }} />
+            <span style={{ width: 28, height: 1, background: '#2E90FF', display: 'inline-block' }} />
             What We Stand For
-            <span style={{ width: 28, height: 1, background: '#3B82F6', display: 'inline-block' }} />
+            <span style={{ width: 28, height: 1, background: '#2E90FF', display: 'inline-block' }} />
           </div>
           <motion.blockquote
             initial={false}
-            animate={{ opacity: quoteReveal.on ? 1 : 0, y: quoteReveal.on ? 0 : 20 }}
-            whileHover={{ y: -6, scale: 1.015 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            animate={{ opacity: quoteReveal.on ? 1 : 0, y: quoteReveal.on ? 0 : 8 }}
+            transition={{ duration: 0.38, ease: 'easeOut' }}
             style={{
             fontFamily: "'Manrope', sans-serif",
             fontSize: 'clamp(30px,4.4vw,62px)', fontWeight: 500,
-            color: '#060A10', lineHeight: 1.2, letterSpacing: '-0.01em',
+            color: '#05080E', lineHeight: 1.2, letterSpacing: '-0.01em',
             cursor: 'default',
           }}>
             “We believe in<br />
             <span style={{
-              display: 'inline-block', color: '#fff', background: '#3B82F6',
+              display: 'inline-block', color: quoteReveal.on ? '#fff' : '#1d68b8',
+              background: 'linear-gradient(90deg,#2E90FF,#1262d2) left center / 0% 100% no-repeat',
+              backgroundSize: quoteReveal.on ? '100% 100%' : '0% 100%',
               padding: '0.04em 0.22em 0.1em', marginTop: 8,
-              boxShadow: '0 14px 42px rgba(59,130,246,0.22)',
+              transition: 'background-size .8s cubic-bezier(.16,1,.3,1) .2s,color .25s ease .45s',
             }}>long-term relationships.</span>”
           </motion.blockquote>
           <div style={{
@@ -809,29 +809,29 @@ const AboutPage = () => {
         </div>
         <div style={{
           position: 'absolute', bottom: 0, left: '50%', transform: 'translateX(-50%)',
-          width: 1, height: 48, background: 'linear-gradient(to top, transparent, #3B82F6)',
+          width: 1, height: 48, background: 'linear-gradient(to top, transparent, #2E90FF)',
           opacity: quoteReveal.on ? 1 : 0, transition: 'opacity 0.6s 0.1s',
         }} />
       </div>
 
       {/* ── TIMELINE, DARK CINEMATIC ── */}
       <div className="about-deferred" style={{
-        background: '#060A10', padding: 'clamp(48px,6vw,72px) 0',
+        background: '#05080E', padding: 'clamp(48px,6vw,72px) 0',
         borderTop: '1px solid rgba(255,255,255,0.05)', position: 'relative', overflow: 'hidden',
       }}>
         {/* Subtle ambient glow */}
         <div style={{
           position: 'absolute', top: '30%', left: '50%', transform: 'translateX(-50%)',
           width: '80%', height: '60%',
-          background: 'radial-gradient(ellipse, rgba(59,130,246,0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse, rgba(46,144,255,0.04) 0%, transparent 70%)',
           pointerEvents: 'none',
         }} />
 
         <div style={{ maxWidth: 1300, margin: '0 auto', padding: '0 clamp(16px,5vw,64px)', position: 'relative' }}>
           {/* Section header */}
           <div style={{ marginBottom: 72 }}>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div style={{ width: 28, height: 1, background: '#3B82F6' }} />
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ width: 28, height: 1, background: '#2E90FF' }} />
               Our Story
             </div>
             <h2 style={{
@@ -859,16 +859,16 @@ const AboutPage = () => {
           className="max-md:!px-7 max-[767px]:!px-4"
         >
           <div style={{ marginBottom: 52 }}>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div style={{ width: 28, height: 1, background: '#3B82F6' }} />
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ width: 28, height: 1, background: '#2E90FF' }} />
               Leadership
             </div>
-            <h2 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(32px,4vw,52px)', fontWeight: 600, lineHeight: 1.0, letterSpacing: '-0.02em', color: '#060A10' }}>
+            <h2 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(32px,4vw,52px)', fontWeight: 600, lineHeight: 1.0, letterSpacing: '-0.02em', color: '#05080E' }}>
               The people behind Sai.
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 20, maxWidth: 960, margin: '0 auto' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 16, maxWidth: 1100, margin: '0 auto' }} className="max-[700px]:!grid-cols-1">
             {team.map((person, i) => (
               <TeamCard key={person.name} person={person} i={i} />
             ))}
@@ -877,14 +877,14 @@ const AboutPage = () => {
       </div>
 
       {/* ── WORLD MAP, full dark ── */}
-      <div style={{ background: '#060A10', padding: 'clamp(32px,4vw,52px) 0 clamp(28px,3vw,44px)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+      <div style={{ background: '#05080E', padding: 'clamp(32px,4vw,52px) 0 clamp(28px,3vw,44px)', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
         <div style={{ maxWidth: 1300, margin: '0 auto', padding: '0 clamp(16px,5vw,64px)' }}>
 
           {/* Header row */}
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 24, flexWrap: 'wrap', gap: 16 }}>
             <div>
-              <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 28, height: 1, background: '#3B82F6' }} />
+              <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ width: 28, height: 1, background: '#2E90FF' }} />
                 Global Presence
               </div>
               <h2 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(28px,4vw,52px)', fontWeight: 600, lineHeight: 1.0, letterSpacing: '-0.02em', color: '#fff', margin: 0 }}>
@@ -901,7 +901,7 @@ const AboutPage = () => {
                   background: 'rgba(255,255,255,0.03)',
                 }}>
                   <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 28, fontWeight: 700, color: '#fff', lineHeight: 1 }}>{s.val}</div>
-                  <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#3B82F6', fontWeight: 700, marginTop: 4 }}>{s.label}</div>
+                  <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700, marginTop: 4 }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -914,7 +914,7 @@ const AboutPage = () => {
             borderRadius: 28,
             maxWidth: 980,
             margin: '0 auto',
-            background: 'radial-gradient(circle at 50% 45%, rgba(59,130,246,0.10), transparent 65%)',
+            background: 'radial-gradient(circle at 50% 45%, rgba(46,144,255,0.10), transparent 65%)',
             boxShadow: '0 32px 90px rgba(0,0,0,0.28)',
           }}>
             <RotatingEarth />
@@ -949,16 +949,16 @@ const AboutPage = () => {
       >
         <div style={{ maxWidth: 680, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 22 }}>
-            <div style={{ width: 28, height: 1, background: '#3B82F6' }} />
-            <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#3B82F6', fontWeight: 700 }}>
+            <div style={{ width: 28, height: 1, background: '#2E90FF' }} />
+            <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700 }}>
               Let's Talk
             </span>
-            <div style={{ width: 28, height: 1, background: '#3B82F6' }} />
+            <div style={{ width: 28, height: 1, background: '#2E90FF' }} />
           </div>
           <h2 style={{
             fontFamily: "'Manrope', sans-serif",
             fontSize: 'clamp(32px,4.5vw,60px)', fontWeight: 300,
-            color: '#060A10', lineHeight: 1.08, marginBottom: 44,
+            color: '#05080E', lineHeight: 1.08, marginBottom: 44,
             letterSpacing: '-0.02em',
           }}>
             Discuss your machinery<br />requirement with us.
@@ -966,11 +966,11 @@ const AboutPage = () => {
           <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/contact" style={{
               fontFamily: "'Manrope', sans-serif", fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700,
-              padding: '14px 36px', background: '#3B82F6', color: '#fff',
+              padding: '14px 36px', background: '#2E90FF', color: '#fff',
               textDecoration: 'none', transition: 'background 0.2s',
             }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = '#2563EB'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#3B82F6'; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#2E90FF'; }}
             >
               Start a Conversation →
             </Link>
@@ -980,7 +980,7 @@ const AboutPage = () => {
               border: '1px solid rgba(0,0,0,0.15)', color: 'rgba(0,0,0,0.5)',
               textDecoration: 'none', transition: 'all 0.2s',
             }}
-              onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#3B82F6'; el.style.color = '#3B82F6'; }}
+              onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#2E90FF'; el.style.color = '#2E90FF'; }}
               onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = 'rgba(0,0,0,0.15)'; el.style.color = 'rgba(0,0,0,0.5)'; }}
             >
               Browse Machinery →

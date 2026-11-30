@@ -12,7 +12,7 @@ const TYPE_COLORS: Record<PresenceType, string> = {
   headquarters: '#FACC15',
   salesOffice: '#F87171',
   serviceCentre: '#34D399',
-  salesPartner: '#60A5FA',
+  salesPartner: '#66B5FF',
 };
 
 const CityDetails = ({
@@ -149,7 +149,7 @@ const GlobalPresenceSection = () => {
       ref={sectionRef}
       className="relative overflow-hidden bg-[linear-gradient(180deg,#050810,#091321_52%,#050810)] py-16 sm:py-20"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_22%,rgba(59,130,246,0.1),transparent_28%),radial-gradient(circle_at_88%_75%,rgba(14,165,233,0.08),transparent_25%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_22%,rgba(46,144,255,0.1),transparent_28%),radial-gradient(circle_at_88%_75%,rgba(14,165,233,0.08),transparent_25%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgba(148,163,184,0.09)_1px,transparent_1px)] bg-[size:30px_30px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
       <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-14">

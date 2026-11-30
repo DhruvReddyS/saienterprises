@@ -1,182 +1,85 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import ScrollStack, { ScrollStackItem } from '@/components/ui/ScrollStack';
 import { productCategories } from '@/data/products';
 import prepressImage from '@/assets/optimized/offering-prepress.webp';
 import pressImage from '@/assets/optimized/offering-press.webp';
 import postpressImage from '@/assets/optimized/offering-postpress.webp';
 import corrugationImage from '@/assets/optimized/offering-corrugation.webp';
 
-const countFor = (slug: string) =>
-  productCategories.find((c) => c.slug === slug)?.products.length ?? 0;
-
-const categories = [
-  {
-    id: 'pre-press',
-    count: countFor('pre-press'),
-    number: '01',
-    name: 'Pre-Press',
-    kicker: 'Prepare with precision',
-    description: 'Plate imaging, exposure and processing systems that make every production run press-ready.',
-    image: prepressImage,
-    accent: '#6366F1',
-    glow: 'rgba(99,102,241,0.24)',
-  },
-  {
-    id: 'press',
-    count: countFor('press'),
-    number: '02',
-    name: 'Press',
-    kicker: 'Put ideas into production',
-    description: 'Offset and variable-data machinery engineered for dependable commercial print output at scale.',
-    image: pressImage,
-    accent: '#2E90FF',
-    glow: 'rgba(46,144,255,0.26)',
-  },
-  {
-    id: 'post-press',
-    count: countFor('post-press'),
-    number: '03',
-    name: 'Post-Press',
-    kicker: 'Finish every detail',
-    description: 'Cutting, binding, lamination, card processing and finishing solutions that turn print into a finished product.',
-    image: postpressImage,
-    accent: '#0EA5E9',
-    glow: 'rgba(14,165,233,0.24)',
-  },
-  {
-    id: 'corrugation',
-    count: countFor('corrugation'),
-    number: '04',
-    name: 'Corrugation',
-    kicker: 'Built for packaging volume',
-    description: 'Corrugating, laminating, cutting and handling equipment for consistent packaging production.',
-    image: corrugationImage,
-    accent: '#14B8A6',
-    glow: 'rgba(20,184,166,0.22)',
-  },
+const stages = [
+  { id: 'pre-press', number: '01', name: 'Pre-Press', kicker: 'Prepare the plate', description: 'Imaging, exposure and processing that make every run press-ready.', image: prepressImage },
+  { id: 'press', number: '02', name: 'Press', kicker: 'Bring ideas to life', description: 'Dependable print systems for accurate output at production scale.', image: pressImage },
+  { id: 'post-press', number: '03', name: 'Post-Press', kicker: 'Finish with precision', description: 'Cutting, binding and finishing that turn print into product.', image: postpressImage },
+  { id: 'corrugation', number: '04', name: 'Corrugation', kicker: 'Build for volume', description: 'Machinery for consistent packaging and high-volume production.', image: corrugationImage },
 ];
 
-const OfferingsSection = () => (
-  <section id="offerings" className="relative overflow-clip bg-[#050810]">
-    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(59,130,246,0.14),transparent_28%)]" />
+const OfferingsSection = () => {
+  const [active, setActive] = useState(0);
 
-    <div className="relative mx-auto max-w-7xl px-6 pt-16 text-center sm:px-8 sm:pt-20">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.34em] text-blue-400">
-        Complete print workflow
-      </p>
-      <h2 className="mx-auto mt-5 max-w-4xl font-serif text-4xl leading-[0.95] text-white sm:text-6xl lg:text-7xl">
-        Your complete print floor. One trusted partner.
-      </h2>
-      <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">
-        Scroll through the production journey, from plate preparation to packaging.
-      </p>
-    </div>
-
-    <ScrollStack
-      className="scroll-stack-window mx-auto max-w-[1500px]"
-      itemDistance={105}
-      itemScale={0.03}
-      itemStackDistance={24}
-      stackPosition="11%"
-      scaleEndPosition="5%"
-      baseScale={0.9}
-      rotationAmount={0}
-      blurAmount={0}
-      useWindowScroll
-    >
-      {categories.map((category) => (
-        <ScrollStackItem key={category.id}>
-          <article
-            className="group relative grid min-h-[min(700px,76vh)] grid-cols-1 overflow-hidden rounded-[36px] border border-white/[0.08] bg-[#0a101b] lg:grid-cols-[0.86fr_1.14fr]"
-            style={{
-              backgroundImage: `radial-gradient(circle at 16% 20%, ${category.glow}, transparent 34%)`,
-            }}
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-[0.16em] -left-[0.03em] select-none text-[clamp(11rem,26vw,25rem)] font-extrabold leading-none tracking-[-0.06em] text-white/[0.03]"
-            >
-              {category.number}
-            </span>
-
-            <div className="relative z-10 flex flex-col justify-between p-7 sm:p-12 lg:p-16">
-              <div>
-                <span
-                  className="font-mono text-[10px] font-bold uppercase tracking-[0.26em]"
-                  style={{ color: category.accent }}
-                >
-                  {category.kicker}
+  return (
+    <section id="offerings" className="workflow" aria-labelledby="workflow-title">
+      <div className="workflow__heading">
+        <div>
+          <p>COMPLETE PRINT WORKFLOW</p>
+          <h2 id="workflow-title">One production line.<br /><span>Four connected stages.</span></h2>
+        </div>
+        <p className="workflow__aside">Explore each stage of production, from the first plate to the finished pack.</p>
+      </div>
+      <div className="workflow__gallery" aria-label="Production stages">
+        {stages.map((stage, index) => {
+          const count = productCategories.find((category) => category.slug === stage.id)?.products.length ?? 0;
+          return (
+            <article key={stage.id} className={`workflow__panel${active === index ? ' is-active' : ''}`}>
+              <button type="button" className="workflow__select" onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} onClick={() => setActive(index)} aria-expanded={active === index} aria-label={`Show ${stage.name} stage`}>
+                <span className="workflow__panel-head"><span>{stage.number} / 04</span><span>{String(count).padStart(2, '0')} MACHINES</span></span>
+                <span className="workflow__image"><img src={stage.image} alt="" loading="lazy" decoding="async" /></span>
+                <span className="workflow__panel-foot">
+                  <span className="workflow__kicker">{stage.kicker}</span>
+                  <strong>{stage.name}</strong>
+                  <span className="workflow__description">{stage.description}</span>
                 </span>
-              </div>
-
-              <div className="py-10 lg:py-0">
-                <h3 className="whitespace-nowrap font-serif text-[2.6rem] font-bold leading-[0.9] tracking-[-0.045em] text-white sm:text-6xl xl:text-7xl">
-                  {category.name}
-                </h3>
-                <p className="mt-6 max-w-md text-sm leading-7 text-white/60 sm:text-[15px]">
-                  {category.description}
-                </p>
-                {/* Category count: the catalogue's own number, not a claim. */}
-                <div className="mt-7 flex items-center gap-3">
-                  <span
-                    className="font-mono text-[11px] font-bold tracking-[0.18em]"
-                    style={{ color: category.accent }}
-                  >
-                    {String(category.count).padStart(2, '0')}
-                  </span>
-                  <span className="h-px flex-1 max-w-[70px] bg-white/15" />
-                  <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/40">
-                    machines in range
-                  </span>
-                </div>
-              </div>
-
-              <Link
-                to={`/machinery?category=${category.id}`}
-                className="inline-flex w-fit items-center gap-3 rounded-full border border-white/15 bg-white/[0.07] px-6 py-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white hover:text-[#07101d]"
-              >
-                Explore machinery
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="relative min-h-[340px] overflow-hidden p-3 lg:min-h-full lg:p-5">
-              <div
-                className="pointer-events-none absolute inset-0 opacity-60"
-                style={{ background: `radial-gradient(circle at 50% 50%, ${category.glow}, transparent 62%)` }}
-              />
-              <div className="relative z-[1] h-full overflow-hidden rounded-[26px] bg-[linear-gradient(160deg,#fbfcfe_0%,#eceff6_55%,#dfe4ee_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_35px_90px_-45px_rgba(2,6,14,0.85)]">
-                {category.image && (
-                  <img
-                    src={category.image}
-                    alt={`${category.name} machinery`}
-                    className="h-full w-full object-contain p-6 transition-transform group-hover:scale-[1.035] sm:p-10 lg:p-12"
-                    style={{
-                      transitionDuration: '900ms',
-                      transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)',
-                    }}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                {/* Vignette: settles the bright plate into the dark card. */}
-                <div
-                  className="pointer-events-none absolute inset-0 rounded-[26px]"
-                  style={{
-                    background:
-                      'radial-gradient(ellipse 78% 68% at 50% 46%, transparent 52%, rgba(14,22,38,0.1) 82%, rgba(14,22,38,0.2) 100%)',
-                    boxShadow: 'inset 0 0 0 1px rgba(13,20,33,0.07)',
-                  }}
-                />
-              </div>
-              <div className="pointer-events-none absolute inset-y-0 left-0 z-[2] w-24 bg-gradient-to-r from-[#0a101b]/35 to-transparent" />
-            </div>
-          </article>
-        </ScrollStackItem>
-      ))}
-    </ScrollStack>
-  </section>
-);
+              </button>
+              <Link className="workflow__link" to={`/machinery?category=${stage.id}`} tabIndex={active === index ? 0 : -1} aria-hidden={active !== index}>Explore machinery <ArrowUpRight size={16} /></Link>
+            </article>
+          );
+        })}
+      </div>
+      <style>{`
+        .workflow{padding:clamp(80px,8vw,124px) clamp(16px,5vw,72px);background:radial-gradient(circle at 87% 12%,rgba(137,188,243,.2),transparent 24%),linear-gradient(180deg,#f5f9fe,#eaf2fb);color:#12253c}
+        .workflow__heading{max-width:1360px;margin:0 auto 42px;display:flex;align-items:end;justify-content:space-between;gap:32px}
+        .workflow__heading>div>p{color:#2674c9;font:700 10px/1 var(--font-mono);letter-spacing:.22em}
+        .workflow__heading h2{margin:17px 0 0;color:#12253c;font:650 clamp(38px,4.6vw,68px)/.98 var(--font-display);letter-spacing:-.05em}
+        .workflow__heading h2 span{color:#2674c9;background:linear-gradient(105deg,#15549b 0%,#2379d2 58%,#4b9fee 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .workflow__aside{max-width:255px;margin:0 0 4px;color:#52667e;font-size:14px;line-height:1.6}
+        .workflow__gallery{max-width:1360px;margin:auto;display:flex;gap:0;height:clamp(450px,43vw,580px);border-block:1px solid #cfdeee;background:rgba(255,255,255,.63);box-shadow:0 22px 60px rgba(49,101,153,.09)}
+        .workflow__panel{position:relative;min-width:0;flex:1;overflow:hidden;border-right:1px solid #d5e1ee;background:linear-gradient(180deg,#f9fcff,#eef5fc);transition:flex .55s cubic-bezier(.16,1,.3,1),background .3s,box-shadow .3s}
+        .workflow__panel:last-child{border-right:0}
+        .workflow__panel::before{content:'';position:absolute;z-index:2;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#2379dd,#69baff);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+        .workflow__panel.is-active::before{transform:scaleX(1)}
+        .workflow__panel.is-active{flex:1.9;background:linear-gradient(180deg,#fff,#e9f3fd);box-shadow:inset 0 0 0 1px rgba(69,141,219,.12)}
+        .workflow__panel:hover{background:linear-gradient(180deg,#fff,#eaf4ff)}
+        .workflow__select:focus-visible{outline:2px solid #317ed1;outline-offset:-4px}
+        .workflow__select{display:flex;width:100%;height:100%;flex-direction:column;align-items:stretch;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+        .workflow__panel-head{display:flex;justify-content:space-between;gap:8px;min-height:55px;padding:21px 19px 0;color:#2674c9;font:700 9px/1 var(--font-mono);letter-spacing:.12em}
+        .workflow__panel-head>span:last-child{color:#7589a0;white-space:nowrap}
+        .workflow__image{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,rgba(124,177,234,.2),rgba(221,237,251,.17) 51%,transparent 78%)}
+        .workflow__image::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 72%,rgba(235,245,254,.6));pointer-events:none}
+        .workflow__image img{width:95%;height:95%;object-fit:contain;filter:drop-shadow(0 20px 23px rgba(48,73,107,.2));transition:transform .7s cubic-bezier(.16,1,.3,1),filter .45s ease}
+        .workflow__panel.is-active .workflow__image img,.workflow__panel:hover .workflow__image img{transform:scale(1.05);filter:drop-shadow(0 24px 25px rgba(44,91,145,.25))}
+        .workflow__panel-foot{display:flex;flex-direction:column;min-height:150px;padding:17px 19px 44px}
+        .workflow__kicker{color:#3981ca;font:700 9px/1 var(--font-mono);letter-spacing:.13em;text-transform:uppercase}
+        .workflow__panel-foot strong{margin-top:10px;color:#14283f;font:650 clamp(23px,2.2vw,34px)/1 var(--font-display);letter-spacing:-.035em;white-space:nowrap}
+        .workflow__description{max-width:350px;max-height:0;overflow:hidden;opacity:0;color:#52677e;font-size:12px;line-height:1.5;transition:max-height .4s,opacity .3s,margin .3s}
+        .workflow__panel.is-active .workflow__description{max-height:70px;opacity:1;margin-top:10px}
+        .workflow__link{position:absolute;right:19px;bottom:17px;display:flex;align-items:center;gap:7px;color:#206cbd;font:700 9px/1 var(--font-mono);letter-spacing:.07em;text-decoration:none;text-transform:uppercase;opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s,gap .2s}
+        .workflow__panel.is-active .workflow__link{opacity:1;transform:none}.workflow__link:hover{color:#0e4d94;gap:11px}
+        @media(max-width:1050px){.workflow__gallery{height:490px}.workflow__panel-head{padding-inline:12px}.workflow__panel-head>span:last-child{display:none}.workflow__panel-foot{padding-inline:12px}.workflow__panel-foot strong{font-size:22px}.workflow__link{right:12px}}
+        @media(max-width:700px){.workflow__heading{display:block}.workflow__aside{max-width:450px;margin-top:17px}.workflow__gallery{height:auto;flex-direction:column}.workflow__panel{flex:none;height:94px;transition:height .5s cubic-bezier(.16,1,.3,1)}.workflow__panel.is-active{flex:none;height:395px}.workflow__select{position:relative}.workflow__panel-head{position:absolute;z-index:2;top:0;left:0;right:0;min-height:0;padding:14px}.workflow__panel-head>span:last-child{display:block}.workflow__image{position:absolute;inset:45px 0 130px;opacity:0;transition:opacity .3s}.workflow__panel.is-active .workflow__image{opacity:1}.workflow__panel-foot{position:absolute;left:0;right:0;bottom:0;min-height:0;padding:16px 15px 40px}.workflow__panel:not(.is-active) .workflow__panel-foot{bottom:0;padding:30px 15px 12px}.workflow__panel:not(.is-active) .workflow__kicker{display:none}.workflow__panel-foot strong{font-size:26px}.workflow__panel:not(.is-active) .workflow__panel-foot strong{margin:0}.workflow__description{font-size:12px}.workflow__link{right:15px;bottom:14px}}
+        @media(prefers-reduced-motion:reduce){.workflow__panel,.workflow__image,.workflow__image img,.workflow__description,.workflow__link{transition:none}}
+      `}</style>
+    </section>
+  );
+};
 
 export default OfferingsSection;

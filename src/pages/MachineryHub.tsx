@@ -9,14 +9,15 @@ import PageTransition from '@/components/PageTransition';
 import { productCategories, type Product } from '@/data/products';
 import { getCatalogueDocument } from '@/data/catalogueDocuments';
 import MachinePreviewModal from '@/components/ui/MachinePreviewModal';
+import { emitAgentSaiInteraction } from '@/lib/agentSaiEvents';
 
 const CATS = [
-  { id: 'all', label: 'All', icon: '⊞', color: '#3B82F6', desc: 'Browse everything' },
-  { id: 'pre-press',  label: 'Pre-Press',   icon: '◈', color: '#6366F1', desc: 'Plate & exposure' },
-  { id: 'press',      label: 'Press',        icon: '◉', color: '#3B82F6', desc: 'Offset & printing' },
-  { id: 'post-press', label: 'Post-Press',   icon: '◧', color: '#0EA5E9', desc: 'Cutting & finishing' },
-  { id: 'corrugation',label: 'Corrugation',  icon: '▦', color: '#10B981', desc: 'Board & packaging' },
-  { id: 'allied',     label: 'Allied',       icon: '◈', color: '#F59E0B', desc: 'Accessories' },
+  { id: 'all', label: 'All', icon: '⊞', color: '#2E90FF', desc: 'Browse everything' },
+  { id: 'pre-press',  label: 'Pre-Press',   icon: '◈', color: '#387DCF', desc: 'Plate & exposure' },
+  { id: 'press',      label: 'Press',        icon: '◉', color: '#2E90FF', desc: 'Offset & printing' },
+  { id: 'post-press', label: 'Post-Press',   icon: '◧', color: '#257FC7', desc: 'Cutting & finishing' },
+  { id: 'corrugation',label: 'Corrugation',  icon: '▦', color: '#2E77B6', desc: 'Board & packaging' },
+  { id: 'allied',     label: 'Allied',       icon: '◈', color: '#5687C5', desc: 'Accessories' },
 ];
 
 const MachineryHub = () => {
@@ -28,7 +29,7 @@ const MachineryHub = () => {
   const [filter, setFilter] = useState(initialCategory);
   const [search, setSearch] = useState('');
   const [visibleCount, setVisibleCount] = useState(20);
-  const [selectedMachine, setSelectedMachine] = useState<Product | null>(null);
+  const [selectedMachine, setSelectedMachine] = useState<(Product & { categoryName: string; categorySlug: string }) | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const categoryStripRef = useRef<HTMLDivElement>(null);
 
@@ -73,6 +74,8 @@ const MachineryHub = () => {
 
   const selectCategory = (categoryId: string) => {
     setFilter(categoryId);
+    const category = CATS.find((item) => item.id === categoryId);
+    if (category && categoryId !== 'all') emitAgentSaiInteraction({ type: 'category', category: category.label, categorySlug: category.id, count: countByCat[category.id] ?? 0 });
     const next = new URLSearchParams(searchParams);
     if (categoryId === 'all') next.delete('category');
     else next.set('category', categoryId);
@@ -94,6 +97,12 @@ const MachineryHub = () => {
   const visibleMachines = filtered.slice(0, visibleCount);
 
   useEffect(() => {
+    if (search.trim().length < 3 || filtered.length > 0) return;
+    const timer = window.setTimeout(() => emitAgentSaiInteraction({ type: 'search-empty', query: search.trim() }), 650);
+    return () => window.clearTimeout(timer);
+  }, [search, filtered.length]);
+
+  useEffect(() => {
     setVisibleCount(20);
   }, [filter, search]);
 
@@ -103,19 +112,19 @@ const MachineryHub = () => {
 
       {/* ── HERO ── */}
       <div style={{
-        background: 'linear-gradient(160deg, #060A10 0%, #0A1628 60%, #060A10 100%)',
+        background: 'linear-gradient(160deg, #05080E 0%, #0A1628 60%, #05080E 100%)',
         padding: 'clamp(40px,8vw,110px) clamp(16px,5vw,64px) clamp(32px,5vw,64px)',
         position: 'relative', overflow: 'hidden',
       }} className="min-[768px]:!pt-32">
         {/* Grid overlay */}
         <div style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
-          backgroundImage: 'linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(rgba(46,144,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(46,144,255,0.04) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
         }} />
         <div style={{
           position: 'absolute', top: '20%', right: '-5%', width: 400, height: 400, borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(46,144,255,0.08) 0%, transparent 70%)',
           pointerEvents: 'none',
         }} />
 
@@ -126,8 +135,8 @@ const MachineryHub = () => {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}
           >
-            <div style={{ width: 24, height: 1.5, background: '#3B82F6' }} />
-            <span style={{ fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#3B82F6', fontWeight: 700, fontFamily: "'Manrope', sans-serif" }}>
+            <div style={{ width: 24, height: 1.5, background: '#2E90FF' }} />
+            <span style={{ fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700, fontFamily: "'Manrope', sans-serif" }}>
               Machinery Catalogue
             </span>
           </motion.div>
@@ -143,7 +152,7 @@ const MachineryHub = () => {
             letterSpacing: '-0.045em', marginBottom: 28,
             whiteSpace: 'nowrap',
           }} className="max-[767px]:!whitespace-normal max-[767px]:!text-[42px]">
-            Find your <span style={{ color: '#60A5FA', fontStyle: 'italic', fontWeight: 400 }}>machine.</span>
+            Find your <span style={{ color: '#66B5FF', fontStyle: 'italic', fontWeight: 400 }}>machine.</span>
           </motion.h1>
 
           {/* Search bar */}
@@ -173,7 +182,7 @@ const MachineryHub = () => {
                 fontFamily: "'Manrope', sans-serif",
                 outline: 'none', transition: 'all 0.25s',
               }}
-              onFocus={(e) => { e.target.style.borderColor = '#3B82F6'; e.target.style.background = 'rgba(59,130,246,0.07)'; }}
+              onFocus={(e) => { e.target.style.borderColor = '#2E90FF'; e.target.style.background = 'rgba(46,144,255,0.07)'; }}
               onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.12)'; e.target.style.background = 'rgba(255,255,255,0.06)'; }}
             />
             {search && (
@@ -195,7 +204,7 @@ const MachineryHub = () => {
 
       {/* ── CATEGORY SELECTOR ── */}
       <div style={{
-        background: '#0D1421',
+        background: '#0E141F',
         borderBottom: '1px solid rgba(255,255,255,0.06)',
         padding: '0 clamp(16px,5vw,64px)',
         position: 'sticky', top: 0, zIndex: 30,
@@ -272,7 +281,7 @@ const MachineryHub = () => {
               <button onClick={() => { setFilter('all'); setSearch(''); }} style={{
                 display: 'flex', alignItems: 'center', gap: 5, fontFamily: "'Manrope', sans-serif",
                 fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase',
-                color: '#2563EB', background: 'rgba(59,130,246,0.07)', border: '1px solid rgba(59,130,246,0.18)',
+                color: '#2563EB', background: 'rgba(46,144,255,0.07)', border: '1px solid rgba(46,144,255,0.18)',
                 cursor: 'pointer', fontWeight: 700, padding: '6px 12px', borderRadius: 6,
               }}>
                 Clear ×
@@ -307,6 +316,7 @@ const MachineryHub = () => {
                     m={m}
                     i={i}
                     onSelect={(machine) => {
+                      emitAgentSaiInteraction({ type: 'machine-preview', machine: { id: m.id, name: m.name, categoryName: m.categoryName, categorySlug: m.categorySlug, description: m.description ?? '' } });
                       setSelectedMachine(machine);
                       const next = new URLSearchParams(searchParams);
                       next.set('category', m.categorySlug);
@@ -343,6 +353,7 @@ const MachineryHub = () => {
         <MachinePreviewModal
           product={selectedMachine}
           onClose={() => {
+            emitAgentSaiInteraction({ type: 'preview-closed', machine: { id: selectedMachine.id, name: selectedMachine.name, categoryName: selectedMachine.categoryName, categorySlug: selectedMachine.categorySlug, description: selectedMachine.description ?? '' } });
             setSelectedMachine(null);
             const next = new URLSearchParams(searchParams);
             next.delete('preview');
@@ -358,8 +369,8 @@ const MachineryHub = () => {
 
 /* ── Card ── */
 const CAT_COLORS: Record<string, string> = {
-  'pre-press': '#6366F1', press: '#3B82F6', 'post-press': '#0EA5E9',
-  corrugation: '#10B981', allied: '#F59E0B',
+  'pre-press': '#387DCF', press: '#2E90FF', 'post-press': '#257FC7',
+  corrugation: '#2E77B6', allied: '#5687C5',
 };
 
 const MachineCard = ({
@@ -367,10 +378,10 @@ const MachineCard = ({
 }: {
   m: Product & { categoryName: string; categorySlug: string };
   i: number;
-  onSelect: (m: Product) => void;
+  onSelect: (m: Product & { categoryName: string; categorySlug: string }) => void;
 }) => {
   const [hov, setHov] = useState(false);
-  const accent = CAT_COLORS[m.categorySlug] ?? '#3B82F6';
+  const accent = CAT_COLORS[m.categorySlug] ?? '#2E90FF';
   const catalogue = getCatalogueDocument(m.id);
   const cardDescription = catalogue?.summary ?? m.description;
 
@@ -389,18 +400,23 @@ const MachineCard = ({
       role="button"
       tabIndex={0}
       aria-label={`View details for ${m.name}`}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
+      onMouseEnter={() => {
+        setHov(true);
+        emitAgentSaiInteraction({ type: 'machine-hover', machine: { id: m.id, name: m.name, categoryName: m.categoryName, categorySlug: m.categorySlug, description: m.description ?? '' } });
+      }}
+      onMouseLeave={() => { setHov(false); emitAgentSaiInteraction({ type: 'machine-leave' }); }}
+      onFocus={() => setHov(true)}
+      onBlur={() => setHov(false)}
       style={{
         background: '#fff',
-        border: `1px solid ${hov ? accent + '40' : 'rgba(6,10,16,0.08)'}`,
-        borderRadius: 12,
+        border: `1px solid ${hov ? accent + '66' : '#dfe7f1'}`,
+        borderRadius: 8,
         overflow: 'hidden', cursor: 'pointer',
         transition: 'all 0.25s cubic-bezier(0.16,1,0.3,1)',
-        transform: hov ? 'translateY(-4px)' : 'none',
+        transform: hov ? 'translateY(-6px)' : 'none',
         boxShadow: hov
-          ? `0 16px 40px rgba(6,10,16,0.12), 0 0 0 1px ${accent}18`
-          : '0 2px 8px rgba(6,10,16,0.05)',
+          ? `0 22px 44px rgba(31,72,120,0.15), 0 0 0 1px ${accent}1c`
+          : '0 5px 18px rgba(42,75,112,0.055)',
         display: 'flex', flexDirection: 'column',
       }}
     >
@@ -416,7 +432,7 @@ const MachineCard = ({
       {/* Image */}
       <div style={{
         aspectRatio: '4/3', overflow: 'hidden',
-        background: '#F8F9FE',
+        background: 'radial-gradient(ellipse at 50% 65%,#ffffff,#edf4fb 85%)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         flexShrink: 0,
         borderBottom: '1px solid rgba(6,10,16,0.05)',
@@ -429,8 +445,8 @@ const MachineCard = ({
               width: '100%', height: '100%',
               objectFit: m.image.endsWith('.png') ? 'contain' : 'cover',
               padding: m.image.endsWith('.png') ? '12px' : undefined,
-              transform: hov ? 'scale(1.05)' : 'scale(1)',
-              transition: 'transform 0.45s cubic-bezier(0.16,1,0.3,1)',
+              transform: hov ? 'scale(1.06) translateY(-3px)' : 'scale(1)',
+              transition: 'transform 0.55s cubic-bezier(0.16,1,0.3,1)',
             }}
           />
         ) : (
@@ -472,8 +488,8 @@ const MachineCard = ({
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: 4, width: 'fit-content',
           fontSize: 8, letterSpacing: '0.16em', textTransform: 'uppercase',
-          color: accent, background: `${accent}12`, borderRadius: 4,
-          padding: '3px 8px', marginBottom: 8,
+          color: accent, background: 'transparent', borderRadius: 0,
+          padding: '0 0 0 7px', marginBottom: 9, borderLeft: `2px solid ${accent}`,
           fontFamily: "'Manrope', sans-serif", fontWeight: 700,
         }}>
           {m.categoryName}
@@ -483,7 +499,7 @@ const MachineCard = ({
         <div style={{
           fontFamily: "'Manrope', sans-serif",
           fontSize: 'clamp(12px,2.5vw,14px)', fontWeight: 700,
-          color: '#060A10', lineHeight: 1.3, marginBottom: 6,
+          color: '#05080E', lineHeight: 1.3, marginBottom: 6,
           letterSpacing: '-0.01em',
         }}>
           {m.name}

@@ -88,13 +88,13 @@ export default function CTAWithVerticalMarquee() {
         background: 'linear-gradient(180deg, #FAFBFE 0%, #F4F7FD 100%)',
         position: 'relative',
         overflow: 'hidden',
-        borderTop: '4px solid #060A10',
+        borderTop: '4px solid #05080E',
       }}
     >
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
         background:
-          'radial-gradient(circle at 12% 18%, rgba(59,130,246,0.11), transparent 30%), radial-gradient(circle at 82% 62%, rgba(13,20,33,0.06), transparent 34%)',
+          'radial-gradient(circle at 12% 18%, rgba(46,144,255,0.11), transparent 30%), radial-gradient(circle at 82% 62%, rgba(13,20,33,0.06), transparent 34%)',
       }} />
       <div style={{
         position: 'absolute', inset: 0,
@@ -197,7 +197,7 @@ export default function CTAWithVerticalMarquee() {
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 9,
                   padding: '15px 30px',
-                  background: '#060A10',
+                  background: '#05080E',
                   color: '#FFFFFF',
                   fontFamily: 'var(--font-mono)',
                   fontSize: 10, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase',
@@ -215,7 +215,7 @@ export default function CTAWithVerticalMarquee() {
                 }}
                 onMouseLeave={(e) => {
                   const el = e.currentTarget as HTMLElement;
-                  el.style.background = '#060A10';
+                  el.style.background = '#05080E';
                   el.style.transform = 'translateY(0)';
                   el.style.boxShadow = '0 4px 24px rgba(13,20,33,0.18), 0 0 0 1px rgba(255,255,255,0.06) inset';
                 }}
@@ -230,7 +230,7 @@ export default function CTAWithVerticalMarquee() {
                   display: 'inline-flex', alignItems: 'center', gap: 9,
                   padding: '15px 28px',
                   background: 'transparent',
-                  color: '#060A10',
+                  color: '#05080E',
                   fontFamily: 'var(--font-mono)',
                   fontSize: 10, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase',
                   textDecoration: 'none',
@@ -248,7 +248,7 @@ export default function CTAWithVerticalMarquee() {
                 onMouseLeave={(e) => {
                   const el = e.currentTarget as HTMLElement;
                   el.style.borderColor = 'rgba(13,20,33,0.15)';
-                  el.style.color = '#060A10';
+                  el.style.color = '#05080E';
                   el.style.transform = 'translateY(0)';
                   el.style.background = 'transparent';
                 }}

@@ -67,7 +67,7 @@ export function BlueShimmerText({
   return (
     <ShimmerText
       shimmerColor="rgba(147,197,253,0.95)"
-      baseColor="rgba(96,165,250,0.8)"
+      baseColor="rgba(102,181,255,0.8)"
       shimmerWidth={160}
       duration={duration}
       className={className}

@@ -48,7 +48,7 @@ const TestimonialCard = ({
           scale(${isCenter ? 1 : 0.86})
         `,
         boxShadow: isCenter
-          ? '0 32px 90px rgba(0,0,0,0.55), 0 0 0 1px rgba(96,165,250,0.1)'
+          ? '0 32px 90px rgba(0,0,0,0.55), 0 0 0 1px rgba(102,181,255,0.1)'
           : '0 20px 50px rgba(0,0,0,0.28)',
         pointerEvents: Math.abs(position) <= 1 ? 'auto' : 'none',
         opacity: Math.abs(position) > 1 ? 0 : isCenter ? 1 : 0.48,
@@ -59,7 +59,7 @@ const TestimonialCard = ({
         <img
           src={testimonial.imgSrc}
           alt={testimonial.name}
-          className="h-16 w-14 border border-white/10 bg-white/5 object-cover object-top shadow-[5px_5px_0_rgba(59,130,246,0.2)]"
+          className="h-16 w-14 border border-white/10 bg-white/5 object-cover object-top shadow-[5px_5px_0_rgba(46,144,255,0.2)]"
           loading="lazy"
           decoding="async"
         />

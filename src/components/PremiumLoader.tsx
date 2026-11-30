@@ -90,7 +90,7 @@ const PremiumLoader = ({ onComplete }: PremiumLoaderProps) => {
           animation: pl-mark .8s cubic-bezier(0.16,1,0.3,1) .05s both;
         }
 
-        /* Wordmark rides up behind its own mask. */
+        /* One unbroken wordmark keeps the company name immediately legible. */
         .pl__word { overflow: hidden; display: block; }
         .pl__word > span {
           display: block;
@@ -103,8 +103,7 @@ const PremiumLoader = ({ onComplete }: PremiumLoaderProps) => {
           white-space: nowrap;
           animation: pl-rise .9s cubic-bezier(0.16,1,0.3,1) both;
         }
-        .pl__word:nth-of-type(1) > span { animation-delay: .22s; }
-        .pl__word:nth-of-type(2) > span { animation-delay: .3s; }
+        .pl__word > span { animation-delay: .22s; }
 
         .pl__tag {
           margin-top: 14px;
@@ -168,8 +167,7 @@ const PremiumLoader = ({ onComplete }: PremiumLoaderProps) => {
         <div className="pl__stage">
           <img className="pl__mark" src={saiLogo} alt="" aria-hidden="true" />
 
-          <span className="pl__word"><span>SAI</span></span>
-          <span className="pl__word"><span>ENTERPRISES</span></span>
+          <span className="pl__word"><span>SAI ENTERPRISES</span></span>
 
           <div className="pl__tag">Graphic Machinery</div>
 

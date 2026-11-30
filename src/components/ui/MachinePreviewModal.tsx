@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Download, ExternalLink, FileText } from 'lucide-react';
+import { Download, ExternalLink, FileText, Sparkles } from 'lucide-react';
 import { Product } from '@/data/products';
 import { getCatalogueDocument } from '@/data/catalogueDocuments';
 import { InteractiveTravelCard } from '@/components/ui/3d-card';
+import { emitAgentSaiInteraction } from '@/lib/agentSaiEvents';
 
 interface Props {
   product: Product & { categoryName?: string; categorySlug?: string };
@@ -11,16 +12,16 @@ interface Props {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  'pre-press': '#6366F1',
-  press: '#3B82F6',
-  'post-press': '#0EA5E9',
-  corrugation: '#10B981',
-  allied: '#F59E0B',
+  'pre-press': '#387DCF',
+  press: '#2E90FF',
+  'post-press': '#257FC7',
+  corrugation: '#2E77B6',
+  allied: '#5687C5',
 };
 
 const MachinePreviewModal = ({ product: p, onClose }: Props) => {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const accent = CATEGORY_COLORS[p.category] ?? '#3B82F6';
+  const accent = CATEGORY_COLORS[p.category] ?? '#2E90FF';
   const catalogue = getCatalogueDocument(p.id);
   const effectiveSpecifications = {
     ...(p.specifications ?? {}),
@@ -222,7 +223,7 @@ const MachinePreviewModal = ({ product: p, onClose }: Props) => {
                     fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase',
                     color: 'rgba(15,34,51,0.58)',
                     padding: '7px 12px', border: '1px solid rgba(26,58,78,0.10)',
-                    width: 'fit-content', background: 'rgba(59,130,246,0.06)',
+                    width: 'fit-content', background: 'rgba(46,144,255,0.06)',
                     borderRadius: 999,
                   }}>
                     ◆ {p.brand}
@@ -408,6 +409,25 @@ const MachinePreviewModal = ({ product: p, onClose }: Props) => {
                 >
                   Contact Us →
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    window.setTimeout(() => emitAgentSaiInteraction({
+                      type: 'machine-ask',
+                      machine: { id: p.id, name: p.name, categoryName: p.categoryName ?? p.category, categorySlug: p.categorySlug ?? p.category, description: p.description ?? '' },
+                    }), 50);
+                  }}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 8,
+                    fontSize: 10, letterSpacing: '.07em', fontWeight: 700,
+                    padding: '12px 18px', background: '#eaf4ff',
+                    border: '1px solid #b9d8fa', color: '#205eac',
+                    borderRadius: 999, cursor: 'pointer',
+                  }}
+                >
+                  <Sparkles size={14} /> Ask Agent Sai
+                </button>
                 {p.categorySlug && (
                   <Link
                     to={`/machinery/${p.categorySlug}`}

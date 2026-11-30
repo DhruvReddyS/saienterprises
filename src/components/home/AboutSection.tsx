@@ -7,7 +7,7 @@ const items = [
 
 const AboutSection = () => (
   <section style={{
-    background: '#0D1421',
+    background: '#0E141F',
     borderTop: '1px solid rgba(255,255,255,0.05)',
     borderBottom: '1px solid rgba(255,255,255,0.05)',
     overflow: 'hidden', padding: '28px 0 16px',
@@ -22,11 +22,11 @@ const AboutSection = () => (
             color: 'rgba(255,255,255,0.5)', cursor: 'default',
             transition: 'color 0.2s',
           }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#3B82F6'; }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#2E90FF'; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)'; }}
           >
             {item}
-            <span style={{ color: '#3B82F6', fontSize: 8, opacity: 0.7 }}>◆</span>
+            <span style={{ color: '#2E90FF', fontSize: 8, opacity: 0.7 }}>◆</span>
           </span>
         ))}
       </div>

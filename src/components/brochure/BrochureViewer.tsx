@@ -34,7 +34,7 @@ const TOTAL = ALL_PAGES.length;
 /* ── Category accent colors ── */
 const ACCENT: Record<string, string> = {
   'pre-press': '#6366F1',
-  press: '#3B82F6',
+  press: '#2E90FF',
   'post-press': '#0EA5E9',
   corrugation: '#10B981',
   allied: '#F59E0B',
@@ -43,21 +43,21 @@ const ACCENT: Record<string, string> = {
 /* ── Page content renderers ── */
 const CoverPage = () => (
   <div style={{
-    height: '100%', background: 'linear-gradient(135deg, #060A10 0%, #0D1F3C 60%, #060A10 100%)',
+    height: '100%', background: 'linear-gradient(135deg, #05080E 0%, #0D1F3C 60%, #05080E 100%)',
     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
     padding: 48, textAlign: 'center', position: 'relative', overflow: 'hidden',
   }}>
     <div style={{
       position: 'absolute', inset: 0, opacity: 0.05,
-      backgroundImage: 'radial-gradient(circle at 50% 50%, #3B82F6 1px, transparent 1px)',
+      backgroundImage: 'radial-gradient(circle at 50% 50%, #2E90FF 1px, transparent 1px)',
       backgroundSize: '28px 28px',
     }} />
     <div style={{
       position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)',
       width: '60%', height: '2px',
-      background: 'linear-gradient(90deg, transparent, #3B82F6, transparent)',
+      background: 'linear-gradient(90deg, transparent, #2E90FF, transparent)',
     }} />
-    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', color: '#3B82F6', marginBottom: 24, textTransform: 'uppercase' }}>
+    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', color: '#2E90FF', marginBottom: 24, textTransform: 'uppercase' }}>
       Established 2000 · Hyderabad
     </div>
     <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(36px,5vw,56px)', fontWeight: 700, color: '#fff', lineHeight: 0.9, marginBottom: 8 }}>
@@ -66,7 +66,7 @@ const CoverPage = () => (
     <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(18px,2.5vw,26px)', fontWeight: 300, color: 'rgba(255,255,255,0.7)', letterSpacing: '0.25em', textTransform: 'uppercase', marginBottom: 40 }}>
       Enterprises
     </div>
-    <div style={{ width: 48, height: 1, background: '#3B82F6', marginBottom: 32 }} />
+    <div style={{ width: 48, height: 1, background: '#2E90FF', marginBottom: 32 }} />
     <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(22px,3vw,32px)', fontWeight: 300, fontStyle: 'italic', color: 'rgba(255,255,255,0.6)', lineHeight: 1.3 }}>
       Graphic Machinery<br />Catalogue 2026
     </div>
@@ -85,18 +85,18 @@ const TocPage = () => (
     height: '100%', background: '#F8FAFE',
     display: 'flex', flexDirection: 'column', padding: '40px 36px', overflow: 'hidden',
   }}>
-    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.28em', color: '#3B82F6', marginBottom: 8, textTransform: 'uppercase' }}>
+    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.28em', color: '#2E90FF', marginBottom: 8, textTransform: 'uppercase' }}>
       Contents
     </div>
-    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 32, fontWeight: 600, color: '#060A10', marginBottom: 32 }}>
+    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 32, fontWeight: 600, color: '#05080E', marginBottom: 32 }}>
       Categories
     </div>
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
       {productCategories.map((cat) => (
         <div key={cat.id} style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: 12, borderBottom: '1px solid rgba(0,0,0,0.07)' }}>
-          <div style={{ width: 4, height: 28, background: ACCENT[cat.id] ?? '#3B82F6', flexShrink: 0 }} />
+          <div style={{ width: 4, height: 28, background: ACCENT[cat.id] ?? '#2E90FF', flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 18, fontWeight: 600, color: '#060A10' }}>{cat.name}</div>
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 18, fontWeight: 600, color: '#05080E' }}>{cat.name}</div>
             <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: 'rgba(0,0,0,0.4)', marginTop: 1 }}>{cat.products.length} machines</div>
           </div>
         </div>
@@ -109,11 +109,11 @@ const TocPage = () => (
 );
 
 const CategoryIntroPage = ({ category }: { category: ProductCategory }) => {
-  const accent = ACCENT[category.id] ?? '#3B82F6';
+  const accent = ACCENT[category.id] ?? '#2E90FF';
   return (
     <div style={{
       height: '100%', position: 'relative', overflow: 'hidden',
-      background: `linear-gradient(135deg, #060A10 0%, #0D1421 100%)`,
+      background: `linear-gradient(135deg, #05080E 0%, #0E141F 100%)`,
       display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '40px 36px',
     }}>
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: accent }} />
@@ -125,7 +125,7 @@ const CategoryIntroPage = ({ category }: { category: ProductCategory }) => {
       {category.heroImage && (
         <div style={{ position: 'absolute', inset: 0 }}>
           <img src={category.heroImage} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.12 }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #060A10 40%, rgba(6,10,16,0.6))' }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #05080E 40%, rgba(6,10,16,0.6))' }} />
         </div>
       )}
       <div style={{ position: 'relative', zIndex: 2 }}>
@@ -148,7 +148,7 @@ const CategoryIntroPage = ({ category }: { category: ProductCategory }) => {
 };
 
 const MachinePage = ({ product, category }: { product: Product; category: ProductCategory }) => {
-  const accent = ACCENT[category.id] ?? '#3B82F6';
+  const accent = ACCENT[category.id] ?? '#2E90FF';
   const hasImage = !!product.image;
 
   return (
@@ -161,7 +161,7 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
         <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.24em', textTransform: 'uppercase', color: accent, marginBottom: 4 }}>
           {category.name}
         </div>
-        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 18, fontWeight: 600, color: '#060A10', lineHeight: 1.1 }}>
+        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 18, fontWeight: 600, color: '#05080E', lineHeight: 1.1 }}>
           {product.name}
         </div>
       </div>
@@ -205,7 +205,7 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
                 <span key={s} style={{
                   fontFamily: "'Manrope', sans-serif", fontSize: 9,
                   padding: '2px 8px', border: `1px solid ${accent}33`,
-                  color: '#060A10', background: `${accent}0A`,
+                  color: '#05080E', background: `${accent}0A`,
                 }}>
                   {s}
                 </span>
@@ -235,7 +235,7 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
             {Object.entries(product.specifications).slice(0, 3).map(([k, v]) => (
               <div key={k} style={{ display: 'flex', gap: 8, paddingBottom: 3, borderBottom: '1px solid rgba(0,0,0,0.05)', marginBottom: 3 }}>
                 <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: 'rgba(0,0,0,0.4)', minWidth: 80, flexShrink: 0 }}>{k}</span>
-                <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: '#060A10', fontWeight: 500 }}>{v}</span>
+                <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: '#05080E', fontWeight: 500 }}>{v}</span>
               </div>
             ))}
           </div>
@@ -260,15 +260,15 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
 const BackPage = () => (
   <div style={{
     height: '100%',
-    background: 'linear-gradient(135deg, #060A10 0%, #0D1F3C 100%)',
+    background: 'linear-gradient(135deg, #05080E 0%, #0D1F3C 100%)',
     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
     padding: 48, textAlign: 'center', position: 'relative',
   }}>
-    <div style={{ width: 48, height: 1, background: '#3B82F6', marginBottom: 32 }} />
+    <div style={{ width: 48, height: 1, background: '#2E90FF', marginBottom: 32 }} />
     <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(28px,4vw,40px)', fontWeight: 300, fontStyle: 'italic', color: '#fff', lineHeight: 1.3, marginBottom: 32 }}>
-      "We Believe in<br /><em style={{ color: '#3B82F6' }}>Long-Term Relationships"</em>
+      "We Believe in<br /><em style={{ color: '#2E90FF' }}>Long-Term Relationships"</em>
     </div>
-    <div style={{ width: 48, height: 1, background: '#3B82F6', marginBottom: 40 }} />
+    <div style={{ width: 48, height: 1, background: '#2E90FF', marginBottom: 40 }} />
     <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.22em', color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', lineHeight: 2 }}>
       Sai Enterprises, Hyderabad<br />
       +91-9312175513 · +91-9397678950<br />
@@ -368,7 +368,7 @@ const BrochureViewer = () => {
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
   return (
-    <div style={{ background: '#060A10', minHeight: '80vh', padding: '0', position: 'relative' }}>
+    <div style={{ background: '#05080E', minHeight: '80vh', padding: '0', position: 'relative' }}>
       {/* Toolbar */}
       <div style={{
         background: 'rgba(13,20,33,0.95)', borderBottom: '1px solid rgba(255,255,255,0.07)',
@@ -404,7 +404,7 @@ const BrochureViewer = () => {
               color: '#fff', outline: 'none',
               transition: 'border-color 0.2s',
             }}
-            onFocus={(e) => { e.target.style.borderColor = '#3B82F6'; }}
+            onFocus={(e) => { e.target.style.borderColor = '#2E90FF'; }}
             onBlur={(e) => { e.target.style.borderColor = 'rgba(255,255,255,0.1)'; }}
           />
         </div>
@@ -418,9 +418,9 @@ const BrochureViewer = () => {
               style={{
                 fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.16em',
                 textTransform: 'uppercase', padding: '6px 12px',
-                background: currentSpread >= spread ? `${ACCENT[cat.id] ?? '#3B82F6'}22` : 'transparent',
-                border: `1px solid ${currentSpread >= spread ? (ACCENT[cat.id] ?? '#3B82F6') + '55' : 'rgba(255,255,255,0.12)'}`,
-                color: currentSpread >= spread ? (ACCENT[cat.id] ?? '#3B82F6') : 'rgba(255,255,255,0.45)',
+                background: currentSpread >= spread ? `${ACCENT[cat.id] ?? '#2E90FF'}22` : 'transparent',
+                border: `1px solid ${currentSpread >= spread ? (ACCENT[cat.id] ?? '#2E90FF') + '55' : 'rgba(255,255,255,0.12)'}`,
+                color: currentSpread >= spread ? (ACCENT[cat.id] ?? '#2E90FF') : 'rgba(255,255,255,0.45)',
                 cursor: 'pointer', transition: 'all 0.2s', whiteSpace: 'nowrap',
               }}
             >
@@ -514,7 +514,7 @@ const BrochureViewer = () => {
             disabled={!canGoBack}
             style={{
               position: 'absolute', left: -56, top: '50%', transform: 'translateY(-50%)',
-              width: 44, height: 44, background: canGoBack ? '#3B82F6' : 'rgba(255,255,255,0.06)',
+              width: 44, height: 44, background: canGoBack ? '#2E90FF' : 'rgba(255,255,255,0.06)',
               border: 'none', cursor: canGoBack ? 'pointer' : 'default',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 18, color: '#fff',
@@ -528,7 +528,7 @@ const BrochureViewer = () => {
             disabled={!canGoForward}
             style={{
               position: 'absolute', right: -56, top: '50%', transform: 'translateY(-50%)',
-              width: 44, height: 44, background: canGoForward ? '#3B82F6' : 'rgba(255,255,255,0.06)',
+              width: 44, height: 44, background: canGoForward ? '#2E90FF' : 'rgba(255,255,255,0.06)',
               border: 'none', cursor: canGoForward ? 'pointer' : 'default',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 18, color: '#fff',
@@ -554,7 +554,7 @@ const BrochureViewer = () => {
                 style={{
                   width: isActive ? 24 : isCatIntro ? 14 : 8,
                   height: 8,
-                  background: isActive ? '#3B82F6' : isCatIntro ? (accent ?? 'rgba(255,255,255,0.25)') : 'rgba(255,255,255,0.12)',
+                  background: isActive ? '#2E90FF' : isCatIntro ? (accent ?? 'rgba(255,255,255,0.25)') : 'rgba(255,255,255,0.12)',
                   border: 'none', cursor: 'pointer', padding: 0,
                   transition: 'all 0.25s', flexShrink: 0,
                 }}

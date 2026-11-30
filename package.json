@@ -2,7 +2,7 @@
   "name": "sai-enterprises",
   "private": true,
   "version": "1.0.0",
-  "description": "Sai Enterprises \u2014 Graphic Machinery Suppliers, India & East Africa",
+  "description": "Sai Enterprises — Graphic Machinery Suppliers, India & East Africa",
   "author": "Sai Enterprises",
   "type": "module",
   "scripts": {
@@ -17,6 +17,8 @@
     "bundle": "npm run build && node scripts/make-bundles.mjs"
   },
   "dependencies": {
+    "@bible-strong/avatar-core": "file:vendor/bible-strong-avatar-core-0.1.0.tgz",
+    "@bible-strong/avatar-react": "file:vendor/bible-strong-avatar-react-0.1.0.tgz",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.11",
     "@radix-ui/react-alert-dialog": "^1.1.14",
@@ -70,7 +72,7 @@
     "tailwind-merge": "^2.6.0",
     "vaul": "^0.9.9",
     "world-atlas": "^2.0.2",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",

@@ -78,12 +78,12 @@ const testimonials: StaggerTestimonial[] = [
 
 const TestimonialsSection = () => (
   <section className="relative overflow-hidden bg-[linear-gradient(180deg,#050810,#091426_48%,#050810)] py-16 sm:py-20">
-    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_70%_at_center,black,transparent)]" />
+    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(46,144,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(46,144,255,0.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_75%_70%_at_center,black,transparent)]" />
     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[580px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-[110px]" />
 
     <header className="relative z-10 mx-auto max-w-3xl px-6 text-center">
       <div className="inline-flex items-center gap-2 border border-white/10 bg-white/[0.04] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.3em] text-blue-300">
-        <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.8)]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(102,181,255,0.8)]" />
         Client stories
       </div>
       <h2 className="mt-6 font-serif text-4xl leading-[0.95] text-white sm:text-6xl">

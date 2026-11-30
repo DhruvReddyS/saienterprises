@@ -49,19 +49,19 @@ const markerPalette: Record<MarkerTone, { fill: string; soft: string; ring: stri
   india: {
     fill: "#ffffff",
     soft: "rgba(255,255,255,0.18)",
-    ring: "rgba(96,165,250,0.42)",
+    ring: "rgba(102,181,255,0.42)",
     text: "#f8fbff",
   },
   overseas: {
-    fill: "#60a5fa",
-    soft: "rgba(96,165,250,0.22)",
-    ring: "rgba(96,165,250,0.45)",
+    fill: "#66B5FF",
+    soft: "rgba(102,181,255,0.22)",
+    ring: "rgba(102,181,255,0.45)",
     text: "#d8eafe",
   },
   reach: {
-    fill: "#3b82f6",
-    soft: "rgba(59,130,246,0.18)",
-    ring: "rgba(59,130,246,0.34)",
+    fill: "#2E90FF",
+    soft: "rgba(46,144,255,0.18)",
+    ring: "rgba(46,144,255,0.34)",
     text: "#d5e5ff",
   },
 };
@@ -69,7 +69,7 @@ const markerPalette: Record<MarkerTone, { fill: string; soft: string; ring: stri
 export function WorldMap({
   dots = [],
   markers = [],
-  lineColor = "#60a5fa",
+  lineColor = "#66B5FF",
   showLabels = true,
   labelClassName = "text-xs",
   animationDuration = 1.9,
@@ -87,7 +87,7 @@ export function WorldMap({
         radius: 0.22,
         color: darkMode ? "#FFFF7F24" : "#0f172a24",
         shape: "circle",
-        backgroundColor: darkMode ? "#060A10" : "#ffffff",
+        backgroundColor: darkMode ? "#05080E" : "#ffffff",
       }),
     [darkMode, map]
   );
@@ -112,7 +112,7 @@ export function WorldMap({
   const useStandalonePointLabels = markers.length === 0;
 
   return (
-    <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[28px] bg-[#060A10] font-sans md:aspect-[2.18/1]">
+    <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[28px] bg-[#05080E] font-sans md:aspect-[2.18/1]">
       <img
         src={`data:image/svg+xml;utf8,${encodeURIComponent(svgMap)}`}
         className="pointer-events-none h-full w-full select-none object-cover [mask-image:linear-gradient(to_bottom,transparent,white_12%,white_90%,transparent)]"
@@ -120,7 +120,7 @@ export function WorldMap({
         draggable={false}
       />
 
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_52%_48%,rgba(59,130,246,0.12),transparent_34%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent_26%,rgba(6,10,16,0.12)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_52%_48%,rgba(46,144,255,0.12),transparent_34%),linear-gradient(180deg,rgba(255,255,255,0.02),transparent_26%,rgba(6,10,16,0.12)_100%)]" />
 
       <svg
         ref={svgRef}

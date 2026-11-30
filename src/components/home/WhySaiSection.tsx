@@ -77,7 +77,7 @@ const tiles: Tile[] = [
     icon: <img src={largestSellingBadge} alt="Largest Selling" loading="lazy" decoding="async" style={{ width: 24, height: 24, objectFit: 'contain' }} />,
     kicker: 'Market Lead',
     title: 'Largest Distributor',
-    subtitle: "India's #1 paper cutter distributor. 90% market share.",
+    subtitle: "India's leading paper cutter distributor, with machines and service support nationwide.",
     accent: BRAND,
     col: 'span 3',
   },
@@ -126,7 +126,7 @@ const TileCard = ({ item, delay, on }: { item: Tile; delay: number; on: boolean 
 
   return (
     <motion.div
-      whileHover={{ y: -6, scale: 1.015, transition: { type: 'spring', stiffness: 280, damping: 22 } }}
+      whileHover={{ y: -4, transition: { duration: 0.22, ease: 'easeOut' } }}
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       initial={{ opacity: 0, y: 28 }}
@@ -134,25 +134,24 @@ const TileCard = ({ item, delay, on }: { item: Tile; delay: number; on: boolean 
       transition={{ duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] }}
       style={{
         gridColumn: item.col,
-        padding: item.featured ? '30px 26px' : '26px 24px',
+        padding: '24px 22px',
         background: hov
-          ? `linear-gradient(165deg, #ffffff 0%, ${item.accent}0A 100%)`
-          : 'linear-gradient(165deg, #ffffff 0%, #F7F9FD 100%)',
+          ? '#FFFFFF'
+          : '#FDFEFF',
         boxShadow: hov
-          ? `0 30px 64px -18px rgba(10,20,40,0.22), 0 6px 16px -6px rgba(10,20,40,0.12), inset 0 1px 0 #fff`
-          : '0 2px 4px rgba(10,20,40,0.04), 0 10px 26px -14px rgba(10,20,40,0.14), inset 0 1px 0 #fff',
-        border: `1px solid ${hov ? `${item.accent}33` : 'rgba(13,20,33,0.08)'}`,
-        transition: 'box-shadow 0.35s, background 0.3s, border-color 0.3s',
+          ? '0 18px 34px -20px rgba(20,49,93,.35), 0 0 0 1px rgba(46,144,255,.4)'
+          : '0 1px 2px rgba(10,20,40,.04)',
+        border: `1px solid ${hov ? 'rgba(46,144,255,.55)' : 'rgba(28,54,89,.13)'}`,
+        transition: 'box-shadow 0.25s, background 0.25s, border-color 0.25s',
         cursor: 'default', overflow: 'hidden', position: 'relative',
-        borderRadius: 14,
+        borderRadius: 3,
       }}
       className="max-lg:!col-span-full"
     >
       {/* Left accent bar */}
       <div style={{
-        position: 'absolute', left: 0, top: 10, bottom: 10, width: 3,
-        borderRadius: '0 3px 3px 0',
-        background: `linear-gradient(180deg, ${item.accent}, ${item.accent}44)`,
+        position: 'absolute', left: 0, top: 0, bottom: 0, width: 3,
+        background: item.accent,
         transform: hov ? 'scaleY(1)' : 'scaleY(0)',
         transformOrigin: 'top',
         transition: 'transform 0.4s cubic-bezier(0.16,1,0.3,1)',
@@ -167,14 +166,6 @@ const TileCard = ({ item, delay, on }: { item: Tile; delay: number; on: boolean 
         transition: 'transform 0.5s cubic-bezier(0.16,1,0.3,1)',
       }} />
 
-      {/* Diagonal shimmer on hover */}
-      <div style={{
-        position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: `linear-gradient(115deg, transparent 30%, ${item.accent}07 50%, transparent 70%)`,
-        transform: hov ? 'translateX(0%)' : 'translateX(-100%)',
-        transition: 'transform 0.6s ease',
-      }} />
-
       {/* Icon + kicker */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18, position: 'relative' }}>
         <motion.span
@@ -184,7 +175,7 @@ const TileCard = ({ item, delay, on }: { item: Tile; delay: number; on: boolean 
             color: item.accent,
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
             width: 38, height: 38, flexShrink: 0,
-            borderRadius: 11,
+            borderRadius: 2,
             background: hov ? `${item.accent}1A` : `${item.accent}0F`,
             border: `1px solid ${item.accent}22`,
             boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.8)',
@@ -266,12 +257,12 @@ const WhySaiSection = () => {
       {/* Dot grid bg */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        backgroundImage: 'radial-gradient(circle, rgba(59,130,246,0.06) 1px, transparent 1px)',
+        backgroundImage: 'radial-gradient(circle, rgba(46,144,255,0.06) 1px, transparent 1px)',
         backgroundSize: '36px 36px',
       }} />
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(circle at 8% 18%, rgba(59,130,246,0.08) 0%, transparent 30%), radial-gradient(circle at 90% 8%, rgba(59,130,246,0.05) 0%, transparent 22%)',
+        background: 'radial-gradient(circle at 8% 18%, rgba(46,144,255,0.08) 0%, transparent 30%), radial-gradient(circle at 90% 8%, rgba(46,144,255,0.05) 0%, transparent 22%)',
       }} />
 
       <div ref={reveal.ref} style={{ maxWidth: 1300, margin: '0 auto', padding: '0 56px', position: 'relative', zIndex: 2 }}
@@ -299,10 +290,10 @@ const WhySaiSection = () => {
 
             <h2 style={{
               fontSize: 'clamp(38px,4.6vw,68px)', fontWeight: 800,
-              lineHeight: 0.96, color: '#060A10', margin: '0 0 16px',
+              lineHeight: 0.96, color: '#05080E', margin: '0 0 16px',
             }}>
               Trusted by scale.<br />
-              <span style={{ color: '#1565E0', fontWeight: 600 }}>Backed by consistency.</span>
+              <span className="text-gradient-blue-light" style={{ fontWeight: 600 }}>Backed by consistency.</span>
             </h2>
 
             <p style={{
@@ -339,8 +330,8 @@ const WhySaiSection = () => {
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(12, 1fr)',
-          gap: 6,
-        }} className="max-lg:!grid-cols-1 max-lg:!gap-2">
+          gap: 4,
+        }} className="max-lg:!grid-cols-1 max-lg:!gap-1">
           {tiles.map((item, index) => (
             <TileCard key={item.title} item={item} delay={0.04 + index * 0.05} on={reveal.on} />
           ))}

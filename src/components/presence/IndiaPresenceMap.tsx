@@ -15,7 +15,7 @@ const TYPE_COLORS: Record<PresenceType, string> = {
   headquarters: '#FACC15',   // gold
   salesOffice:  '#EF4444',   // red
   serviceCentre:'#22C55E',   // green
-  salesPartner: '#3B82F6',   // blue
+  salesPartner: '#2E90FF',   // blue
 };
 
 function getPrimaryType(cityId: string): PresenceType {
@@ -82,8 +82,8 @@ const IndiaPresenceMap = ({ selectedCityId, onSelectCity }: Props) => {
             <path
               key={loc.id}
               d={loc.path}
-              fill={cityInState ? 'rgba(96,165,250,0.12)' : 'rgba(255,255,255,0.025)'}
-              stroke={cityInState ? 'rgba(96,165,250,0.28)' : 'rgba(255,255,255,0.08)'}
+              fill={cityInState ? 'rgba(102,181,255,0.12)' : 'rgba(255,255,255,0.025)'}
+              stroke={cityInState ? 'rgba(102,181,255,0.28)' : 'rgba(255,255,255,0.08)'}
               strokeWidth="0.6"
               style={{
                 transition: 'fill 0.4s ease, stroke 0.4s ease',

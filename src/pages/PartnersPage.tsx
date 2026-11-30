@@ -176,7 +176,7 @@ const whySai = [
 ];
 
 const WHY_SAI_ICONS = [PlugConnectedIcon, WrenchIcon, PackageIcon, RulerIcon];
-const WHY_SAI_ACCENTS = ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6'];
+const WHY_SAI_ACCENTS = ['#2E90FF', '#4BA8FF', '#2378DB', '#76BDFF'];
 
 /* ── Why Sai Card ── */
 const WhySaiCard = ({ w, wi, on }: { w: typeof whySai[0]; wi: number; on: boolean }) => {
@@ -193,42 +193,30 @@ const WhySaiCard = ({ w, wi, on }: { w: typeof whySai[0]; wi: number; on: boolea
       onMouseEnter={() => { setHov(true); iconRef.current?.startAnimation(); }}
       onMouseLeave={() => { setHov(false); iconRef.current?.stopAnimation(); }}
       style={{
-        background: hov ? '#FFFFFF' : '#F0F4FF',
-        border: `1px solid ${hov ? `${accent}35` : 'rgba(0,0,0,0.07)'}`,
-        padding: 'clamp(28px,4vw,48px)',
-        display: 'flex', flexDirection: 'column', gap: 20,
+        background: hov ? 'rgba(46,144,255,.055)' : 'transparent',
+        borderBottom: '1px solid rgba(12,54,105,.16)',
+        padding: 'clamp(22px,2.8vw,36px)',
+        display: 'grid', gridTemplateColumns: '52px minmax(0,1fr)', gap: '10px 18px',
         cursor: 'default', position: 'relative', overflow: 'hidden',
         transition: 'background 0.4s ease, border-color 0.4s ease',
-        boxShadow: hov ? `0 12px 40px rgba(0,0,0,0.08), 0 0 0 1px ${accent}20` : '0 2px 12px rgba(0,0,0,0.04)',
+        boxShadow: 'none',
       }}
     >
-      {/* Ghost number watermark */}
-      <div style={{
-        position: 'absolute', top: -16, right: 20,
-        fontFamily: "'Manrope', sans-serif",
-        fontSize: 120, fontWeight: 700, lineHeight: 1,
-        color: 'transparent',
-        WebkitTextStroke: `1px ${accent}22`,
-        userSelect: 'none', pointerEvents: 'none',
-      }}>
-        {w.num}
-      </div>
-
       {/* Accent line top */}
       <motion.div
-        animate={hov ? { scaleX: 1 } : { scaleX: 0 }}
-        initial={{ scaleX: 0 }}
+        animate={hov ? { scaleY: 1 } : { scaleY: 0 }}
+        initial={{ scaleY: 0 }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         style={{
-          position: 'absolute', top: 0, left: 0, right: 0, height: 2,
-          background: `linear-gradient(to right, ${accent}, transparent)`,
-          transformOrigin: 'left',
+          position: 'absolute', top: 0, left: 0, bottom: 0, width: 2,
+          background: 'linear-gradient(to bottom,#2E90FF,#66B5FF,transparent)',
+          transformOrigin: 'top',
         }}
       />
 
       {/* Icon */}
       <div style={{
-        width: 52, height: 52, borderRadius: 12,
+        width: 52, height: 52, borderRadius: 7,
         background: `${accent}12`,
         border: `1px solid ${accent}28`,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -245,8 +233,8 @@ const WhySaiCard = ({ w, wi, on }: { w: typeof whySai[0]; wi: number; on: boolea
       {/* Content */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, position: 'relative' }}>
         <div style={{
-          fontFamily: "'Manrope', sans-serif", fontSize: 15, fontWeight: 700,
-          color: '#060A10', lineHeight: 1.3, letterSpacing: '-0.01em',
+          fontFamily: "'Manrope', sans-serif", fontSize: 17, fontWeight: 700,
+          color: '#05080E', lineHeight: 1.3, letterSpacing: '-0.01em',
         }}>
           {w.title}
         </div>
@@ -259,7 +247,7 @@ const WhySaiCard = ({ w, wi, on }: { w: typeof whySai[0]; wi: number; on: boolea
       </div>
 
       {/* Bottom accent tag */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 'auto', paddingTop: 16, borderTop: '1px solid rgba(0,0,0,0.07)' }}>
+      <div style={{ gridColumn: 2, display: 'flex', alignItems: 'center', gap: 8, paddingTop: 8 }}>
         <div style={{ width: 6, height: 6, borderRadius: '50%', background: accent, boxShadow: `0 0 8px ${accent}80` }} />
         <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: accent, fontWeight: 700 }}>
           {['Authorized Dealer', 'Full Support', 'Stock Ready', 'Free Sizing'][wi]}
@@ -272,7 +260,7 @@ const WhySaiCard = ({ w, wi, on }: { w: typeof whySai[0]; wi: number; on: boolea
 const partnerProof = [
   { val: 'Since 2000', label: 'Exclusive India Agent' },
   { val: "India's #1", label: 'Paper Cutter Distributor' },
-  { val: '90%', label: 'Fully Automatic Cutter Share' },
+  { val: 'India-wide', label: 'Service Support' },
   { val: '490+', label: 'HPM Cutters Placed' },
 ];
 
@@ -290,7 +278,7 @@ const ProductCard = ({ p, i }: { p: typeof hpmProducts[0]; i: number }) => {
         background: hov
           ? 'linear-gradient(180deg, #0D1A2D 0%, #070C14 100%)'
           : 'linear-gradient(180deg, #0A101B 0%, #05080D 100%)',
-        border: `1px solid ${hov ? 'rgba(96,165,250,0.32)' : 'rgba(255,255,255,0.08)'}`,
+        border: `1px solid ${hov ? 'rgba(102,181,255,0.32)' : 'rgba(255,255,255,0.08)'}`,
         overflow: 'visible',
         cursor: 'default',
         transition: 'background 0.4s ease, border-color 0.4s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1)',
@@ -301,7 +289,7 @@ const ProductCard = ({ p, i }: { p: typeof hpmProducts[0]; i: number }) => {
     >
       {/* Image */}
       <div style={{
-        background: 'radial-gradient(circle at 50% 38%, rgba(96,165,250,0.16), transparent 58%), linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015))',
+        background: 'radial-gradient(circle at 50% 38%, rgba(102,181,255,0.16), transparent 58%), linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015))',
         height: 235,
         display: 'flex',
         alignItems: 'center',
@@ -346,7 +334,7 @@ const ProductCard = ({ p, i }: { p: typeof hpmProducts[0]; i: number }) => {
         {/* Badges */}
         <div style={{ position: 'absolute', top: 14, left: 14, right: 14, display: 'flex', gap: 6, zIndex: 2, flexWrap: 'wrap' }}>
           <div style={{
-            background: '#3B82F6', border: '1px solid rgba(96,165,250,0.35)',
+            background: '#2E90FF', border: '1px solid rgba(102,181,255,0.35)',
             padding: '5px 9px',
             fontFamily: "'Manrope', sans-serif", fontSize: 7.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#fff',
             fontWeight: 800,
@@ -392,7 +380,7 @@ const ProductCard = ({ p, i }: { p: typeof hpmProducts[0]; i: number }) => {
               border: '1px solid rgba(255,255,255,0.07)',
               minHeight: 64,
             }}>
-              <span style={{ display: 'block', fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(96,165,250,0.78)', fontWeight: 800 }}>{s.k}</span>
+              <span style={{ display: 'block', fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(102,181,255,0.78)', fontWeight: 800 }}>{s.k}</span>
               <span style={{ display: 'block', marginTop: 8, fontFamily: "'Manrope', sans-serif", fontSize: 11.5, color: 'rgba(255,255,255,0.86)', fontWeight: 800, lineHeight: 1.25, overflowWrap: 'anywhere' }}>{s.v}</span>
             </div>
           ))}
@@ -407,7 +395,7 @@ const ProductCard = ({ p, i }: { p: typeof hpmProducts[0]; i: number }) => {
             gap: 10,
             padding: '13px 0 0',
             borderTop: '1px solid rgba(255,255,255,0.08)',
-            color: hov ? '#93C5FD' : 'rgba(255,255,255,0.56)',
+            color: hov ? '#A8D2FF' : 'rgba(255,255,255,0.56)',
             textDecoration: 'none',
             fontFamily: "'Manrope', sans-serif",
             fontSize: 10,
@@ -435,13 +423,13 @@ const PartnersPage = () => {
   const saiHpmReveal = useReveal(0.12);
   const [proofOn, setProofOn] = useState(false);
   useEffect(() => { const t = setTimeout(() => setProofOn(true), 700); return () => clearTimeout(t); }, []);
-  const pCount90 = useCounter(90, proofOn);
   const pCount490 = useCounter(490, proofOn);
+  const pCount2000 = useCounter(2000, proofOn);
 
   useEffect(() => {
     setPageMeta(
-      'Machinery Partners & Brands | Sai Enterprises',
-      'Explore Sai Enterprises machinery partners and brands, including HPM paper cutters, Heidelberg, Komori and global print-finishing manufacturers.',
+      'HPM Paper Cutting Machinery | Sai Enterprises',
+      'Explore HPM paper cutters, pile handling and finishing machinery through Sai Enterprises, sole India agent since 2000.',
     );
   }, []);
 
@@ -455,13 +443,13 @@ const PartnersPage = () => {
 
       {/* ── HERO ── */}
       <div style={{
-        background: '#060A10', position: 'relative', overflow: 'hidden',
+        background: '#05080E', position: 'relative', overflow: 'hidden',
         minHeight: '100dvh', display: 'flex', flexDirection: 'column',
       }}>
         {/* Fine grid */}
         <div style={{
           position: 'absolute', inset: 0, pointerEvents: 'none',
-          backgroundImage: 'radial-gradient(circle, rgba(59,130,246,0.04) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(circle, rgba(46,144,255,0.04) 1px, transparent 1px)',
           backgroundSize: '36px 36px',
         }} />
 
@@ -469,7 +457,7 @@ const PartnersPage = () => {
         <div style={{
           position: 'absolute', top: '38%', left: '50%', transform: 'translate(-50%,-50%)',
           width: '80vw', height: '60vw', maxWidth: 1100, maxHeight: 700,
-          background: 'radial-gradient(ellipse, rgba(59,130,246,0.09) 0%, transparent 65%)',
+          background: 'radial-gradient(ellipse, rgba(46,144,255,0.09) 0%, transparent 65%)',
           pointerEvents: 'none', filter: 'blur(60px)',
         }} />
 
@@ -483,7 +471,7 @@ const PartnersPage = () => {
             fontFamily: "'Manrope', sans-serif",
             fontSize: 'clamp(200px,28vw,440px)', fontWeight: 700, fontStyle: 'italic',
             color: 'transparent',
-            WebkitTextStroke: '1px rgba(59,130,246,0.11)',
+            WebkitTextStroke: '1px rgba(46,144,255,0.11)',
             pointerEvents: 'none', zIndex: 1,
             letterSpacing: '-0.04em', lineHeight: 1,
             userSelect: 'none',
@@ -493,7 +481,7 @@ const PartnersPage = () => {
         {/* Top accent line */}
         <div style={{
           position: 'absolute', top: 0, left: 0, right: 0, height: 1,
-          background: 'linear-gradient(90deg, transparent 0%, rgba(59,130,246,0.55) 45%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, rgba(46,144,255,0.55) 45%, transparent 100%)',
           pointerEvents: 'none',
         }} />
 
@@ -513,10 +501,10 @@ const PartnersPage = () => {
               <div style={{ width: 1, height: 28, background: 'rgba(255,255,255,0.12)' }} />
               <div style={{
                 fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.32em',
-                textTransform: 'uppercase', color: '#3B82F6', fontWeight: 700,
+                textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700,
                 display: 'flex', alignItems: 'center', gap: 8,
               }}>
-                <span style={{ display: 'inline-block', width: 5, height: 5, borderRadius: '50%', background: '#3B82F6' }} />
+                <span style={{ display: 'inline-block', width: 5, height: 5, borderRadius: '50%', background: '#2E90FF' }} />
                 Exclusive India Partner Since 2000
               </div>
             </motion.div>
@@ -530,10 +518,11 @@ const PartnersPage = () => {
                 {[
                   { text: 'The only authorized', size: 'clamp(22px,4.2vw,62px)', weight: 300, color: 'rgba(255,255,255,0.38)', italic: true, delay: 0.08 },
                   { text: 'HPM source', size: 'clamp(42px,8.5vw,130px)', weight: 700, color: '#fff', italic: false, delay: 0.16 },
-                  { text: 'in India.', size: 'clamp(32px,6.5vw,98px)', weight: 600, color: '#3B82F6', italic: false, delay: 0.24 },
+                  { text: 'in India.', size: 'clamp(32px,6.5vw,98px)', weight: 600, color: '#2E90FF', italic: false, delay: 0.24 },
                 ].map((line) => (
                   <motion.span
                     key={line.text}
+                    className={line.text === 'in India.' ? 'text-gradient-brand' : undefined}
                     initial={{ opacity: 0, x: 40 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 1.1, delay: line.delay, ease: [0.16, 1, 0.3, 1] }}
@@ -582,11 +571,11 @@ const PartnersPage = () => {
               </p>
               <Link to="/contact?ref=hpm" style={{
                 fontFamily: "'Manrope', sans-serif", fontSize: 10.5, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700,
-                padding: '13px 30px', background: '#3B82F6', color: '#fff',
+                padding: '13px 30px', background: '#2E90FF', color: '#fff',
                 textDecoration: 'none', transition: 'background 0.2s', flexShrink: 0,
               }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = '#2563EB'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#3B82F6'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#2E90FF'; }}
               >
                 Enquire About HPM →
               </Link>
@@ -601,9 +590,9 @@ const PartnersPage = () => {
               className="max-[767px]:!grid-cols-2"
             >
               {[
-                { primary: 'Since', primary2: '2000', label: 'Exclusive India Agent', accent: '#3B82F6', ghost: '2000', isText: true },
+                { primary: 'Since', primary2: String(pCount2000), label: 'Exclusive India Agent', accent: '#2E90FF', ghost: '2000', isText: true },
                 { primary: "India's", primary2: '#1', label: 'Paper Cutter Distributor', accent: '#FACC15', ghost: '#1', isText: true },
-                { primary: null, counter: pCount90, suffix: '%', label: 'Fully Automatic Cutter Share', accent: '#10B981', ghost: '90%', isText: false },
+                { primary: 'India-wide', primary2: 'Support', label: 'Installation & Service', accent: '#10B981', ghost: 'HPM', isText: true },
                 { primary: null, counter: pCount490, suffix: '+', label: 'HPM Cutters Placed', accent: '#6366F1', ghost: '490', isText: false },
               ].map((s, i) => (
                 <div
@@ -693,7 +682,7 @@ const PartnersPage = () => {
         {/* Bottom fade */}
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0, height: 80,
-          background: 'linear-gradient(to bottom, transparent, #060A10)',
+          background: 'linear-gradient(to bottom, transparent, #05080E)',
           pointerEvents: 'none',
         }} />
       </div>
@@ -702,13 +691,13 @@ const PartnersPage = () => {
       <div style={{ background: '#F5F8FF', borderTop: '1px solid rgba(13,20,33,0.08)', padding: 'clamp(56px,8vw,110px) 0' }}>
         <div style={{ maxWidth: 1300, margin: '0 auto', padding: '0 64px' }} className="max-md:!px-7 max-[767px]:!px-4">
           <div style={{ marginBottom: 60 }}>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div style={{ width: 28, height: 1, background: '#3B82F6' }} />
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ width: 28, height: 1, background: '#2E90FF' }} />
               HPM History
             </div>
-            <h2 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(34px,4.8vw,68px)', fontWeight: 800, color: '#060A10', letterSpacing: '-0.04em', lineHeight: 0.95 }}>
+            <h2 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(34px,4.8vw,68px)', fontWeight: 800, color: '#05080E', letterSpacing: '-0.04em', lineHeight: 0.95 }}>
               A precision timeline,<br />
-              <span style={{ color: '#3B82F6', fontStyle: 'italic', fontWeight: 500 }}>built for print floors.</span>
+              <span className="text-gradient-blue-light" style={{ fontStyle: 'italic', fontWeight: 500 }}>built for print floors.</span>
             </h2>
           </div>
 
@@ -717,48 +706,13 @@ const PartnersPage = () => {
             position: 'relative',
             overflow: 'hidden',
             background: 'linear-gradient(145deg, #FFFFFF 0%, #EEF5FF 52%, #F8FBFF 100%)',
-            border: '1px solid rgba(59,130,246,0.16)',
+            border: '1px solid rgba(46,144,255,0.16)',
             boxShadow: '0 34px 110px rgba(13,20,33,0.10), inset 0 1px 0 rgba(255,255,255,0.88)',
           }}>
             <div style={{
               position: 'absolute',
               inset: 0,
-              background: 'radial-gradient(circle at 78% 28%, rgba(59,130,246,0.13) 0%, transparent 42%)',
-              pointerEvents: 'none',
-            }} />
-            <div style={{
-              position: 'absolute',
-              right: -30,
-              top: -30,
-              fontFamily: "'Manrope', sans-serif",
-              fontSize: 'clamp(76px,10vw,140px)',
-              fontWeight: 800,
-              fontStyle: 'italic',
-              color: 'transparent',
-              WebkitTextStroke: '1px rgba(59,130,246,0.11)',
-              lineHeight: 1,
-              pointerEvents: 'none',
-            }}>
-              HPM
-            </div>
-            <div style={{
-              position: 'absolute',
-              left: 34,
-              bottom: 34,
-              width: 170,
-              height: 170,
-              border: '1px solid rgba(59,130,246,0.12)',
-              borderRadius: '50%',
-              pointerEvents: 'none',
-            }} />
-            <div style={{
-              position: 'absolute',
-              left: 76,
-              bottom: 76,
-              width: 104,
-              height: 104,
-              border: '1px solid rgba(59,130,246,0.16)',
-              borderRadius: '50%',
+              background: 'radial-gradient(circle at 78% 28%, rgba(46,144,255,0.13) 0%, transparent 42%)',
               pointerEvents: 'none',
             }} />
 
@@ -784,7 +738,7 @@ const PartnersPage = () => {
                     transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
                     style={{
                       height: '100%',
-                      background: 'linear-gradient(90deg, #2563EB, #60A5FA)',
+                      background: 'linear-gradient(90deg, #2563EB, #66B5FF)',
                     }}
                   />
                 </div>
@@ -819,7 +773,7 @@ const PartnersPage = () => {
                     top: 18,
                     bottom: 18,
                     width: 1,
-                    background: 'linear-gradient(to bottom, rgba(59,130,246,0.28), rgba(13,20,33,0.06))',
+                    background: 'linear-gradient(to bottom, rgba(46,144,255,0.28), rgba(13,20,33,0.06))',
                   }} />
                   {hpmHistory.map((h, i) => {
                     const active = activeHistoryIdx === i;
@@ -836,8 +790,8 @@ const PartnersPage = () => {
                           border: 'none',
                           cursor: 'pointer',
                           padding: '14px 16px',
-                          background: active ? '#060A10' : 'rgba(255,255,255,0.72)',
-                          color: active ? '#fff' : '#060A10',
+                          background: active ? '#05080E' : 'rgba(255,255,255,0.72)',
+                          color: active ? '#fff' : '#05080E',
                           boxShadow: active ? '0 18px 44px rgba(6,10,16,0.18)' : '0 12px 30px rgba(13,20,33,0.045)',
                           transition: 'background 0.25s, color 0.25s, box-shadow 0.25s',
                           position: 'relative',
@@ -851,9 +805,9 @@ const PartnersPage = () => {
                           width: 10,
                           height: 10,
                           borderRadius: '50%',
-                          background: active ? '#3B82F6' : '#D8E6FF',
+                          background: active ? '#2E90FF' : '#D8E6FF',
                           border: '2px solid #F5F8FF',
-                          boxShadow: active ? '0 0 0 6px rgba(59,130,246,0.12)' : 'none',
+                          boxShadow: active ? '0 0 0 6px rgba(46,144,255,0.12)' : 'none',
                         }} />
                         <span style={{
                           position: 'absolute',
@@ -861,14 +815,14 @@ const PartnersPage = () => {
                           top: 0,
                           bottom: 0,
                           width: 3,
-                          background: active ? '#3B82F6' : 'rgba(59,130,246,0.18)',
+                          background: active ? '#2E90FF' : 'rgba(46,144,255,0.18)',
                         }} />
                         <span style={{
                           display: 'block',
                           fontFamily: "'Manrope', sans-serif",
                           fontSize: 20,
                           fontWeight: 900,
-                          color: active ? '#60A5FA' : '#2563EB',
+                          color: active ? '#66B5FF' : '#2563EB',
                           lineHeight: 1,
                           marginBottom: 8,
                         }}>
@@ -901,7 +855,7 @@ const PartnersPage = () => {
                       position: 'relative',
                       minHeight: 360,
                       background: 'linear-gradient(135deg, rgba(255,255,255,0.98), rgba(239,246,255,0.84))',
-                      border: '1px solid rgba(59,130,246,0.16)',
+                      border: '1px solid rgba(46,144,255,0.16)',
                       boxShadow: '0 22px 70px rgba(13,20,33,0.09)',
                       padding: 'clamp(26px,4vw,50px)',
                       overflow: 'hidden',
@@ -913,22 +867,9 @@ const PartnersPage = () => {
                       top: 0,
                       bottom: 0,
                       width: 5,
-                      background: 'linear-gradient(to bottom, #3B82F6, #60A5FA, transparent)',
+                      background: 'linear-gradient(to bottom, #2E90FF, #66B5FF, transparent)',
                     }} />
                     <BrandImage src={hpmLogo} alt="HPM" style={{ position: 'absolute', right: 28, top: 28, height: 26, opacity: 0.9 }} />
-                    <div style={{
-                      position: 'absolute',
-                      right: 16,
-                      bottom: -8,
-                      fontFamily: "'Manrope', sans-serif",
-                      fontSize: 'clamp(54px,7vw,96px)',
-                      fontWeight: 900,
-                      color: 'rgba(59,130,246,0.09)',
-                      lineHeight: 1,
-                      letterSpacing: '-0.05em',
-                    }}>
-                      {hpmHistory[activeHistoryIdx].year}
-                    </div>
                     <div style={{ position: 'relative', zIndex: 1 }}>
                       <div style={{
                         fontFamily: "'Manrope', sans-serif",
@@ -936,7 +877,7 @@ const PartnersPage = () => {
                         fontWeight: 900,
                         letterSpacing: '-0.08em',
                         lineHeight: 0.9,
-                        color: '#060A10',
+                        color: '#05080E',
                         marginBottom: 24,
                       }}>
                         {hpmHistory[activeHistoryIdx].year}
@@ -947,8 +888,8 @@ const PartnersPage = () => {
                         gap: 10,
                         padding: '8px 12px',
                         borderRadius: 999,
-                        background: 'rgba(59,130,246,0.08)',
-                        border: '1px solid rgba(59,130,246,0.18)',
+                        background: 'rgba(46,144,255,0.08)',
+                        border: '1px solid rgba(46,144,255,0.18)',
                         color: '#2563EB',
                         fontFamily: "'Manrope', sans-serif",
                         fontSize: 9,
@@ -957,14 +898,14 @@ const PartnersPage = () => {
                         fontWeight: 800,
                         marginBottom: 22,
                       }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#60A5FA', boxShadow: '0 0 12px #60A5FA' }} />
+                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#66B5FF', boxShadow: '0 0 12px #66B5FF' }} />
                         HPM Evolution
                       </div>
                       <h3 style={{
                         fontFamily: "'Manrope', sans-serif",
                         fontSize: 'clamp(25px,3.1vw,38px)',
                         fontWeight: 800,
-                        color: '#060A10',
+                        color: '#05080E',
                         lineHeight: 1.12,
                         letterSpacing: '-0.03em',
                         marginBottom: 18,
@@ -982,28 +923,6 @@ const PartnersPage = () => {
                       }}>
                         {hpmHistory[activeHistoryIdx].detail}
                       </p>
-                      <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                        gap: 10,
-                        marginTop: 28,
-                        maxWidth: 560,
-                      }} className="max-sm:!grid-cols-1">
-                        {[
-                          ['Focus', activeHistoryIdx < 2 ? 'Manufacturing' : activeHistoryIdx === 2 ? 'India agency' : 'Automation'],
-                          ['Impact', activeHistoryIdx === 2 ? 'Sai + HPM' : 'Precision systems'],
-                          ['Stage', hpmHistory[activeHistoryIdx].year],
-                        ].map(([k, v]) => (
-                          <div key={k} style={{
-                            padding: '13px 14px',
-                            background: 'rgba(59,130,246,0.055)',
-                            border: '1px solid rgba(59,130,246,0.12)',
-                          }}>
-                            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#2563EB', fontWeight: 900 }}>{k}</div>
-                            <div style={{ marginTop: 6, fontFamily: "'Manrope', sans-serif", fontSize: 12, color: '#060A10', fontWeight: 800 }}>{v}</div>
-                          </div>
-                        ))}
-                      </div>
                       {hpmHistory[activeHistoryIdx].year === '2000' && (
                         <div style={{ marginTop: 28, display: 'flex', alignItems: 'center', gap: 12 }}>
                           <BrandImage src={saiLogo} alt="Sai Enterprises" style={{ height: 22, opacity: 0.78 }} />
@@ -1025,7 +944,7 @@ const PartnersPage = () => {
                       minHeight: 360,
                       position: 'relative',
                       overflow: 'hidden',
-                      background: '#060A10',
+                      background: '#05080E',
                       border: '1px solid rgba(13,20,33,0.08)',
                       display: 'flex',
                       alignItems: 'center',
@@ -1036,7 +955,7 @@ const PartnersPage = () => {
                     <div style={{
                       position: 'absolute',
                       inset: 0,
-                      background: 'radial-gradient(circle at 50% 45%, rgba(59,130,246,0.20), transparent 58%)',
+                      background: 'radial-gradient(circle at 50% 45%, rgba(46,144,255,0.20), transparent 58%)',
                     }} />
                     <div style={{
                       position: 'absolute',
@@ -1052,7 +971,7 @@ const PartnersPage = () => {
                       letterSpacing: '0.18em',
                       textTransform: 'uppercase',
                       fontWeight: 900,
-                      color: '#60A5FA',
+                      color: '#66B5FF',
                     }}>
                       {hpmProducts[activeHistoryIdx % hpmProducts.length].code}
                     </div>
@@ -1092,7 +1011,7 @@ const PartnersPage = () => {
 
       {/* ── HPM MACHINE RANGE, filtered grid ── */}
       <div style={{
-        background: 'linear-gradient(180deg, #060A10 0%, #08111F 54%, #060A10 100%)',
+        background: 'linear-gradient(180deg, #05080E 0%, #08111F 54%, #05080E 100%)',
         padding: '100px 0',
         borderTop: '1px solid rgba(255,255,255,0.05)',
         position: 'relative',
@@ -1101,14 +1020,14 @@ const PartnersPage = () => {
         <div style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(rgba(46,144,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(46,144,255,0.04) 1px, transparent 1px)',
           backgroundSize: '58px 58px',
           pointerEvents: 'none',
         }} />
         <div style={{ maxWidth: 1300, margin: '0 auto', padding: '0 64px', position: 'relative', zIndex: 1 }} className="max-md:!px-7 max-[767px]:!px-4">
           <div style={{ marginBottom: 48 }}>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
-              <div style={{ width: 28, height: 1, background: '#3B82F6' }} />
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ width: 28, height: 1, background: '#2E90FF' }} />
               HPM Machine Range
             </div>
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: 24 }}>
@@ -1142,13 +1061,13 @@ const PartnersPage = () => {
                     fontFamily: "'Manrope', sans-serif",
                     fontSize: 9.5, letterSpacing: '0.22em', textTransform: 'uppercase', fontWeight: 700,
                     padding: '11px 22px',
-                    background: isActive ? '#3B82F6' : 'transparent',
-                    border: `1px solid ${isActive ? '#3B82F6' : 'transparent'}`,
+                    background: isActive ? '#2E90FF' : 'transparent',
+                    border: `1px solid ${isActive ? '#2E90FF' : 'transparent'}`,
                     color: isActive ? '#fff' : 'rgba(255,255,255,0.4)',
                     cursor: 'pointer', transition: 'all 0.25s cubic-bezier(0.16,1,0.3,1)',
                     display: 'flex', alignItems: 'center', gap: 8,
                   }}
-                  onMouseEnter={(e) => { if (!isActive) { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(59,130,246,0.4)'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.7)'; } }}
+                  onMouseEnter={(e) => { if (!isActive) { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(46,144,255,0.4)'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.7)'; } }}
                   onMouseLeave={(e) => { if (!isActive) { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.08)'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.4)'; } }}
                 >
                   {cat}
@@ -1186,7 +1105,7 @@ const PartnersPage = () => {
       {/* ── WHY SAI FOR HPM, light theme cards ── */}
       <div ref={saiHpmReveal.ref} style={{ background: '#F8FAFC', padding: 'clamp(64px,8vw,100px) 0', borderTop: '1px solid rgba(0,0,0,0.07)', position: 'relative', overflow: 'hidden' }}>
         {/* Ambient glow */}
-        <div style={{ position: 'absolute', top: '10%', left: '20%', width: 480, height: 480, borderRadius: '50%', background: 'radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: '10%', left: '20%', width: 480, height: 480, borderRadius: '50%', background: 'radial-gradient(circle, rgba(46,144,255,0.06) 0%, transparent 70%)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: '5%', right: '15%', width: 360, height: 360, borderRadius: '50%', background: 'radial-gradient(circle, rgba(99,102,241,0.04) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
         <div style={{ maxWidth: 1300, margin: '0 auto', padding: '0 clamp(20px,5vw,64px)', position: 'relative', zIndex: 1 }}>
@@ -1205,62 +1124,30 @@ const PartnersPage = () => {
               <h2 style={{
                 fontFamily: "'Manrope', sans-serif",
                 fontSize: 'clamp(32px,4.5vw,60px)', fontWeight: 600, lineHeight: 0.95,
-                color: '#060A10', letterSpacing: '-0.025em', margin: 0,
+                color: '#05080E', letterSpacing: '-0.025em', margin: 0,
               }}>
                 Authorized. Accountable.<br />
-                <span style={{ color: '#2563EB', fontStyle: 'italic', fontWeight: 300 }}>The only source you need.</span>
+                <span className="text-gradient-blue-light" style={{ fontStyle: 'italic', fontWeight: 400 }}>The only source you need.</span>
               </h2>
             </div>
             <Link to="/contact?ref=hpm" style={{
               fontFamily: "'Manrope', sans-serif",
               fontSize: 10.5, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700,
-              padding: '13px 28px', background: '#3B82F6', color: '#fff',
+              padding: '13px 28px', background: '#2E90FF', color: '#fff',
               textDecoration: 'none', transition: 'background 0.2s', whiteSpace: 'nowrap', alignSelf: 'flex-end',
             }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = '#2563EB'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#3B82F6'; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#2E90FF'; }}
             >
               Enquire About HPM →
             </Link>
           </motion.div>
 
           {/* 2×2 animated cards */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 2 }} className="max-[767px]:!grid-cols-1">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '0 28px', borderTop: '1px solid rgba(12,54,105,.16)' }} className="max-[767px]:!grid-cols-1">
             {whySai.map((w, wi) => (
               <WhySaiCard key={w.num} w={w} wi={wi} on={saiHpmReveal.on} />
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── BROCHURE CTA ── */}
-      <div style={{ background: '#060A10', padding: '80px 64px', textAlign: 'center', borderTop: '1px solid rgba(255,255,255,0.05)' }}
-        className="max-md:!px-7 max-[767px]:!px-4 max-[767px]:!py-12"
-      >
-        <div style={{ maxWidth: 640, margin: '0 auto' }}>
-          <h2 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(28px,3.5vw,44px)', fontWeight: 300, color: '#fff', lineHeight: 1.1, marginBottom: 36 }}>
-            Need HPM pricing or sizing guidance?
-          </h2>
-          <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/contact?ref=hpm" style={{
-              fontFamily: "'Manrope', sans-serif", fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 700,
-              padding: '13px 28px', background: '#3B82F6', color: '#fff', textDecoration: 'none', transition: 'background 0.2s',
-            }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = '#2563EB'; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = '#3B82F6'; }}
-            >
-              Contact for HPM →
-            </Link>
-            <Link to="/brochure" style={{
-              fontFamily: "'Manrope', sans-serif", fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: 600,
-              padding: '13px 28px', background: 'transparent', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.6)',
-              textDecoration: 'none', transition: 'all 0.2s',
-            }}
-              onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#3B82F6'; el.style.color = '#3B82F6'; }}
-              onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = 'rgba(255,255,255,0.15)'; el.style.color = 'rgba(255,255,255,0.6)'; }}
-            >
-              Open Brochure Viewer →
-            </Link>
           </div>
         </div>
       </div>

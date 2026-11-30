@@ -5,8 +5,8 @@ export const contactInquirySchema = z.object({
   email: z.string().trim().email('Please enter a valid email address.').max(254),
   company: z.string().trim().max(120, 'Company name is too long.').optional(),
   phone: z.string().trim().max(30, 'Phone number is too long.').optional(),
-  category: z.string().trim().max(100).optional(),
-  machine: z.string().trim().max(180).optional(),
+  category: z.string().trim().max(300).optional(),
+  machine: z.string().trim().max(10000).optional(),
   message: z.string().trim().min(10, 'Please add a little more detail (at least 10 characters).').max(3000, 'Message is too long.'),
   website: z.string().max(0, 'Spam check failed.'),
 });

@@ -63,6 +63,9 @@
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Microphone stays allowed for the chatbot's voice input; nothing else is used.
+  Header set Permissions-Policy "camera=(), geolocation=(), payment=(), usb=(), microphone=(self)"
+  Header set Cross-Origin-Opener-Policy "same-origin"
 </IfModule>
 
 # 4. Correct types for fonts and modern image formats

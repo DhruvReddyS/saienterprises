@@ -25,8 +25,8 @@ const AnimatedScanLoader = () => {
       <span className="animate-cut block transition-all duration-700 ease-out">
         {loaderWords[index]}
       </span>
-      <div className="animate-scan absolute left-0 top-0 z-0 h-[7px] w-full rounded-full bg-[#60A5FA]/45 blur-[12px] transition-all duration-700 ease-out" />
-      <div className="animate-scan absolute left-0 top-0 z-[1] h-[4px] w-full rounded-full bg-[#60A5FA] opacity-95 shadow-[0_0_24px_rgba(96,165,250,0.72)] transition-all duration-700 ease-out" />
+      <div className="animate-scan absolute left-0 top-0 z-0 h-[7px] w-full rounded-full bg-[#66B5FF]/45 blur-[12px] transition-all duration-700 ease-out" />
+      <div className="animate-scan absolute left-0 top-0 z-[1] h-[4px] w-full rounded-full bg-[#66B5FF] opacity-95 shadow-[0_0_24px_rgba(102,181,255,0.72)] transition-all duration-700 ease-out" />
     </div>
   );
 };

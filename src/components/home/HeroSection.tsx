@@ -2,7 +2,6 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { Link } from 'react-router-dom';
@@ -94,59 +93,6 @@ const machines: HeroMachine[] = [
 
 const CYCLE_MS = 5600;
 
-const precisionCurve = [
-  { y: 8, rotate: -5.5, rotateY: 7, z: 0 },
-  { y: 4, rotate: -4, rotateY: 5, z: 5 },
-  { y: 1, rotate: -2.5, rotateY: 3, z: 10 },
-  { y: -2, rotate: -1.25, rotateY: 1.5, z: 15 },
-  { y: -4, rotate: 0, rotateY: 0, z: 18 },
-  { y: -2, rotate: 1.25, rotateY: -1.5, z: 15 },
-  { y: 1, rotate: 2.5, rotateY: -3, z: 10 },
-  { y: 4, rotate: 4, rotateY: -5, z: 5 },
-  { y: 8, rotate: 5.5, rotateY: -7, z: 0 },
-];
-
-const motionCurve = [
-  { y: -4, rotate: 4.5, rotateY: 6, z: 2 },
-  { y: -1, rotate: 3.25, rotateY: 4, z: 6 },
-  { y: 2, rotate: 2, rotateY: 2, z: 10 },
-  { y: 4, rotate: 1, rotateY: 1, z: 13 },
-  { y: 6, rotate: 0, rotateY: 0, z: 15 },
-  { y: 4, rotate: -1, rotateY: -1, z: 13 },
-  { y: 2, rotate: -2, rotateY: -2, z: 10 },
-  { y: -1, rotate: -3.25, rotateY: -4, z: 6 },
-  { y: -4, rotate: -4.5, rotateY: -6, z: 2 },
-];
-
-const curvedLetterStyle = (
-  curve: (typeof precisionCurve)[number],
-  index: number,
-) => ({
-  '--letter-y': `${curve.y}px`,
-  '--letter-r': `${curve.rotate}deg`,
-  '--letter-ry': `${curve.rotateY}deg`,
-  '--letter-z': `${curve.z}px`,
-  '--letter-index': index,
-}) as CSSProperties;
-
-const renderCurvedText = (
-  text: string,
-  curve: typeof precisionCurve,
-) => (
-  <>
-    {[...text].map((letter, index) => (
-      <b
-        key={`${letter}-${index}`}
-        aria-hidden="true"
-        data-letter={letter === ' ' ? '\u00A0' : letter}
-        style={curvedLetterStyle(curve[index], index)}
-      >
-        {letter === ' ' ? '\u00A0' : letter}
-      </b>
-    ))}
-  </>
-);
-
 const HeroSection = () => {
   const heroRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -228,6 +174,7 @@ const HeroSection = () => {
     >
       <div className="clean-hero__glow" aria-hidden="true" />
       <div className="clean-hero__grid" aria-hidden="true" />
+      <div className="clean-hero__traces" aria-hidden="true"><i /><i /><i /></div>
 
       <div className="clean-hero__top">
         <div className="clean-partnership">
@@ -238,8 +185,8 @@ const HeroSection = () => {
       </div>
 
       <h1 className="clean-headline" aria-label="Precision in motion">
-        <span data-text="PRECISION">{renderCurvedText('PRECISION', precisionCurve)}</span>
-        <strong data-text="IN MOTION">{renderCurvedText('IN MOTION', motionCurve)}</strong>
+        <span>PRECISION</span>
+        <strong>IN MOTION.</strong>
       </h1>
 
       <div className="clean-machine-stage" key={current.title}>
@@ -263,14 +210,6 @@ const HeroSection = () => {
         <div className="clean-machine-shadow" aria-hidden="true" />
       </div>
 
-      <div className="clean-intro">
-        <span>Graphic machinery · Est. 2000</span>
-        <p>Production systems selected, installed and supported by one experienced partner.</p>
-        <Link to="/machinery?category=post-press">
-          Explore HPM machinery <ArrowUpRight size={15} />
-        </Link>
-      </div>
-
       <article className="clean-system-card">
         <div className="clean-system-card__head">
           <span>{current.detail}</span>
@@ -291,15 +230,6 @@ const HeroSection = () => {
         <p>{current.eyebrow}</p>
         <h2>{current.title}</h2>
         <span>{current.description}</span>
-
-        <div className="clean-system-card__specs">
-          {current.specs.map((spec, index) => (
-            <div key={spec}>
-              <b>0{index + 1}</b>
-              <span>{spec}</span>
-            </div>
-          ))}
-        </div>
 
         <div className="clean-system-card__actions">
           <Link
@@ -373,7 +303,7 @@ const HeroSection = () => {
           pointer-events: none;
           background: radial-gradient(
             330px circle at var(--hero-pointer-x) var(--hero-pointer-y),
-            rgba(96,165,250,.075),
+            rgba(102,181,255,.075),
             transparent 68%
           );
           transition: opacity .45s ease;
@@ -388,7 +318,7 @@ const HeroSection = () => {
           height: 430px;
           border-radius: 50%;
           transform: translate(-50%, -50%);
-          background: radial-gradient(ellipse, rgba(59,130,246,.13), rgba(24,53,86,.045) 48%, transparent 72%);
+          background: radial-gradient(ellipse, rgba(46,144,255,.13), rgba(24,53,86,.045) 48%, transparent 72%);
           filter: blur(14px);
           pointer-events: none;
           animation: clean-ambient-breathe 9s ease-in-out infinite;
@@ -478,7 +408,7 @@ const HeroSection = () => {
 
         .clean-sequence b {
           padding-left: 10px;
-          color: #93c5fd;
+          color: #A8D2FF;
           border-left: 1px solid rgba(255,255,255,.12);
         }
 
@@ -567,14 +497,14 @@ const HeroSection = () => {
         }
 
         .clean-headline span > b::after {
-          -webkit-text-stroke: 1.35px rgba(96,165,250,.32);
+          -webkit-text-stroke: 1.35px rgba(102,181,255,.32);
           text-shadow:
-            0 2px 0 rgba(59,130,246,.14),
+            0 2px 0 rgba(46,144,255,.14),
             0 7px 13px rgba(0,0,0,.3);
         }
 
         .clean-headline strong > b::after {
-          -webkit-text-stroke: 1.2px rgba(96,165,250,.42);
+          -webkit-text-stroke: 1.2px rgba(102,181,255,.42);
           transform: translate3d(4px, 7px, -4px);
           filter: blur(.15px);
         }
@@ -590,7 +520,7 @@ const HeroSection = () => {
           inset: 0;
           color: transparent;
           -webkit-text-stroke: 1px rgba(191,219,254,.72);
-          filter: drop-shadow(0 0 8px rgba(59,130,246,.38));
+          filter: drop-shadow(0 0 8px rgba(46,144,255,.38));
           clip-path: inset(0 0 94% 0);
           opacity: .72;
           animation: clean-type-scan 5.6s cubic-bezier(.4,0,.2,1) infinite;
@@ -617,7 +547,7 @@ const HeroSection = () => {
           text-shadow:
             0 0 2px rgba(255,255,255,.42),
             0 16px 30px rgba(0,0,0,.58),
-            0 0 22px rgba(96,165,250,.15);
+            0 0 22px rgba(102,181,255,.15);
           animation: clean-motion-drift 6.2s cubic-bezier(.45,0,.55,1) infinite;
           transition: -webkit-text-stroke-color .35s ease, text-shadow .35s ease;
         }
@@ -667,7 +597,7 @@ const HeroSection = () => {
           width: 27px;
           height: 27px;
           opacity: .55;
-          filter: drop-shadow(0 0 5px rgba(96,165,250,.16));
+          filter: drop-shadow(0 0 5px rgba(102,181,255,.16));
           transition: width .35s ease, height .35s ease, opacity .35s ease, filter .35s ease;
         }
 
@@ -748,7 +678,7 @@ const HeroSection = () => {
           width: 35px;
           height: 35px;
           opacity: .9;
-          filter: drop-shadow(0 0 7px rgba(96,165,250,.34));
+          filter: drop-shadow(0 0 7px rgba(102,181,255,.34));
         }
 
         .clean-machine {
@@ -773,7 +703,7 @@ const HeroSection = () => {
         .clean-hero:hover .clean-machine {
           filter:
             drop-shadow(0 34px 36px rgba(0,0,0,.54))
-            drop-shadow(0 0 16px rgba(96,165,250,.08))
+            drop-shadow(0 0 16px rgba(102,181,255,.08))
             brightness(1.035)
             saturate(1.035);
         }
@@ -783,9 +713,9 @@ const HeroSection = () => {
           z-index: 0;
           width: 70%;
           height: 54%;
-          border: 1px solid rgba(96,165,250,.13);
+          border: 1px solid rgba(102,181,255,.13);
           border-radius: 50%;
-          background: radial-gradient(ellipse, rgba(59,130,246,.12), transparent 68%);
+          background: radial-gradient(ellipse, rgba(46,144,255,.12), transparent 68%);
           transform: perspective(600px) rotateX(63deg);
           box-shadow: 0 0 80px rgba(37,99,235,.08);
           animation: clean-halo-breathe 5.6s ease-in-out infinite;
@@ -874,7 +804,7 @@ const HeroSection = () => {
         .clean-intro a:hover,
         .clean-system-card__link:hover {
           gap: 12px;
-          color: #93c5fd;
+          color: #A8D2FF;
         }
 
         .clean-system-card {
@@ -937,8 +867,8 @@ const HeroSection = () => {
 
         .clean-system-card__head button:hover {
           color: #fff;
-          border-color: rgba(96,165,250,.45);
-          background: rgba(59,130,246,.1);
+          border-color: rgba(102,181,255,.45);
+          background: rgba(46,144,255,.1);
           transform: translateY(-2px);
         }
 
@@ -954,8 +884,8 @@ const HeroSection = () => {
           display: block;
           height: 100%;
           transform-origin: left;
-          background: linear-gradient(90deg, #2563eb, #93c5fd);
-          box-shadow: 0 0 8px rgba(59,130,246,.75);
+          background: linear-gradient(90deg, #2563eb, #A8D2FF);
+          box-shadow: 0 0 8px rgba(46,144,255,.75);
           animation: clean-progress ${CYCLE_MS}ms linear forwards;
         }
 
@@ -1093,8 +1023,8 @@ const HeroSection = () => {
         }
 
         .clean-schematic__signal i:first-child {
-          background: #60a5fa;
-          box-shadow: 0 0 6px rgba(96,165,250,.8);
+          background: #66B5FF;
+          box-shadow: 0 0 6px rgba(102,181,255,.8);
           animation: clean-signal-pulse 1.8s ease-in-out infinite;
         }
 
@@ -1113,7 +1043,7 @@ const HeroSection = () => {
           box-shadow:
             0 5px 10px rgba(0,0,0,.4),
             inset 0 1px rgba(255,255,255,.1),
-            0 0 0 3px rgba(96,165,250,.035);
+            0 0 0 3px rgba(102,181,255,.035);
           cursor: pointer;
           transition: transform .45s cubic-bezier(.16,1,.3,1), border-color .2s ease, box-shadow .2s ease;
         }
@@ -1123,7 +1053,7 @@ const HeroSection = () => {
           box-shadow:
             0 5px 12px rgba(0,0,0,.45),
             inset 0 1px rgba(255,255,255,.14),
-            0 0 14px rgba(59,130,246,.18);
+            0 0 14px rgba(46,144,255,.18);
         }
 
         .clean-schematic__dial i {
@@ -1134,7 +1064,7 @@ const HeroSection = () => {
           height: 7px;
           border-radius: 2px;
           background: #bfdbfe;
-          box-shadow: 0 0 5px rgba(96,165,250,.8);
+          box-shadow: 0 0 5px rgba(102,181,255,.8);
           transform: translateX(-50%);
         }
 
@@ -1180,7 +1110,7 @@ const HeroSection = () => {
           border: 1px solid rgba(147,197,253,.28);
           border-radius: 5px;
           background: rgba(18,43,73,.9);
-          box-shadow: 0 0 14px rgba(59,130,246,.08);
+          box-shadow: 0 0 14px rgba(46,144,255,.08);
           transform: translate(-50%, -50%);
         }
 
@@ -1197,9 +1127,9 @@ const HeroSection = () => {
           height: 31px;
           border: 1px solid rgba(219,234,254,.44);
           border-radius: 3px;
-          background: linear-gradient(145deg, rgba(219,234,254,.13), rgba(96,165,250,.035));
+          background: linear-gradient(145deg, rgba(219,234,254,.13), rgba(102,181,255,.035));
           transform: translateX(-50%) perspective(100px) rotateX(7deg);
-          box-shadow: 5px 5px 0 rgba(96,165,250,.045);
+          box-shadow: 5px 5px 0 rgba(102,181,255,.045);
         }
 
         .clean-schematic__paper i {
@@ -1236,7 +1166,7 @@ const HeroSection = () => {
           width: 2px;
           height: 42px;
           background: #bfdbfe;
-          box-shadow: 0 0 10px #3b82f6;
+          box-shadow: 0 0 10px #2E90FF;
           animation: clean-blade-travel 3.2s cubic-bezier(.4,0,.2,1) infinite;
         }
 
@@ -1251,10 +1181,10 @@ const HeroSection = () => {
           bottom: 15px;
           width: 7px;
           height: 7px;
-          border: 1px solid #93c5fd;
+          border: 1px solid #A8D2FF;
           border-radius: 50%;
           background: #2563eb;
-          box-shadow: 0 0 12px rgba(59,130,246,.85);
+          box-shadow: 0 0 12px rgba(46,144,255,.85);
           animation: clean-flow-pulse 3.5s ease-in-out infinite;
         }
 
@@ -1308,7 +1238,7 @@ const HeroSection = () => {
           width: 1px;
           height: 38px;
           background: #bfdbfe;
-          box-shadow: 0 0 9px #3b82f6;
+          box-shadow: 0 0 9px #2E90FF;
         }
 
         .clean-schematic--4 .clean-schematic__blade i:first-child { left: 8px; }
@@ -1386,7 +1316,7 @@ const HeroSection = () => {
           gap: 7px;
           padding: 10px 14px;
           color: #dbeafe;
-          border: 1px solid rgba(96,165,250,.26);
+          border: 1px solid rgba(102,181,255,.26);
           border-radius: 999px;
           background: rgba(46,144,255,.1);
           font-size: 8.5px;
@@ -1443,15 +1373,15 @@ const HeroSection = () => {
           bottom: 4px;
           height: 1px;
           border-radius: 1px;
-          background: #60a5fa;
-          box-shadow: 0 0 8px rgba(96,165,250,.7);
+          background: #66B5FF;
+          box-shadow: 0 0 8px rgba(102,181,255,.7);
           transform: scaleX(0);
           transition: transform .24s ease;
         }
 
         .clean-selector button.is-active {
           color: #fff;
-          background: rgba(59,130,246,.1);
+          background: rgba(46,144,255,.1);
         }
 
         .clean-selector button.is-active::after {
@@ -1460,7 +1390,7 @@ const HeroSection = () => {
 
         .clean-selector button span {
           display: block;
-          color: #60a5fa;
+          color: #66B5FF;
           font-size: 7px;
           font-weight: 800;
           letter-spacing: .12em;
@@ -1619,11 +1549,11 @@ const HeroSection = () => {
         @keyframes clean-station-live {
           0%, 22%, 100% {
             border-color: rgba(147,197,253,.24);
-            box-shadow: 0 0 14px rgba(59,130,246,.05);
+            box-shadow: 0 0 14px rgba(46,144,255,.05);
           }
           42% {
             border-color: rgba(191,219,254,.72);
-            box-shadow: 0 0 18px rgba(59,130,246,.28);
+            box-shadow: 0 0 18px rgba(46,144,255,.28);
           }
         }
 
@@ -1681,7 +1611,7 @@ const HeroSection = () => {
             text-shadow:
               0 0 2px rgba(255,255,255,.48),
               0 16px 30px rgba(0,0,0,.58),
-              0 0 28px rgba(96,165,250,.23);
+              0 0 28px rgba(102,181,255,.23);
           }
 
           .clean-hero:hover .clean-headline strong::after {
@@ -1696,7 +1626,7 @@ const HeroSection = () => {
               rotateY(var(--letter-ry));
             filter:
               drop-shadow(0 16px 20px rgba(0,0,0,.32))
-              drop-shadow(0 0 10px rgba(96,165,250,.13));
+              drop-shadow(0 0 10px rgba(102,181,255,.13));
           }
 
           .clean-selector button:not(.is-active):hover {
@@ -1872,8 +1802,8 @@ const HeroSection = () => {
 
           .clean-selector button.is-active {
             width: 48px;
-            background: #60a5fa;
-            box-shadow: 0 0 10px rgba(96,165,250,.58);
+            background: #66B5FF;
+            box-shadow: 0 0 10px rgba(102,181,255,.58);
           }
         }
 
@@ -2093,6 +2023,123 @@ const HeroSection = () => {
             transition: none;
           }
         }
+
+        /* Quiet editorial framing keeps the machinery at the centre. */
+        .clean-headline {
+          top: max(15%, 178px);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          perspective: none;
+        }
+        .clean-headline span,
+        .clean-headline strong {
+          display: block;
+          font-family: var(--font-display);
+          font-size: clamp(52px, 8.6vw, 152px);
+          font-weight: 750;
+          line-height: .82;
+          letter-spacing: -.06em;
+          transform: none;
+          animation: none;
+          text-shadow: none;
+        }
+        .clean-headline span {
+          color: #f8fafc;
+          background: none;
+          -webkit-text-fill-color: #f8fafc;
+          -webkit-text-stroke: 0;
+        }
+        .clean-headline strong {
+          margin-top: .13em;
+          color: transparent;
+          -webkit-text-fill-color: transparent;
+          -webkit-text-stroke: 1.5px rgba(203,224,248,.72);
+          letter-spacing: -.045em;
+        }
+        .clean-headline span::before,
+        .clean-headline span::after,
+        .clean-headline strong::before,
+        .clean-headline strong::after { display:none; }
+        .clean-headline span,.clean-headline strong { pointer-events:auto; cursor:default; will-change:transform,opacity; }
+        .clean-headline span { animation:clean-word-arrive .9s cubic-bezier(.16,1,.3,1) both; transition:filter .35s ease,letter-spacing .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1); }
+        .clean-headline strong { animation:clean-word-arrive .95s .16s cubic-bezier(.16,1,.3,1) both; transition:filter .35s ease,letter-spacing .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),-webkit-text-stroke-color .35s ease,-webkit-text-fill-color .35s ease; }
+        .clean-headline span:hover { transform:translateY(-4px); letter-spacing:-.034em; filter:drop-shadow(0 0 24px rgba(107,181,255,.4)); }
+        .clean-headline strong:hover { transform:translateY(-4px); letter-spacing:-.035em; -webkit-text-stroke-color:#add7ff; -webkit-text-fill-color:rgba(87,159,239,.15); filter:drop-shadow(0 0 22px rgba(78,161,252,.46)); }
+        @keyframes clean-word-arrive { from { opacity:0; transform:translateY(28px); filter:blur(6px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+        .clean-hero__traces { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
+        .clean-hero__traces i { position:absolute; display:block; width:1px; height:25%; background:linear-gradient(180deg,transparent,rgba(111,176,249,.28),transparent); animation:clean-trace-drift 13s ease-in-out infinite alternate; }
+        .clean-hero__traces i:nth-child(1) { left:18%; top:31%; animation-delay:-3s; }
+        .clean-hero__traces i:nth-child(2) { left:72%; top:19%; height:35%; animation-delay:-7s; opacity:.55; }
+        .clean-hero__traces i:nth-child(3) { left:86%; top:42%; height:22%; animation-delay:-10s; opacity:.38; }
+        @keyframes clean-trace-drift { from { transform:translateY(-22px); opacity:.1; } to { transform:translateY(30px); opacity:.7; } }
+        .clean-intro {
+          bottom: 150px;
+          width: 305px;
+          padding: 3px 0 4px 19px;
+          border: 0;
+          border-left: 2px solid #65b3ff;
+          border-radius: 0;
+          background: none;
+          box-shadow: none;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+        }
+        .clean-intro > span { color:#8dc2ff; font-size:9px; letter-spacing:.12em; }
+        .clean-intro p { margin:10px 0 15px; max-width:280px; color:rgba(239,246,255,.84); font-size:14px; line-height:1.45; text-shadow:0 2px 12px rgba(0,0,0,.55); }
+        .clean-intro a { color:#dceeff; font-size:10px; text-decoration:none; border-bottom:1px solid rgba(112,184,255,.5); padding-bottom:5px; }
+        .clean-intro a:hover { color:#fff; border-bottom-color:#fff; }
+        .clean-system-card {
+          right:clamp(25px,4.5vw,70px);
+          bottom: 117px;
+          width: min(304px,25vw);
+          padding: 0;
+          border: 0;
+          border-radius: 0;
+          background: none;
+          box-shadow: none;
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          animation:clean-detail-arrive .9s .4s cubic-bezier(.16,1,.3,1) both;
+        }
+        @keyframes clean-detail-arrive { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+        .clean-system-card:hover { transform:none; border:0; box-shadow:none; }
+        .clean-system-card__head { color:#8cb6de; }
+        .clean-system-card__head button,
+        .clean-system-card__download { border-radius: 2px; }
+        .clean-system-card__head button { width:30px; height:30px; border:0; border-bottom:1px solid rgba(143,200,255,.36); background:transparent; }
+        .clean-system-card__head button:hover { transform:translateX(2px); background:transparent; border-color:#9dd0ff; }
+        .clean-system-card__progress { margin:10px 0 14px; background:rgba(160,202,248,.18); }
+        .clean-system-card h2 { font-size:clamp(24px,2.15vw,32px); }
+        .clean-system-card > span { color:rgba(230,240,251,.82); text-shadow:0 2px 12px rgba(0,0,0,.8); }
+        .clean-system-card__actions { margin-top:17px; padding-top:12px; border-top:1px solid rgba(155,195,238,.27); }
+        .clean-system-card__download { padding:7px 0; border:0; border-bottom:1px solid rgba(143,200,255,.5); background:transparent; box-shadow:none; }
+        .clean-system-card__download:hover { background:transparent; border-color:#fff; }
+        .clean-selector { left:clamp(25px,4.5vw,70px); right:auto; bottom:58px; transform:none; gap:8px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; backdrop-filter:none; }
+        .clean-selector button { width:47px; height:33px; min-height:33px; padding:5px 0 0; border:0; border-top:2px solid rgba(143,200,255,.27); border-radius:0; background:transparent; }
+        .clean-selector button.is-active { width:100px; border-top-color:#8cc6ff; background:none; }
+        .clean-selector button p { display:none; }
+        .clean-selector button.is-active p { display:block; }
+        .clean-selector button::after { display:none; }
+        .clean-selector button:hover { color:#fff; border-top-color:#8cc6ff; }
+        .clean-focus-frame { display:none; }
+
+        @media (max-width: 700px) {
+          .clean-headline { top: max(12%, 105px); }
+          .clean-headline span,
+          .clean-headline strong { font-size: clamp(43px, 14vw, 78px); }
+          .clean-machine-stage { top:22%; width:124vw; height:33%; }
+          .clean-intro { display:none; }
+          .clean-system-card { left:20px; right:20px; bottom:79px; width:auto; padding:12px 0 7px; border-left:0; border-top:1px solid rgba(143,200,255,.45); background:none; box-shadow:none; }
+          .clean-system-card:hover { box-shadow:none; }
+          .clean-system-card__specs { display:none; }
+          .clean-system-card__actions { margin-top:17px; padding-top:11px; border-top:1px solid rgba(143,200,255,.25); }
+          .clean-selector { left:20px; bottom:19px; gap:7px; padding:0; }
+          .clean-selector button { width:27px; min-width:27px; height:7px; min-height:7px; border:0; border-radius:99px; background:rgba(255,255,255,.23); }
+          .clean-selector button.is-active { width:47px; border:0; background:#77bbff; }
+          .clean-selector button span,.clean-selector button p { display:none; }
+        }
+        @media (prefers-reduced-motion: reduce) { .clean-hero__traces i,.clean-headline span,.clean-headline strong,.clean-system-card { animation:none; } }
       `}</style>
     </section>
   );

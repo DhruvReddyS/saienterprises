@@ -55,7 +55,7 @@ export function Default() {
 
 export function ScanLoaderDemo() {
   return (
-    <div className="flex min-h-[30rem] w-full items-center justify-center bg-[#060A10] p-8">
+    <div className="flex min-h-[30rem] w-full items-center justify-center bg-[#05080E] p-8">
       <AnimatedScanLoader />
     </div>
   );

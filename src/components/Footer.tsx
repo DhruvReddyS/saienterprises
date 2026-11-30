@@ -28,7 +28,7 @@ const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Machinery', to: '/machinery' },
   { label: 'About Sai Enterprises', to: '/about' },
-  { label: 'Partners', to: '/partners' },
+  { label: 'HPM', to: '/hpm' },
   { label: 'E-Brochure', to: '/brochure' },
   { label: 'Contact Us', to: '/contact' },
 ];
@@ -47,7 +47,7 @@ const AccordionSection = ({ title, children }: { title: string; children: React.
           color: '#fff',
         }}
       >
-        <span style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#3B82F6', fontWeight: 700, fontFamily: "'Manrope', sans-serif" }}>
+        <span style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700, fontFamily: "'Manrope', sans-serif" }}>
           {title}
         </span>
         <motion.span
@@ -83,7 +83,7 @@ const Footer = () => (
     {/* Top ambient line */}
     <div style={{
       position: 'absolute', top: 0, left: '50%', transform: 'translateX(-50%)',
-      width: 600, height: 1, background: 'linear-gradient(90deg, transparent, rgba(59,130,246,0.5), transparent)',
+      width: 600, height: 1, background: 'linear-gradient(90deg, transparent, rgba(46,144,255,0.5), transparent)',
       pointerEvents: 'none',
     }} />
 
@@ -113,7 +113,7 @@ const Footer = () => (
               { Icon: IcoMail, label: 'venkat@saienterprises.info', href: 'mailto:venkat@saienterprises.info' },
             ].map((c, i) => (
               <a key={i} href={c.href} style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 12.5, color: 'rgba(255,255,255,0.42)', textDecoration: 'none', transition: 'color 0.2s' }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#60A5FA'; }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#66B5FF'; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.42)'; }}
               >
                 <span style={{ color: 'rgba(255,255,255,0.22)', flexShrink: 0 }}><c.Icon /></span>
@@ -122,14 +122,14 @@ const Footer = () => (
             ))}
           </div>
           <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-            <div style={{ fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 7 }}>Offices</div>
+            <div style={{ fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 7 }}>Offices</div>
             <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)', lineHeight: 1.7 }}>Hyderabad · Delhi · Pune · Vijayawada · Nairobi</div>
           </div>
         </div>
 
         {/* Navigate */}
         <div>
-          <div style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 22, fontWeight: 700 }}>Navigate</div>
+          <div style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 22, fontWeight: 700 }}>Navigate</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {navLinks.map((l) => (
               <Link key={l.to} to={l.to} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'rgba(255,255,255,0.4)', textDecoration: 'none', transition: 'color 0.2s' }}
@@ -145,7 +145,7 @@ const Footer = () => (
 
         {/* Machinery */}
         <div>
-          <div style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 22, fontWeight: 700 }}>Machinery</div>
+          <div style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 22, fontWeight: 700 }}>Machinery</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {productCategories.map((cat) => (
               <Link key={cat.slug} to={`/machinery?category=${cat.slug}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'rgba(255,255,255,0.4)', textDecoration: 'none', transition: 'color 0.2s' }}
@@ -160,9 +160,9 @@ const Footer = () => (
           <div style={{
             marginTop: 28,
             padding: '16px 0 0',
-            borderTop: '1px solid rgba(96,165,250,0.20)',
+            borderTop: '1px solid rgba(102,181,255,0.20)',
           }}>
-            <Link to="/partners" aria-label="Learn more about HPM partnership" style={{
+            <Link to="/hpm" aria-label="Learn more about HPM partnership" style={{
               display: 'flex',
               alignItems: 'center',
               gap: 14,
@@ -177,7 +177,7 @@ const Footer = () => (
               </span>
               <span>
                 <span style={{ display: 'block', fontSize: 12.5, fontWeight: 800, color: '#fff', lineHeight: 1.2 }}>Sole Agent, India</span>
-                <span style={{ display: 'block', marginTop: 3, fontSize: 8.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#60A5FA', fontWeight: 800 }}>Partners →</span>
+                <span style={{ display: 'block', marginTop: 3, fontSize: 8.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#66B5FF', fontWeight: 800 }}>Partners →</span>
               </span>
             </Link>
           </div>
@@ -220,7 +220,7 @@ const Footer = () => (
             border: '1px solid rgba(255,255,255,0.06)',
             borderRadius: 8,
           }}>
-            <span style={{ color: '#3B82F6', flexShrink: 0 }}><c.Icon /></span>
+            <span style={{ color: '#2E90FF', flexShrink: 0 }}><c.Icon /></span>
             {c.label}
           </a>
         ))}
@@ -237,27 +237,27 @@ const Footer = () => (
             borderRadius: 8,
             overflow: 'hidden',
           }}>
-            <span style={{ color: '#3B82F6', flexShrink: 0 }}><c.Icon /></span>
+            <span style={{ color: '#2E90FF', flexShrink: 0 }}><c.Icon /></span>
             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.label}</span>
           </a>
         ))}
       </div>
 
       {/* Offices */}
-      <div style={{ marginBottom: 20, padding: '12px 14px', background: 'rgba(59,130,246,0.04)', border: '1px solid rgba(59,130,246,0.1)', borderRadius: 8 }}>
-        <div style={{ fontSize: 8.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#3B82F6', marginBottom: 6, fontWeight: 700 }}>Our Offices</div>
+      <div style={{ marginBottom: 20, padding: '12px 14px', background: 'rgba(46,144,255,0.04)', border: '1px solid rgba(46,144,255,0.1)', borderRadius: 8 }}>
+        <div style={{ fontSize: 8.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 6, fontWeight: 700 }}>Our Offices</div>
         <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)', lineHeight: 1.7 }}>Hyderabad · Delhi · Pune · Vijayawada · Nairobi</div>
       </div>
 
       {/* HPM badge */}
-      <div style={{ marginBottom: 4, padding: '15px 0', borderTop: '1px solid rgba(96,165,250,0.20)', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Link to="/partners" style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, color: 'inherit', textDecoration: 'none' }}>
+      <div style={{ marginBottom: 4, padding: '15px 0', borderTop: '1px solid rgba(102,181,255,0.20)', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Link to="/hpm" style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, color: 'inherit', textDecoration: 'none' }}>
           <span style={{ flexShrink: 0 }}>
             <img src={hpmLogo} alt="HPM" loading="lazy" decoding="async" style={{ width: 58, height: 'auto', objectFit: 'contain' }} />
           </span>
           <span style={{ minWidth: 0 }}>
             <span style={{ display: 'block', fontSize: 14, fontWeight: 800, color: '#fff' }}>Sole Agent, India</span>
-            <span style={{ display: 'block', marginTop: 3, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#60A5FA', fontWeight: 700 }}>Partners →</span>
+            <span style={{ display: 'block', marginTop: 3, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#66B5FF', fontWeight: 700 }}>Partners →</span>
           </span>
         </Link>
       </div>
@@ -268,7 +268,7 @@ const Footer = () => (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             {navLinks.map((l) => (
               <Link key={l.to} to={l.to} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, color: 'rgba(255,255,255,0.5)', textDecoration: 'none', padding: '9px 4px', borderBottom: '1px solid rgba(255,255,255,0.03)' }}>
-                <span style={{ color: '#3B82F6', flexShrink: 0 }}><IcoChevron /></span>
+                <span style={{ color: '#2E90FF', flexShrink: 0 }}><IcoChevron /></span>
                 {l.label}
               </Link>
             ))}
@@ -284,7 +284,7 @@ const Footer = () => (
                 border: '1px solid rgba(255,255,255,0.06)', borderRadius: 8,
                 display: 'flex', alignItems: 'center', gap: 6,
               }}>
-                <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#3B82F6', flexShrink: 0 }} />
+                <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#2E90FF', flexShrink: 0 }} />
                 {cat.name}
               </Link>
             ))}

@@ -8,17 +8,9 @@ const NAV = [
   { label: 'Home',       to: '/' },
   { label: 'Machinery',  to: '/machinery' },
   { label: 'About Us',   to: '/about' },
-  { label: 'Partners',   to: '/partners' },
+  { label: 'HPM',        to: '/hpm' },
   { label: 'E-Brochure', to: '/brochure' },
   { label: 'Contact',    to: '/contact' },
-];
-
-const OFFICES = [
-  { city: 'Hyderabad',  role: 'Head office', detail: 'Sai Arcade, Balkampet' },
-  { city: 'New Delhi',  role: 'Branch',      detail: 'Janakpuri' },
-  { city: 'Pune',       role: 'Regional',    detail: 'Maharashtra' },
-  { city: 'Vijayawada', role: 'Regional',    detail: 'Andhra Pradesh' },
-  { city: 'Nairobi',    role: 'East Africa', detail: 'Kenya' },
 ];
 
 /* Phone numbers live on the contact page only. */
@@ -34,7 +26,7 @@ const IcoMail = () => (
   </svg>
 );
 
-export const CinematicFooter = () => {
+export const CinematicFooter = (_props: { hideCta?: boolean }) => {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const frame = useRef<number>();
@@ -68,35 +60,6 @@ export const CinematicFooter = () => {
     <footer ref={ref} onMouseMove={handleMouseMove} className={`ftr${visible ? ' is-in' : ''}`}>
       <div className="ftr__grid-bg" aria-hidden="true" />
       <div className="ftr__glow" aria-hidden="true" />
-
-      {/* ══ CLOSING CTA ══ */}
-      <section className="ftr__cta">
-        <div className="ftr__cta-in">
-          <div className="ftr__cta-copy">
-            <span className="ftr__eyebrow"><i />Let's talk machinery</span>
-            <h2 className="ftr__cta-title">
-              Tell us your output.<br />
-              <span>We'll spec the floor.</span>
-            </h2>
-            <p className="ftr__cta-sub">
-              Share your volume, floor space and budget. You get a straight
-              recommendation from the people who install and service these machines.
-            </p>
-          </div>
-
-          <div className="ftr__cta-actions">
-            <Link to="/contact" className="ftr__btn ftr__btn--solid">
-              Request a quote
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
-            </Link>
-            <Link to="/machinery" className="ftr__btn ftr__btn--ghost">
-              Browse machinery
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-            </Link>
-            <span className="ftr__cta-note">Replies within 24 hours · Mon–Sat</span>
-          </div>
-        </div>
-      </section>
 
       {/* ══ DIRECTORY ══ */}
       <div className="ftr__body">
@@ -152,31 +115,19 @@ export const CinematicFooter = () => {
           </div>
 
           <div className="ftr__col">
-            <h3 className="ftr__h">Partnership</h3>
-            <Link to="/partners" className="ftr__hpm">
+            <h3 className="ftr__h">HPM</h3>
+            <Link to="/hpm" className="ftr__hpm">
               <img src={hpmLogo} alt="HPM" loading="lazy" decoding="async" />
               <strong>Sole agent in India</strong>
               <span>Machines, spares and service — direct from the manufacturer.</span>
               <em>
-                View partnership
+                Explore HPM
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </em>
             </Link>
           </div>
         </div>
 
-        <div className="ftr__offices">
-          <h3 className="ftr__h">Offices</h3>
-          <div className="ftr__offices-grid">
-            {OFFICES.map((o) => (
-              <div key={o.city} className="ftr__office">
-                <span className="ftr__office-city">{o.city}</span>
-                <span className="ftr__office-role">{o.role}</span>
-                <span className="ftr__office-detail">{o.detail}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
 
       {/* ══ WORDMARK ══ */}
@@ -199,18 +150,10 @@ export const CinematicFooter = () => {
           position: relative;
           overflow: hidden;
           isolation: isolate;
-          background: linear-gradient(180deg, hsl(var(--s-1)) 0%, hsl(var(--s-0)) 42%, #02050B 100%);
+          background: #050a12;
           color: rgb(var(--fg-2));
         }
-        .ftr__grid-bg {
-          position: absolute; inset: 0; pointer-events: none; z-index: 0;
-          background-image:
-            linear-gradient(rgba(46,144,255,0.045) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(46,144,255,0.045) 1px, transparent 1px);
-          background-size: 72px 72px;
-          mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 10%, transparent 75%);
-          -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 10%, transparent 75%);
-        }
+        .ftr__grid-bg { display: none; }
         .ftr__glow {
           position: absolute; left: 0; top: 0; z-index: 0;
           width: 640px; height: 640px;
@@ -228,7 +171,7 @@ export const CinematicFooter = () => {
         /* ══ CTA ══════════════════════════════════════════════ */
         .ftr__cta {
           border-bottom: 1px solid rgb(var(--line-1));
-          background: radial-gradient(ellipse 70% 120% at 15% 0%, hsl(var(--brand) / 0.1), transparent 62%);
+          background: #0a1423;
         }
         .ftr__cta-in {
           max-width: 1300px; margin: 0 auto;
@@ -270,7 +213,7 @@ export const CinematicFooter = () => {
         .ftr__btn {
           display: inline-flex; align-items: center; justify-content: center; gap: 9px;
           padding: 15px 26px;
-          border-radius: var(--r-pill);
+          border-radius: 4px;
           font-size: 11.5px; font-weight: 700;
           letter-spacing: 0.1em; text-transform: uppercase;
           text-decoration: none; white-space: nowrap;
@@ -322,8 +265,8 @@ export const CinematicFooter = () => {
         .ftr.is-in .ftr__col:nth-child(4) { transition-delay: .21s; }
 
         .ftr__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 18px; }
-        .ftr__brand img { height: 34px; width: auto; object-fit: contain; }
-        .ftr__brand strong { display: block; font-size: 15.5px; font-weight: 760; color: #fff; letter-spacing: -0.022em; line-height: 1; }
+        .ftr__brand img { height: 46px; width: auto; object-fit: contain; }
+        .ftr__brand strong { display: block; font-size: 18px; font-weight: 760; color: #fff; letter-spacing: -0.022em; line-height: 1; }
         .ftr__brand small {
           display: block; margin-top: 4px;
           font-size: 8px; font-weight: 600;
@@ -343,7 +286,7 @@ export const CinematicFooter = () => {
         .ftr__contact-ico {
           width: 28px; height: 28px; flex-shrink: 0;
           display: inline-flex; align-items: center; justify-content: center;
-          border-radius: 8px;
+          border-radius: 3px;
           color: hsl(var(--brand-lift));
           background: hsl(var(--brand) / 0.09);
           border: 1px solid hsl(var(--brand) / 0.18);
@@ -377,28 +320,23 @@ export const CinematicFooter = () => {
           color: rgb(var(--fg-4));
           font-variant-numeric: tabular-nums;
           padding: 2px 7px;
-          border-radius: var(--r-pill);
+          border-radius: 3px;
           background: rgb(255 255 255 / 0.05);
           transition: background .22s ease, color .22s ease;
         }
         .ftr__list a:hover b { background: hsl(var(--brand) / 0.2); color: hsl(var(--brand-lift)); }
 
         .ftr__hpm {
-          display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
-          padding: 20px 18px;
-          border-radius: var(--r-lg);
-          border: 1px solid rgb(var(--line-1));
-          background: linear-gradient(170deg, hsl(var(--s-2)), hsl(var(--s-1)));
-          box-shadow: var(--rim), var(--e-1);
+          display: flex; flex-direction: column; align-items: flex-start; gap: 11px;
+          padding: 2px 0 0;
+          border: 0;
+          background: none;
+          box-shadow: none;
           text-decoration: none;
-          transition: transform .3s var(--ease-out-expo), border-color .3s ease, box-shadow .3s ease;
+          transition: transform .3s var(--ease-out-expo);
         }
-        .ftr__hpm:hover {
-          transform: translateY(-3px);
-          border-color: hsl(var(--brand) / 0.35);
-          box-shadow: var(--rim-strong), var(--e-3);
-        }
-        .ftr__hpm img { width: 58px; height: auto; object-fit: contain; }
+        .ftr__hpm:hover { transform: translateY(-3px); }
+        .ftr__hpm img { width: 90px; height: auto; object-fit: contain; }
         .ftr__hpm strong { font-size: 14px; font-weight: 740; color: #fff; letter-spacing: -0.02em; }
         .ftr__hpm span { font-size: 12.5px; line-height: 1.6; color: rgb(var(--fg-4)); }
         .ftr__hpm em {
@@ -412,34 +350,9 @@ export const CinematicFooter = () => {
         .ftr__hpm em svg { width: 12px; height: 12px; }
         .ftr__hpm:hover em { gap: 11px; }
 
-        .ftr__offices { margin-top: clamp(38px, 4vw, 56px); }
-        .ftr__offices-grid {
-          display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
-          border: 1px solid rgb(var(--line-1));
-          border-radius: var(--r-lg);
-          overflow: hidden;
-          background: rgb(var(--line-1));
-        }
-        @media (max-width: 900px) { .ftr__offices-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 460px) { .ftr__offices-grid { grid-template-columns: 1fr; } }
-        .ftr__office {
-          display: flex; flex-direction: column; gap: 5px;
-          padding: 18px 16px;
-          background: hsl(var(--s-1));
-          transition: background .25s ease;
-        }
-        .ftr__office:hover { background: hsl(var(--s-2)); }
-        .ftr__office-city { font-size: 14px; font-weight: 720; color: #fff; letter-spacing: -0.02em; }
-        .ftr__office-role {
-          font-size: 8.5px; font-weight: 700;
-          letter-spacing: 0.18em; text-transform: uppercase;
-          color: hsl(var(--brand-lift));
-        }
-        .ftr__office-detail { font-size: 11.5px; color: rgb(var(--fg-4)); }
-
         /* ══ WORDMARK ═════════════════════════════════════════ */
         .ftr__mark {
-          margin-top: clamp(40px, 5vw, 64px);
+          margin-top: clamp(36px, 4vw, 52px);
           padding: 0 clamp(18px, 4vw, 56px);
           overflow: hidden;
           text-align: center;
@@ -447,7 +360,7 @@ export const CinematicFooter = () => {
         }
         .ftr__mark span {
           display: block;
-          font-size: clamp(42px, 11.4vw, 176px);
+          font-size: clamp(42px, 10vw, 150px);
           font-weight: 780;
           letter-spacing: -0.045em;
           white-space: nowrap;

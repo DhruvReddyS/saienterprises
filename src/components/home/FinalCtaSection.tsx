@@ -2,17 +2,17 @@ import { Link } from 'react-router-dom';
 import saiLogo from '@/assets/sai-logo-cmyk.png';
 
 const FinalCtaSection = () => (
-  <section style={{ background: '#060A10', padding: '0 0 96px', position: 'relative', overflow: 'hidden' }} className="max-[767px]:!pb-20">
+  <section style={{ background: '#05080E', padding: '0 0 96px', position: 'relative', overflow: 'hidden' }} className="max-[767px]:!pb-20">
     {/* ambient glow */}
     <div style={{
       position: 'absolute', inset: 0, pointerEvents: 'none',
-      background: 'radial-gradient(ellipse at 50% 60%, rgba(59,130,246,0.07) 0%, transparent 55%)',
+      background: 'radial-gradient(ellipse at 50% 60%, rgba(46,144,255,0.07) 0%, transparent 55%)',
     }} />
 
     <div style={{ maxWidth: 1300, margin: '0 auto', padding: '0 56px', position: 'relative' }} className="max-md:!px-4 max-[767px]:!px-3">
       <div style={{
         background: 'linear-gradient(135deg, rgba(11,19,31,0.97) 0%, rgba(8,13,22,0.99) 100%)',
-        border: '1px solid rgba(59,130,246,0.18)',
+        border: '1px solid rgba(46,144,255,0.18)',
         padding: '56px 56px 48px',
         position: 'relative', overflow: 'hidden',
         boxShadow: '0 32px 80px rgba(2,6,23,0.38), inset 0 1px 0 rgba(255,255,255,0.04)',
@@ -30,7 +30,7 @@ const FinalCtaSection = () => (
         </div>
 
         {/* Top accent line */}
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, #3B82F6, #60A5FA, transparent)' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, #2E90FF, #66B5FF, transparent)' }} />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: 40, alignItems: 'center' }}
           className="max-lg:!grid-cols-1 max-lg:!gap-8"
@@ -42,7 +42,7 @@ const FinalCtaSection = () => (
               <div style={{ width: 1, height: 28, background: 'rgba(255,255,255,0.12)' }} />
               <span style={{
                 fontSize: 9, letterSpacing: '0.3em', textTransform: 'uppercase',
-                color: '#3B82F6', fontWeight: 700,
+                color: '#2E90FF', fontWeight: 700,
               }}>
                 Start With Sai Enterprises
               </span>
@@ -53,7 +53,7 @@ const FinalCtaSection = () => (
               fontWeight: 800,
             }}>
               Find the right machine mix,<br />
-              <span style={{ color: '#60A5FA', fontWeight: 600 }}>then move faster.</span>
+              <span className="text-gradient-brand" style={{ fontWeight: 600 }}>then move faster.</span>
             </h2>
 
             <p style={{ fontSize: 15, lineHeight: 1.8, color: 'rgba(255,255,255,0.52)', maxWidth: 540 }}>
@@ -79,7 +79,7 @@ const FinalCtaSection = () => (
               className="btn-primary"
               style={{
                 justifyContent: 'center', fontSize: 11,
-                boxShadow: '0 16px 40px rgba(59,130,246,0.3)',
+                boxShadow: '0 16px 40px rgba(46,144,255,0.3)',
                 padding: '15px 32px',
               }}
             >
@@ -95,7 +95,7 @@ const FinalCtaSection = () => (
                 fontSize: 11, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase',
                 transition: 'all 0.2s',
               }}
-              onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#3B82F6'; el.style.color = '#3B82F6'; }}
+              onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#2E90FF'; el.style.color = '#2E90FF'; }}
               onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = 'rgba(255,255,255,0.14)'; el.style.color = 'rgba(255,255,255,0.7)'; }}
             >
               Contact Us <span style={{ fontSize: 14 }}>→</span>

@@ -49,7 +49,7 @@ const ThumbsIcon = () => (
 );
 
 /* ── FLIP DURATION ── */
-const FLIP_MS = 420;
+const FLIP_MS = 620;
 
 const PageImage = ({
   src,
@@ -211,7 +211,7 @@ export default function BookViewer() {
   if (isMobile) {
     return (
       <div style={{
-        background: '#060A10', minHeight: '100dvh',
+        background: '#05080E', minHeight: '100dvh',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
         padding: '24px 0 calc(140px + env(safe-area-inset-bottom, 0px))', position: 'relative',
       }}
@@ -273,7 +273,7 @@ export default function BookViewer() {
     <div
       ref={containerRef}
       style={{
-        background: isFullscreen ? '#060A10' : 'linear-gradient(180deg, #0A1220 0%, #060A10 100%)',
+        background: isFullscreen ? '#05080E' : 'linear-gradient(180deg, #0A1220 0%, #05080E 100%)',
         padding: isFullscreen ? '0' : '48px 0 0',
         minHeight: isFullscreen ? '100vh' : undefined,
         display: 'flex', flexDirection: 'column', alignItems: 'center',
@@ -283,7 +283,7 @@ export default function BookViewer() {
       {/* Ambient background glow */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse 80% 50% at 50% 30%, rgba(59,130,246,0.05) 0%, transparent 70%)',
+        background: 'radial-gradient(ellipse 80% 50% at 50% 30%, rgba(46,144,255,0.05) 0%, transparent 70%)',
       }} />
 
       {/* Book stage */}
@@ -307,9 +307,9 @@ export default function BookViewer() {
               onClick={() => setShowThumbs(v => !v)}
               title="Toggle thumbnails"
               style={{
-                background: showThumbs ? 'rgba(59,130,246,0.15)' : 'rgba(255,255,255,0.06)',
-                border: `1px solid ${showThumbs ? 'rgba(59,130,246,0.3)' : 'rgba(255,255,255,0.1)'}`,
-                color: showThumbs ? '#60A5FA' : 'rgba(255,255,255,0.5)',
+                background: showThumbs ? 'rgba(46,144,255,0.15)' : 'rgba(255,255,255,0.06)',
+                border: `1px solid ${showThumbs ? 'rgba(46,144,255,0.3)' : 'rgba(255,255,255,0.1)'}`,
+                color: showThumbs ? '#66B5FF' : 'rgba(255,255,255,0.5)',
                 width: 34, height: 34, cursor: 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 transition: 'all 0.2s',
@@ -376,10 +376,10 @@ export default function BookViewer() {
                 /* Empty left page, back cover side */
                 <div style={{
                   width: '100%', height: '100%',
-                  background: 'linear-gradient(135deg, #0A1220 0%, #060A10 100%)',
+                  background: 'linear-gradient(135deg, #0A1220 0%, #05080E 100%)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
-                  <div style={{ width: 70, height: 1, background: 'rgba(96,165,250,0.12)' }} />
+                  <div style={{ width: 70, height: 1, background: 'rgba(102,181,255,0.12)' }} />
                 </div>
               )}
               {/* Left page edge shadow (right edge of left page) */}
@@ -436,7 +436,7 @@ export default function BookViewer() {
               ) : (
                 <div style={{
                   width: '100%', height: '100%',
-                  background: 'linear-gradient(135deg, #060A10 0%, #0A1220 100%)',
+                  background: 'linear-gradient(135deg, #05080E 0%, #0A1220 100%)',
                 }} />
               )}
               {/* Right page edge shadow (left edge of right page) */}
@@ -484,7 +484,8 @@ export default function BookViewer() {
                 width: '50%', height: '100%',
                 transformStyle: 'preserve-3d' as const,
                 transformOrigin: flipDir === 'fwd' ? 'left center' : 'right center',
-                animation: `flipLeaf${flipDir === 'fwd' ? 'Fwd' : 'Bwd'} ${FLIP_MS}ms cubic-bezier(0.645,0.045,0.355,1.000) forwards`,
+                animation: `flipLeaf${flipDir === 'fwd' ? 'Fwd' : 'Bwd'} ${FLIP_MS}ms cubic-bezier(0.42,0,0.2,1) forwards`,
+                willChange: 'transform',
                 zIndex: 10,
                 pointerEvents: 'none' as const,
               }}
@@ -608,15 +609,15 @@ export default function BookViewer() {
             onClick={goFwd}
             disabled={!canGoFwd || isFlipping}
             style={{
-              background: canGoFwd && !isFlipping ? 'rgba(59,130,246,0.15)' : 'rgba(255,255,255,0.02)',
-              border: `1px solid ${canGoFwd && !isFlipping ? 'rgba(59,130,246,0.3)' : 'rgba(255,255,255,0.05)'}`,
-              color: canGoFwd && !isFlipping ? '#60A5FA' : 'rgba(255,255,255,0.18)',
+              background: canGoFwd && !isFlipping ? 'rgba(46,144,255,0.15)' : 'rgba(255,255,255,0.02)',
+              border: `1px solid ${canGoFwd && !isFlipping ? 'rgba(46,144,255,0.3)' : 'rgba(255,255,255,0.05)'}`,
+              color: canGoFwd && !isFlipping ? '#66B5FF' : 'rgba(255,255,255,0.18)',
               width: 48, height: 48, cursor: canGoFwd && !isFlipping ? 'pointer' : 'default',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               transition: 'all 0.2s', borderRadius: 0,
             }}
-            onMouseEnter={(e) => { if (canGoFwd && !isFlipping) (e.currentTarget as HTMLElement).style.background = 'rgba(59,130,246,0.25)'; }}
-            onMouseLeave={(e) => { if (canGoFwd && !isFlipping) (e.currentTarget as HTMLElement).style.background = 'rgba(59,130,246,0.15)'; }}
+            onMouseEnter={(e) => { if (canGoFwd && !isFlipping) (e.currentTarget as HTMLElement).style.background = 'rgba(46,144,255,0.25)'; }}
+            onMouseLeave={(e) => { if (canGoFwd && !isFlipping) (e.currentTarget as HTMLElement).style.background = 'rgba(46,144,255,0.15)'; }}
           >
             <ChevRight />
           </button>
@@ -630,7 +631,7 @@ export default function BookViewer() {
           <div style={{
             position: 'absolute', top: 0, left: 0, height: '100%',
             width: `${(spread / (TOTAL_SPREADS - 1)) * 100}%`,
-            background: 'linear-gradient(90deg, #3B82F6, #60A5FA)',
+            background: 'linear-gradient(90deg, #2E90FF, #66B5FF)',
             transition: 'width 0.5s cubic-bezier(0.16,1,0.3,1)',
           }} />
         </div>
@@ -667,7 +668,7 @@ export default function BookViewer() {
                     opacity: isActive ? 1 : 0.55,
                     transform: isActive ? 'scale(1.05)' : 'scale(1)',
                     transition: 'all 0.2s',
-                    outline: isActive ? '2px solid #3B82F6' : 'none',
+                    outline: isActive ? '2px solid #2E90FF' : 'none',
                     outlineOffset: 2,
                   }}
                 >

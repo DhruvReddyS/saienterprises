@@ -12,11 +12,11 @@ interface ShimmerButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function ShimmerButton({
-  shimmerColor = "#60A5FA",
+  shimmerColor = "#66B5FF",
   shimmerSize = "0.08em",
   shimmerDuration = "2.4s",
   borderRadius = "999px",
-  background = "#060A10",
+  background = "#05080E",
   children,
   className,
   ...rest

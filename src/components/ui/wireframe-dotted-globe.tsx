@@ -47,6 +47,7 @@ export default function RotatingEarth({ className = '' }: RotatingEarthProps) {
     let rotation: [number, number, number] = [-76, -12, 0];
     let autoRotate = true;
     let isVisible = false;
+    let requested = false;
 
     const projection = d3.geoOrthographic();
     const path = d3.geoPath(projection, context);
@@ -74,26 +75,26 @@ export default function RotatingEarth({ className = '' }: RotatingEarthProps) {
         width / 2 - radius * 0.2, height / 2 - radius * 0.24, radius * 1.35,
       );
       light.addColorStop(0, 'rgba(147,197,253,0.18)');
-      light.addColorStop(0.34, 'rgba(59,130,246,0.035)');
+      light.addColorStop(0.34, 'rgba(46,144,255,0.035)');
       light.addColorStop(0.74, 'rgba(0,0,0,0.12)');
       light.addColorStop(1, 'rgba(0,0,0,0.58)');
       context.fillStyle = light;
       context.fillRect(width / 2 - radius, height / 2 - radius, radius * 2, radius * 2);
       context.restore();
-      context.strokeStyle = 'rgba(96,165,250,0.5)';
+      context.strokeStyle = 'rgba(102,181,255,0.5)';
       context.lineWidth = 1.2;
       context.stroke();
 
       context.beginPath();
       path(graticule);
-      context.strokeStyle = 'rgba(96,165,250,0.12)';
+      context.strokeStyle = 'rgba(102,181,255,0.12)';
       context.lineWidth = 0.65;
       context.stroke();
 
       if (!land) return;
       context.beginPath();
       path(land as d3.GeoPermissibleObjects);
-      context.strokeStyle = 'rgba(96,165,250,0.32)';
+      context.strokeStyle = 'rgba(102,181,255,0.32)';
       context.lineWidth = 0.75;
       context.stroke();
 
@@ -102,7 +103,7 @@ export default function RotatingEarth({ className = '' }: RotatingEarthProps) {
         if (!projected || d3.geoDistance(dot, projection.invert?.([width / 2, height / 2]) ?? [0, 0]) > Math.PI / 2) continue;
         context.beginPath();
         context.arc(projected[0], projected[1], Math.max(0.8, radius / 260), 0, Math.PI * 2);
-        context.fillStyle = 'rgba(96,165,250,0.78)';
+        context.fillStyle = 'rgba(102,181,255,0.78)';
         context.fill();
       }
 
@@ -113,10 +114,10 @@ export default function RotatingEarth({ className = '' }: RotatingEarthProps) {
         const projected = projection(point.coordinates);
         if (!projected || d3.geoDistance(point.coordinates, globeCenter) >= Math.PI / 2) continue;
 
-        const color = point.tone === 'hq' ? '#FACC15' : point.tone === 'office' ? '#38BDF8' : '#60A5FA';
+        const color = point.tone === 'hq' ? '#FACC15' : point.tone === 'office' ? '#38BDF8' : '#66B5FF';
         context.beginPath();
         context.arc(projected[0], projected[1], pulse, 0, Math.PI * 2);
-        context.strokeStyle = point.tone === 'hq' ? 'rgba(250,204,21,0.34)' : 'rgba(96,165,250,0.24)';
+        context.strokeStyle = point.tone === 'hq' ? 'rgba(250,204,21,0.34)' : 'rgba(102,181,255,0.24)';
         context.lineWidth = 1;
         context.stroke();
 
@@ -163,13 +164,13 @@ export default function RotatingEarth({ className = '' }: RotatingEarthProps) {
         context.beginPath();
         context.moveTo(projected[0], projected[1]);
         context.lineTo(preferRight ? labelX : labelX + labelWidth, labelY + labelHeight / 2);
-        context.strokeStyle = point.tone === 'hq' ? 'rgba(250,204,21,0.55)' : 'rgba(96,165,250,0.42)';
+        context.strokeStyle = point.tone === 'hq' ? 'rgba(250,204,21,0.55)' : 'rgba(102,181,255,0.42)';
         context.lineWidth = 0.75;
         context.stroke();
 
         context.fillStyle = 'rgba(4,10,18,0.88)';
         context.fillRect(labelX, labelY, labelWidth, labelHeight);
-        context.strokeStyle = point.tone === 'hq' ? 'rgba(250,204,21,0.42)' : 'rgba(96,165,250,0.28)';
+        context.strokeStyle = point.tone === 'hq' ? 'rgba(250,204,21,0.42)' : 'rgba(102,181,255,0.28)';
         context.strokeRect(labelX, labelY, labelWidth, labelHeight);
         context.fillStyle = point.tone === 'hq' ? '#FDE68A' : '#E0F2FE';
         context.fillText(point.name, labelX + 7, labelY + labelHeight / 2 + 0.5);
@@ -192,13 +193,10 @@ export default function RotatingEarth({ className = '' }: RotatingEarthProps) {
 
     const observer = new ResizeObserver(resize);
     observer.observe(host);
-    const visibilityObserver = new IntersectionObserver(
-      ([entry]) => { isVisible = entry.isIntersecting; },
-      { rootMargin: '120px 0px', threshold: 0.01 },
-    );
-    visibilityObserver.observe(host);
-
-    fetch(LAND_URL)
+    const loadLand = () => {
+      if (requested) return;
+      requested = true;
+      fetch(LAND_URL)
       .then((response) => {
         if (!response.ok) throw new Error('Unable to load map');
         return response.json();
@@ -215,6 +213,16 @@ export default function RotatingEarth({ className = '' }: RotatingEarthProps) {
         render();
       })
       .catch(() => { if (!stopped) { setError(true); setIsLoading(false); } });
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) loadLand();
+      },
+      { rootMargin: '120px 0px', threshold: 0.01 },
+    );
+    visibilityObserver.observe(host);
 
     let lastFrame = 0;
     const timer = d3.timer((elapsed) => {

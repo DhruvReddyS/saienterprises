@@ -194,7 +194,7 @@ const FloatingAiAssistant = ({
                   />
                   <div
                     className="pointer-events-none absolute inset-0"
-                    style={{ background: 'linear-gradient(to top, rgba(96, 165, 250, 0.04), transparent 42%, rgba(255,255,255,0.02))' }}
+                    style={{ background: 'linear-gradient(to top, rgba(102, 181, 255, 0.04), transparent 42%, rgba(255,255,255,0.02))' }}
                   />
                 </div>
 
@@ -210,7 +210,7 @@ const FloatingAiAssistant = ({
                     </div>
                   )}
 
-                    <HoverTool label="Voice input" hoverColor="#60A5FA" onClick={voiceAction}>
+                    <HoverTool label="Voice input" hoverColor="#66B5FF" onClick={voiceAction}>
                       <span className="flex items-center justify-center rounded-lg border border-zinc-700/30 p-2.5 transition-all duration-300 group-hover:border-red-500/30 group-hover:bg-zinc-800/80">
                         <Mic className="h-4 w-4 text-zinc-500 transition-all duration-300 group-hover:scale-125 group-hover:text-red-400" />
                       </span>
@@ -265,7 +265,7 @@ const FloatingAiAssistant = ({
 
             <div
               className="pointer-events-none absolute inset-0 rounded-[30px]"
-              style={{ background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.06), rgba(255,255,255,0.01) 28%, rgba(147, 51, 234, 0.05))' }}
+              style={{ background: 'linear-gradient(135deg, rgba(46, 144, 255, 0.06), rgba(255,255,255,0.01) 28%, rgba(147, 51, 234, 0.05))' }}
             />
             <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/18 to-transparent" />
           </div>

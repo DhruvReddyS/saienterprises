@@ -813,6 +813,13 @@
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
+  .text-gradient-blue-light {
+    background: linear-gradient(110deg, #1359b9 5%, #2e90ff 55%, #67b8ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
 
   /* Smooth dark→light and light→dark section seams. */
   .seam-to-light {

@@ -65,8 +65,8 @@ const ServicesSection = () => {
     return () => media.removeEventListener('change', update);
   }, []);
 
-  const FS_TITLE = 28;
-  const FS_DETAIL = 17;
+  const FS_TITLE = 26;
+  const FS_DETAIL = 15;
   const FS_NUM = 22;
   const FS_BRAND = 28;
   const FS_TAG = 11;
@@ -123,7 +123,7 @@ const ServicesSection = () => {
   const cx = 460;
   const cy = 460;
   const ringRadius = 292;
-  const labelRadius = 388;
+  const labelRadius = 340;
 
   return (
     <section
@@ -407,8 +407,8 @@ const ServicesSection = () => {
                   const lr = labelRadius + (isDiagonal ? 54 : 0);
                   const labelX = cx + cos * lr;
                   const labelY = cy + sin * lr;
-                  const anchor = cos > 0.34 ? 'end' : cos < -0.34 ? 'start' : 'middle';
-                  const titleStartY = sin < -0.58 ? 12 : sin > 0.58 ? -58 : -14;
+                  const anchor = cos > 0.34 ? 'start' : cos < -0.34 ? 'end' : 'middle';
+                  const titleStartY = sin < -0.58 ? -45 : sin > 0.58 ? 8 : -14;
                   const isActive = index === activeIndex;
 
                   return (

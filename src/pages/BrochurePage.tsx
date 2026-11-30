@@ -23,12 +23,12 @@ const BrochurePage = () => {
 
       {/* Hero header */}
       <div style={{
-        background: '#060A10', padding: '140px 64px 72px',
+        background: '#05080E', padding: '140px 64px 72px',
         position: 'relative', overflow: 'hidden',
       }} className="max-md:!px-7 max-md:!pt-28 max-md:!pb-12 max-[767px]:!pt-24 max-[767px]:!px-5 max-[767px]:!pb-10">
         <div style={{
           position: 'absolute', inset: 0,
-          backgroundImage: 'radial-gradient(circle at 70% 40%, rgba(59,130,246,0.08) 0%, transparent 60%)',
+          backgroundImage: 'radial-gradient(circle at 70% 40%, rgba(46,144,255,0.08) 0%, transparent 60%)',
           pointerEvents: 'none',
         }} />
 
@@ -40,7 +40,7 @@ const BrochurePage = () => {
         }}>
           <div style={{
             fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em',
-            textTransform: 'uppercase', color: '#3B82F6', marginBottom: 16,
+            textTransform: 'uppercase', color: '#2E90FF', marginBottom: 16,
           }}>
             E-Brochure 2026
           </div>
@@ -50,16 +50,16 @@ const BrochurePage = () => {
             lineHeight: 0.9, letterSpacing: '-0.02em',
             color: '#fff', marginBottom: 24,
           }}>
-            Every machine.<br />
-            <span style={{ fontStyle: 'italic', fontWeight: 300, color: 'rgba(255,255,255,0.55)' }}>
-              One complete portfolio.
+            The full production<br />
+            <span style={{ fontWeight: 500, color: '#77bfff' }}>
+              picture, in one place.
             </span>
           </h1>
           <p style={{
             fontFamily: "'Manrope', sans-serif", fontSize: 14,
             color: 'rgba(255,255,255,0.45)', lineHeight: 1.8, maxWidth: 560, marginBottom: 32,
           }}>
-            Every press, cutter, laminator, and finishing machine we carry, organised by category, with full specifications and configurations.
+            Explore the machinery behind a complete print floor. Turn pages, jump by thumbnail, or download the full catalogue for your team.
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
@@ -69,7 +69,7 @@ const BrochurePage = () => {
               style={{
                 fontFamily: "'Manrope', sans-serif", fontSize: 11, letterSpacing: '0.18em',
                 textTransform: 'uppercase', fontWeight: 600,
-                padding: '12px 28px', background: '#3B82F6',
+                padding: '12px 28px', background: '#2E90FF',
                 border: 'none', color: '#fff', cursor: 'pointer',
                 textDecoration: 'none', display: 'inline-block',
                 transition: 'opacity 0.2s',
@@ -89,11 +89,14 @@ const BrochurePage = () => {
                 textDecoration: 'none', display: 'inline-block',
                 transition: 'all 0.2s',
               }}
-              onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#3B82F6'; el.style.color = '#3B82F6'; }}
+              onMouseEnter={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = '#2E90FF'; el.style.color = '#2E90FF'; }}
               onMouseLeave={(e) => { const el = e.currentTarget as HTMLElement; el.style.borderColor = 'rgba(255,255,255,0.18)'; el.style.color = 'rgba(255,255,255,0.7)'; }}
             >
               Contact Us
             </Link>
+          </div>
+          <div style={{display:'flex',gap:0,flexWrap:'wrap',marginTop:44,borderTop:'1px solid rgba(255,255,255,.12)'}}>
+            {[['36','Catalogue pages'],['04','Production stages'],['24','Years of experience']].map(([value,label])=><div key={label} style={{minWidth:165,padding:'18px 28px 0 0',marginRight:28,borderRight:'1px solid rgba(255,255,255,.1)'}}><strong style={{display:'block',fontSize:28,lineHeight:1,color:'#fff'}}>{value}</strong><span style={{display:'block',marginTop:6,fontSize:9,letterSpacing:'.15em',textTransform:'uppercase',color:'#79a9d2'}}>{label}</span></div>)}
           </div>
         </div>
       </div>

@@ -1,582 +1,435 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useDragControls } from 'framer-motion';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Headphones, Layers3, Mic, RotateCcw, Send, Sparkles, X } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { type ChatbotSessionState, type ChatbotSuggestion } from '@/lib/chatbotEngine';
 import { getChatbotRAGReply } from '@/lib/chatbotRAG';
+import SaiAvatar, { type SaiAvatarAnimation } from '@/components/SaiAvatar';
+import { AGENT_SAI_EVENT, type AgentMachine, type AgentSaiInteraction } from '@/lib/agentSaiEvents';
+import './ChatbotWidget.css';
 
-type SpeechRecognitionResultLike = {
-  0: { transcript: string };
-  isFinal: boolean;
-};
-
+type SpeechRecognitionResultLike = { 0: { transcript: string }; isFinal: boolean };
 type SpeechRecognitionLike = {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  continuous: boolean;
-  onstart: (() => void) | null;
-  onend: (() => void) | null;
-  onerror: (() => void) | null;
+  lang: string; interimResults: boolean; maxAlternatives: number; continuous: boolean;
+  onstart: (() => void) | null; onend: (() => void) | null; onerror: (() => void) | null;
   onresult: ((event: { results: ArrayLike<SpeechRecognitionResultLike> }) => void) | null;
-  start: () => void;
-  stop: () => void;
+  start: () => void; stop: () => void;
 };
-
 type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
-type SpeechEnabledWindow = Window & {
-  SpeechRecognition?: SpeechRecognitionConstructor;
-  webkitSpeechRecognition?: SpeechRecognitionConstructor;
-};
-
-const speechWindow = window as SpeechEnabledWindow;
+const speechWindow = window as Window & { SpeechRecognition?: SpeechRecognitionConstructor; webkitSpeechRecognition?: SpeechRecognitionConstructor };
 const SpeechRecognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition ?? null;
 
-type Msg = {
-  id: string;
-  role: 'bot' | 'user';
-  text: string;
-  suggestions?: ChatbotSuggestion[];
-  ts: Date;
+type Msg = { id: string; role: 'bot' | 'user'; text: string; suggestions?: ChatbotSuggestion[] };
+type Guide = { label: string; tip: string; action: string; route?: string; selector?: string };
+type Insight = {
+  kind: 'machine' | 'category' | 'search';
+  title: string;
+  body: string;
+  action: string;
+  machine?: AgentMachine;
+  categorySlug?: string;
+  category?: string;
 };
 
-const WELCOME: Msg = {
-  id: 'welcome',
-  role: 'bot',
-  ts: new Date(),
-  text: "Hi! I'm Sai Enterprises' machine advisor.\n\nTell me what you produce, your volume, and preferred automation. I can shortlist machines, compare options, explain workflow dependencies, answer technical FAQs, and prepare the right sales enquiry.",
-  suggestions: [
-    { label: 'Help me choose a machine' },
-    { label: 'Compare HPM cutter vs digital cutter' },
-    { label: 'Plan a complete production line' },
-    { label: 'Machine service FAQs' },
-  ],
+const getGuide = (path: string, heading: string): Guide => {
+  const title = heading.toLowerCase();
+  if (path === '/' && title.includes('production line')) return { label: 'The print workflow', tip: 'Four stages, from plate to finished pack.', action: 'View this section', selector: '#workflow-title' };
+  if (path === '/' && title.includes('machinery partner')) return { label: 'The Sai service cycle', tip: 'See how we select, install and support.', action: 'View this section', selector: '.services-cycle-section h2' };
+  if (path === '/' && title.includes('sole hpm')) return { label: 'HPM in India', tip: 'Cutters, handling and support from Sai.', action: 'Explore HPM', route: '/hpm' };
+  if (path === '/machinery') return { label: 'Machinery', tip: 'Browse by production stage and compare.', action: 'Browse machines', selector: 'h1' };
+  if (path === '/about') return { label: 'Our story', tip: 'Meet the team behind the machines.', action: 'Explore the story', selector: 'h1' };
+  if (path === '/hpm') return { label: 'HPM machinery', tip: 'Explore the range and our support.', action: 'See HPM machines', route: '/machinery?category=post-press' };
+  if (path === '/brochure') return { label: 'The brochure', tip: 'See the range, then ask for a shortlist.', action: 'Browse machines', route: '/machinery' };
+  if (path === '/contact') return { label: 'Talk to Sai', tip: 'Tell our team about your production needs.', action: 'Go to the form', selector: 'form' };
+  return { label: 'Explore Sai', tip: 'Find the right machine and the people behind it.', action: 'View the workflow', ...(path === '/' ? { selector: '#workflow-title' } : { route: '/' }) };
 };
 
-const STARTERS = [
-  'Help me choose a machine',
-  'Compare HPM cutter vs digital cutter',
-  'What else is needed for a complete line?',
-  'Installation, warranty and service FAQs',
+const starters = [
+  'Which paper cutter is right for me?',
+  'Do you install and service machines?',
+  'Where can I meet your team?',
 ];
 
-const fmt = (d: Date) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-const TypingDots = () => (
-  <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center', padding: '2px 0' }}>
-    {[0, 1, 2].map((i) => (
-      <span
-        key={i}
-        style={{
-          width: 7, height: 7, borderRadius: '50%',
-          background: 'rgba(96,165,250,0.7)',
-          display: 'inline-block',
-          animation: `dot-bounce 1.2s ease-in-out ${i * 0.16}s infinite`,
-        }}
-      />
-    ))}
-  </span>
-);
-
-const BotIcon = () => (
-  <div style={{
-    width: 32, height: 32, borderRadius: 10, flexShrink: 0,
-    background: 'linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%)',
-    border: '1px solid rgba(96,165,250,0.25)',
-    display: 'flex', alignItems: 'center', justifyContent: 'center',
-    boxShadow: '0 4px 12px rgba(37,99,235,0.25)',
-  }}>
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 4l1.6 4.8L18.4 10.4l-4.8 1.6L12 16.8l-1.6-4.8L5.6 10.4l4.8-1.6L12 4z" fill="white" />
-    </svg>
-  </div>
-);
+const quickAnswers: Record<string, { text: string; suggestions: ChatbotSuggestion[] }> = {
+  [starters[0]]: {
+    text: 'The right cutter depends on your sheet size, daily volume and level of automation. Sai carries HPM cutters and connected paper handling systems. Share those three details and I can help narrow the options.',
+    suggestions: [
+      { label: 'Browse paper cutters', categorySlug: 'post-press' },
+      { label: 'Ask Sai to recommend one', route: 'contact' },
+    ],
+  },
+  [starters[1]]: {
+    text: 'Yes. Sai helps with machine selection, installation, operator training and support after purchase. Tell us what you run and where your floor is located so the right team can advise you.',
+    suggestions: [
+      { label: 'See how Sai works', route: 'about' },
+      { label: 'Contact the service team', route: 'contact' },
+    ],
+  },
+  [starters[2]]: {
+    text: 'Sai is headquartered in Hyderabad, with a Delhi office and teams across Vijayawada, Pune and Kenya. The contact page has the office details and people to reach for your enquiry.',
+    suggestions: [
+      { label: 'View contact details', route: 'contact' },
+      { label: 'Explore Sai’s story', route: 'about' },
+    ],
+  },
+};
 
 const ChatbotWidget = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const dragControls = useDragControls();
+  const scrollRef = useRef<HTMLDivElement>(null);
   const isDraggingRef = useRef(false);
+  const seenHints = useRef(new Set<string>());
+  const moodTimer = useRef<number>();
+  const interactionTimer = useRef<number>();
+  const insightTimer = useRef<number>();
+  const dismissUntil = useRef(0);
+  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   const [open, setOpen] = useState(false);
+  const [view, setView] = useState<'guide' | 'chat'>('guide');
   const [input, setInput] = useState('');
-  const [msgs, setMsgs] = useState<Msg[]>([WELCOME]);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
   const [state, setState] = useState<ChatbotSessionState>({});
   const [responding, setResponding] = useState(false);
   const [listening, setListening] = useState(false);
-  const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const [activeHeading, setActiveHeading] = useState('');
+  const [hintVisible, setHintVisible] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [mood, setMood] = useState<SaiAvatarAnimation | null>(null);
+  const [insight, setInsight] = useState<Insight | null>(null);
+  const [dockSide, setDockSide] = useState<'left' | 'right'>(location.pathname === '/brochure' ? 'left' : 'right');
 
   const isBrochurePage = location.pathname === '/brochure';
+  const guide = getGuide(location.pathname, activeHeading);
+  const hintKey = `${location.pathname}:${guide.label}`;
+  const animation: SaiAvatarAnimation = listening ? 'listening' : responding ? 'thinking' : mood ?? (hovering ? 'excited' : open ? 'curious' : hintVisible ? 'playful' : 'idle');
 
-  // Scroll to bottom on new messages
-  useEffect(() => {
-    if (!open) return;
-    requestAnimationFrame(() => {
-      if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    });
-  }, [open, msgs, responding]);
+  const cue = useCallback((next: SaiAvatarAnimation, duration = 1700) => {
+    window.clearTimeout(moodTimer.current);
+    setMood(next);
+    moodTimer.current = window.setTimeout(() => setMood(null), duration);
+  }, []);
 
-  // Focus input when opened
+  useEffect(() => () => {
+    window.clearTimeout(moodTimer.current);
+    window.clearTimeout(interactionTimer.current);
+    window.clearTimeout(insightTimer.current);
+  }, []);
+  useEffect(() => { setDockSide(location.pathname === '/brochure' ? 'left' : 'right'); }, [location.pathname]);
+
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 300);
-  }, [open]);
+    let frame = 0;
+    const update = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const headings = [...document.querySelectorAll<HTMLElement>('h1, h2')];
+        const current = headings.filter((node) => {
+          const rect = node.getBoundingClientRect();
+          return rect.top < window.innerHeight * .63 && rect.bottom > 70;
+        }).at(-1);
+        const text = current?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+        setActiveHeading(previous => previous === text ? previous : text);
+      });
+    };
+    update();
+    const timer = window.setTimeout(update, 450);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener('scroll', update); cancelAnimationFrame(frame); };
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (open || insight || seenHints.current.has(hintKey) || seenHints.current.size >= 2) return;
+    const timer = window.setTimeout(() => {
+      seenHints.current.add(hintKey);
+      setHintVisible(true);
+      cue('curious', 1300);
+    }, 1600);
+    return () => window.clearTimeout(timer);
+  }, [hintKey, open, cue, insight]);
+
+  useEffect(() => {
+    if (!hintVisible) return;
+    const timer = window.setTimeout(() => setHintVisible(false), 5200);
+    return () => window.clearTimeout(timer);
+  }, [hintVisible, hintKey]);
+
+  useEffect(() => {
+    window.clearTimeout(insightTimer.current);
+    if (!insight || open) return;
+    insightTimer.current = window.setTimeout(() => setInsight(null), 16000);
+    return () => window.clearTimeout(insightTimer.current);
+  }, [insight, open]);
+
+  useEffect(() => {
+    if (view === 'chat' && open) requestAnimationFrame(() => { if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; });
+  }, [view, open, msgs, responding]);
+
+  const spotlight = useCallback((selector: string) => {
+    const target = document.querySelector<HTMLElement>(selector);
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.add('agent-sai-spotlight');
+    window.setTimeout(() => target.classList.remove('agent-sai-spotlight'), 2400);
+  }, []);
+
+  const goTo = useCallback((route: string) => {
+    setOpen(false); setHintVisible(false); cue('searching'); navigate(route);
+  }, [cue, navigate]);
+  const runGuide = () => {
+    setOpen(false); setHintVisible(false); cue('searching');
+    if (guide.route) navigate(guide.route);
+    else if (guide.selector) spotlight(guide.selector);
+  };
+  const connect = () => {
+    setOpen(false); setHintVisible(false); cue('celebrate');
+    if (location.pathname === '/contact') spotlight('form');
+    else navigate('/contact');
+  };
+  const showWorkflow = () => {
+    setOpen(false); setHintVisible(false); cue('searching');
+    if (location.pathname === '/') spotlight('#workflow-title');
+    else {
+      navigate('/');
+      window.setTimeout(() => spotlight('#workflow-title'), 350);
+    }
+  };
+
+  const openMachineChat = useCallback((machine: AgentMachine) => {
+    setInsight(null); setHintVisible(false); setView('chat'); setOpen(true);
+    setState(previous => ({ ...previous, lastMachineId: machine.id, lastCategorySlug: machine.categorySlug, lastIntent: 'machine' }));
+    setMsgs(previous => [...previous, {
+      id: `machine-${Date.now()}`, role: 'bot',
+      text: `You're looking at ${machine.name}. ${machine.description} To check whether it fits your floor, what do you produce, what size do you run, and roughly how much per day?`,
+      suggestions: [
+        { label: 'View this machine', categorySlug: machine.categorySlug, productId: machine.id },
+        { label: 'Ask Sai for a recommendation', route: 'contact', contactMachine: machine.name, contactCategory: machine.categoryName },
+      ],
+    }]);
+    cue('curious', 2200);
+  }, [cue]);
+
+  useEffect(() => {
+    if (location.pathname !== '/machinery') { setInsight(null); return; }
+    const onInteraction = (event: Event) => {
+      const detail = (event as CustomEvent<AgentSaiInteraction>).detail;
+      window.clearTimeout(interactionTimer.current);
+      if (detail.type === 'machine-leave') return;
+      if (detail.type === 'machine-ask') { openMachineChat(detail.machine); return; }
+      if (detail.type === 'machine-preview') { setInsight(null); return; }
+      if (open || Date.now() < dismissUntil.current) return;
+      setHintVisible(false);
+      const show = (next: Insight) => { setInsight(next); cue('curious', 1700); };
+      if (detail.type === 'machine-hover' || detail.type === 'preview-closed') {
+        const machine = detail.machine;
+        interactionTimer.current = window.setTimeout(() => show({
+          kind: 'machine', machine,
+          title: detail.type === 'preview-closed' ? 'Want to compare this machine?' : `Considering ${machine.name}?`,
+          body: 'Tell me your production needs. I can help you assess the fit before you enquire.',
+          action: 'Help me assess it',
+        }), detail.type === 'machine-hover' ? 800 : 350);
+      } else if (detail.type === 'category') {
+        interactionTimer.current = window.setTimeout(() => show({
+          kind: 'category', category: detail.category, categorySlug: detail.categorySlug,
+          title: `Exploring ${detail.category}?`,
+          body: `${detail.count} machines in this range. Tell me what you produce and I'll help narrow the list.`,
+          action: 'Help me shortlist',
+        }), 450);
+      } else if (detail.type === 'search-empty') {
+        interactionTimer.current = window.setTimeout(() => show({
+          kind: 'search', title: `No exact match for “${detail.query}”.`,
+          body: 'Describe the job instead. I can point you toward the closest machinery.',
+          action: 'Help me find it',
+        }), 350);
+      }
+    };
+    window.addEventListener(AGENT_SAI_EVENT, onInteraction);
+    return () => { window.removeEventListener(AGENT_SAI_EVENT, onInteraction); window.clearTimeout(interactionTimer.current); };
+  }, [location.pathname, open, cue, openMachineChat]);
+
+  const actOnInsight = () => {
+    if (!insight) return;
+    if (insight.kind === 'machine' && insight.machine) { openMachineChat(insight.machine); return; }
+    setInsight(null); setHintVisible(false); setView('chat'); setOpen(true); cue('curious');
+    if (insight.kind === 'category') {
+      setState(previous => ({ ...previous, lastCategorySlug: insight.categorySlug, lastIntent: 'category' }));
+      setMsgs(previous => [...previous, { id: `category-${Date.now()}`, role: 'bot', text: `Let's narrow ${insight.category}. What do you make, what output do you need, and which step is slowing you down?`, suggestions: [{ label: `Browse ${insight.category}`, categorySlug: insight.categorySlug }, { label: 'Talk to the Sai team', route: 'contact' }] }]);
+    } else {
+      setMsgs(previous => [...previous, { id: `search-${Date.now()}`, role: 'bot', text: 'Tell me what material you handle and what the machine needs to do. A product name is optional; the workflow is enough to start.', suggestions: [{ label: 'Browse all machinery', route: 'machinery' }, { label: 'Ask the Sai team', route: 'contact' }] }]);
+    }
+  };
 
   const send = useCallback(async (raw: string) => {
     const text = raw.trim();
     if (!text || responding) return;
-
-    setMsgs(prev => [...prev, { id: `u-${Date.now()}`, role: 'user', text, ts: new Date() }]);
-    setInput('');
+    setView('chat'); setInput('');
+    setMsgs(previous => [...previous, { id: `u-${Date.now()}`, role: 'user', text }]);
     setResponding(true);
-
     try {
-      const reply = await getChatbotRAGReply(text, state);
-      setMsgs(prev => [...prev, {
-        id: `b-${Date.now()}`, role: 'bot',
-        text: reply.text, suggestions: reply.suggestions, ts: new Date(),
-      }]);
-      setState(reply.state ?? state);
-    } finally {
-      setResponding(false);
-    }
-  }, [responding, state]);
+      const reply = quickAnswers[text] ?? await getChatbotRAGReply(text, state);
+      setMsgs(previous => [...previous, { id: `b-${Date.now()}`, role: 'bot', text: reply.text, suggestions: reply.suggestions }]);
+      setState('state' in reply && reply.state ? reply.state : state);
+      cue('happy', 2000);
+    } catch {
+      setMsgs(previous => [...previous, { id: `e-${Date.now()}`, role: 'bot', text: 'I lost that thread. Try again, or I can connect you directly with Sai.' }]);
+      cue('confused', 1800);
+    } finally { setResponding(false); }
+  }, [responding, state, cue]);
 
-  const handleSuggestion = useCallback((s: ChatbotSuggestion) => {
-    if (s.contactMachine && s.route === 'contact') {
-      navigate(`/contact?${new URLSearchParams({ category: s.contactCategory ?? '', machine: s.contactMachine, message: s.contactMessage ?? '' })}`);
-      setOpen(false); return;
+  const handleSuggestion = useCallback((suggestion: ChatbotSuggestion) => {
+    if (suggestion.contactMachine && suggestion.route === 'contact') {
+      goTo(`/contact?${new URLSearchParams({ category: suggestion.contactCategory ?? '', machine: suggestion.contactMachine, message: suggestion.contactMessage ?? '' })}`); return;
     }
-    if (s.productId && s.categorySlug) { navigate(`/machinery/${s.categorySlug}?preview=${s.productId}`); setOpen(false); return; }
-    if (s.categorySlug) { navigate(`/machinery/${s.categorySlug}`); setOpen(false); return; }
-    const routes: Record<string, string> = { contact: '/contact', machinery: '/machinery', partners: '/partners', about: '/about', brochure: '/brochure' };
-    if (s.route && routes[s.route]) { navigate(routes[s.route]); setOpen(false); return; }
-    send(s.label);
-  }, [navigate, send]);
+    if (suggestion.productId && suggestion.categorySlug) { goTo(`/machinery/${suggestion.categorySlug}?preview=${suggestion.productId}`); return; }
+    if (suggestion.categorySlug) { goTo(`/machinery/${suggestion.categorySlug}`); return; }
+    const routes: Record<string, string> = { contact: '/contact', machinery: '/machinery', partners: '/hpm', hpm: '/hpm', about: '/about', brochure: '/brochure' };
+    if (suggestion.route && routes[suggestion.route]) { goTo(routes[suggestion.route]); return; }
+    send(suggestion.label);
+  }, [goTo, send]);
 
   const toggleVoice = useCallback(() => {
     if (!SpeechRecognition) return;
-
-    if (listening) {
-      recognitionRef.current?.stop();
-      setListening(false);
-      return;
-    }
-
+    if (listening) { recognitionRef.current?.stop(); setListening(false); return; }
     const rec = new SpeechRecognition();
-    rec.lang = 'en-IN';
-    rec.interimResults = true;
-    rec.maxAlternatives = 1;
-    rec.continuous = false;
-
+    rec.lang = 'en-IN'; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
     rec.onstart = () => setListening(true);
     rec.onend = () => setListening(false);
     rec.onerror = () => setListening(false);
-
-    rec.onresult = (e) => {
-      const transcript = Array.from(e.results)
-        .map(r => r[0].transcript)
-        .join('');
+    rec.onresult = event => {
+      const transcript = Array.from(event.results).map(result => result[0].transcript).join('');
       setInput(transcript);
-      if (e.results[e.results.length - 1].isFinal) {
-        rec.stop();
-      }
+      if (event.results[event.results.length - 1].isFinal) rec.stop();
     };
-
-    recognitionRef.current = rec;
-    rec.start();
+    recognitionRef.current = rec; rec.start();
   }, [listening]);
 
-  const visibleMsgs = msgs.slice(-30);
-  const lastBotId = [...visibleMsgs].reverse().find(m => m.role === 'bot')?.id;
-  const isMultiLine = input.includes('\n') || input.length > 80;
+  const lastBotId = [...msgs].reverse().find(message => message.role === 'bot')?.id;
 
   return (
-    <>
-      <style>{`
-        @keyframes dot-bounce {
-          0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
-          30% { transform: translateY(-5px); opacity: 1; }
-        }
-        @keyframes bot-ping {
-          0%, 100% { transform: scale(1); opacity: 0.18; }
-          50% { transform: scale(1.55); opacity: 0; }
-        }
-        @keyframes mic-pulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
-          50% { box-shadow: 0 0 0 6px rgba(239,68,68,0); }
-        }
-        .sai-chat-scroll::-webkit-scrollbar { width: 4px; }
-        .sai-chat-scroll::-webkit-scrollbar-track { background: transparent; }
-        .sai-chat-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
-      `}</style>
+    <motion.div
+      id="chatbot-anchor"
+      className={`sai-agent-anchor ${isBrochurePage ? 'sai-agent-anchor--left' : ''}`}
+      drag dragMomentum={false} dragElastic={0}
+      dragConstraints={isBrochurePage
+        ? { left: 0, right: Math.max(0, window.innerWidth - 86), top: -Math.min(190, Math.max(0, window.innerHeight - 500)), bottom: 0 }
+        : { left: -Math.max(0, window.innerWidth - 86), right: 0, top: -Math.min(190, Math.max(0, window.innerHeight - 500)), bottom: 0 }}
+      onDragStart={() => { isDraggingRef.current = true; setOpen(false); setHintVisible(false); }}
+      onDragEnd={(_, info) => { setDockSide(info.point.x < window.innerWidth / 2 ? 'left' : 'right'); window.setTimeout(() => { isDraggingRef.current = false; }, 60); }}
+    >
+      <AnimatePresence>
+        {!open && insight ? (
+          <motion.div
+            className={`sai-agent-insight sai-agent-insight--${dockSide}`}
+            initial={{ opacity: 0, y: 10, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6, scale: .98 }}
+            transition={{ duration: .24, ease: [.22, 1, .36, 1] }}
+            onMouseEnter={() => { window.clearTimeout(insightTimer.current); setHovering(true); }}
+            onMouseLeave={() => { setHovering(false); insightTimer.current = window.setTimeout(() => setInsight(null), 3200); }}
+          >
+            <button type="button" className="sai-agent-insight-close" onClick={() => { setInsight(null); dismissUntil.current = Date.now() + 20000; }} aria-label="Dismiss Agent Sai suggestion"><X size={13} /></button>
+            <span className="sai-agent-insight-label"><Sparkles size={13} /> AGENT SAI NOTICED</span>
+            <strong>{insight.title}</strong>
+            <p>{insight.body}</p>
+            <div className="sai-agent-insight-actions">
+              <button type="button" onClick={actOnInsight}>{insight.action} <ArrowUpRight size={15} /></button>
+              {insight.machine && <button type="button" onClick={() => goTo(`/machinery?category=${insight.machine!.categorySlug}&preview=${insight.machine!.id}`)}>Details <ArrowRight size={14} /></button>}
+            </div>
+          </motion.div>
+        ) : !open && hintVisible && (
+          <motion.button
+            className={`sai-agent-nudge sai-agent-nudge--${dockSide}`}
+            type="button" onClick={() => { setHintVisible(false); setOpen(true); setView('guide'); cue('excited'); }}
+            initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }}
+          >
+            <Sparkles size={14} strokeWidth={1.8} />
+            <span>{guide.label}</span>
+            <ArrowRight size={13} strokeWidth={1.8} />
+          </motion.button>
+        )}
+      </AnimatePresence>
 
-      {/* Floating button, draggable */}
-      <motion.div
-        id="chatbot-anchor"
-        drag
-        dragMomentum={false}
-        dragElastic={0}
-        dragControls={dragControls}
-        onDragStart={() => { isDraggingRef.current = true; }}
-        onDragEnd={() => { setTimeout(() => { isDraggingRef.current = false; }, 50); }}
-        style={{
-          position: 'fixed',
-          bottom: 'calc(68px + env(safe-area-inset-bottom, 0px))',
-          right: isBrochurePage ? 'auto' : 16,
-          left: isBrochurePage ? 16 : 'auto',
-          zIndex: 500,
-          touchAction: 'none',
-          cursor: 'grab',
-        }}
-        className="max-[767px]:!hidden sm:!bottom-6"
-      >
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              key="panel"
-              initial={{ opacity: 0, scale: 0.92, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92, y: 12 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                position: 'absolute', bottom: 68, right: 0,
-                width: 'min(92vw, 380px)',
-                background: 'linear-gradient(160deg, rgba(8,14,26,0.97) 0%, rgba(6,10,18,0.99) 100%)',
-                border: '1px solid rgba(255,255,255,0.09)',
-                borderRadius: 20,
-                boxShadow: '0 24px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(96,165,250,0.06)',
-                display: 'flex', flexDirection: 'column',
-                overflow: 'hidden',
-                backdropFilter: 'blur(24px)',
-              }}
-            >
-              {/* Header */}
-              <div style={{
-                padding: '14px 16px 12px',
-                borderBottom: '1px solid rgba(255,255,255,0.07)',
-                display: 'flex', alignItems: 'center', gap: 10,
-                background: 'rgba(255,255,255,0.025)',
-              }}>
-                <BotIcon />
-                <div style={{ flex: 1 }}>
-                  <div style={{
-                    fontFamily: "'Manrope', sans-serif",
-                    fontSize: 13.5, fontWeight: 700, color: '#fff', lineHeight: 1.2,
-                  }}>
-                    Sai Enterprises
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 2 }}>
-                    <span style={{
-                      width: 6, height: 6, borderRadius: '50%',
-                      background: '#22c55e',
-                      boxShadow: '0 0 6px #22c55e',
-                      display: 'inline-block',
-                    }} />
-                    <span style={{
-                      fontFamily: "'Manrope', sans-serif",
-                      fontSize: 10.5, color: 'rgba(255,255,255,0.4)', letterSpacing: '0.04em',
-                    }}>
-                      Advanced Machine Advisor · Online
-                    </span>
-                  </div>
+      <AnimatePresence>
+        {open && (
+          <motion.section
+            className={`sai-agent-panel sai-agent-panel--${dockSide}`}
+            aria-label="Agent Sai"
+            initial={{ opacity: 0, y: 14, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }}
+            transition={{ duration: .25, ease: [.22, 1, .36, 1] }}
+          >
+            <header className="sai-agent-header">
+              {view === 'chat' && <button className="sai-agent-icon-button" type="button" onClick={() => setView('guide')} aria-label="Back to guide"><ArrowLeft size={17} /></button>}
+              <span className="sai-agent-mini-avatar"><SaiAvatar animation={animation} size={32} /></span>
+              <span className="sai-agent-header-title"><strong>Agent Sai</strong><small>Here to help you find your way</small></span>
+              {view === 'chat' && <button className="sai-agent-icon-button" type="button" onClick={() => { setMsgs([]); setState({}); setView('guide'); }} aria-label="Start over"><RotateCcw size={15} /></button>}
+              <button className="sai-agent-icon-button" type="button" onClick={() => setOpen(false)} aria-label="Close Agent Sai"><X size={17} /></button>
+            </header>
+
+            {view === 'guide' ? (
+              <div className="sai-agent-guide">
+                <div className="sai-agent-intro">
+                  <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> YOUR SITE GUIDE</div>
+                  <h2>Where can I take you?</h2>
+                  <p>Find machinery, learn how Sai works, or reach the right person.</p>
                 </div>
-                <button
-                  onClick={() => { setMsgs([WELCOME]); setState({}); setInput(''); }}
-                  title="Reset chat"
-                  style={{
-                    background: 'none', border: 'none', cursor: 'pointer',
-                    color: 'rgba(255,255,255,0.28)', padding: '4px 6px',
-                    fontSize: 10, fontFamily: "'Manrope', sans-serif",
-                    letterSpacing: '0.06em', textTransform: 'uppercase',
-                    transition: 'color 0.15s',
-                  }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.6)')}
-                  onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.28)')}
-                >
-                  Reset
+                <button className="sai-agent-context" type="button" onClick={insight ? actOnInsight : runGuide}>
+                  <span className="sai-agent-context-icon"><Sparkles size={16} strokeWidth={1.8} /></span>
+                  <span><small>{insight ? 'YOUR CURRENT FOCUS' : 'ON THIS PAGE'}</small><strong>{insight?.title ?? guide.label}</strong><em>{insight?.body ?? guide.tip}</em></span>
+                  <ArrowUpRight size={16} strokeWidth={1.8} />
                 </button>
-                <button
-                  onClick={() => setOpen(false)}
-                  style={{
-                    background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer',
-                    width: 28, height: 28, borderRadius: 8,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: 'rgba(255,255,255,0.5)', transition: 'background 0.15s, color 0.15s',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.12)'; e.currentTarget.style.color = '#fff'; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.06)'; e.currentTarget.style.color = 'rgba(255,255,255,0.5)'; }}
-                >
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-                  </svg>
-                </button>
-              </div>
-
-              {/* Quick starters, only if no user messages yet */}
-              {msgs.length <= 1 && (
-                <div style={{
-                  padding: '10px 12px 8px',
-                  display: 'flex', flexWrap: 'wrap', gap: 6,
-                  borderBottom: '1px solid rgba(255,255,255,0.05)',
-                }}>
-                  {STARTERS.map(s => (
-                    <button
-                      key={s}
-                      onClick={() => send(s)}
-                      style={{
-                        background: 'rgba(255,255,255,0.05)',
-                        border: '1px solid rgba(255,255,255,0.1)',
-                        borderRadius: 20, padding: '5px 11px',
-                        fontFamily: "'Manrope', sans-serif",
-                        fontSize: 11, color: 'rgba(255,255,255,0.6)',
-                        cursor: 'pointer', transition: 'all 0.15s',
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(59,130,246,0.15)'; e.currentTarget.style.borderColor = 'rgba(59,130,246,0.4)'; e.currentTarget.style.color = '#93c5fd'; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.color = 'rgba(255,255,255,0.6)'; }}
-                    >
-                      {s}
-                    </button>
-                  ))}
+                <div className="sai-agent-section-label">QUICK PATHS</div>
+                <div className="sai-agent-paths">
+                  <button type="button" onClick={() => goTo('/machinery')}><Layers3 size={17} strokeWidth={1.8} /><span>Explore machines</span><ArrowUpRight size={15} /></button>
+                  <button type="button" onClick={showWorkflow}><Compass size={17} strokeWidth={1.8} /><span>How it works</span><ArrowUpRight size={15} /></button>
+                  <button type="button" onClick={connect}><Headphones size={17} strokeWidth={1.8} /><span>Talk to Sai</span><ArrowUpRight size={15} /></button>
                 </div>
-              )}
-
-              {/* Messages */}
-              <div
-                ref={scrollRef}
-                className="sai-chat-scroll"
-                style={{
-                  flex: 1, overflowY: 'auto',
-                  padding: '14px 12px',
-                  display: 'flex', flexDirection: 'column', gap: 12,
-                  maxHeight: '36vh', minHeight: 100,
-                }}
-              >
-                {visibleMsgs.map((msg, idx) => {
-                  const isUser = msg.role === 'user';
-                  const showSuggestions = !isUser && msg.id === lastBotId && msg.suggestions && msg.suggestions.length > 0;
-
-                  return (
-                    <div key={msg.id} style={{ display: 'flex', flexDirection: 'column', alignItems: isUser ? 'flex-end' : 'flex-start', gap: 6 }}>
-                      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, flexDirection: isUser ? 'row-reverse' : 'row' }}>
-                        {!isUser && idx === 0 || (!isUser && visibleMsgs[idx - 1]?.role === 'user') ? <BotIcon /> : <div style={{ width: 32 }} />}
-                        <div style={{
-                          maxWidth: '80%',
-                          padding: '10px 14px',
-                          borderRadius: isUser ? '16px 16px 4px 16px' : '16px 16px 16px 4px',
-                          background: isUser
-                            ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)'
-                            : 'rgba(255,255,255,0.06)',
-                          border: isUser ? 'none' : '1px solid rgba(255,255,255,0.08)',
-                          fontFamily: "'Manrope', sans-serif",
-                          fontSize: 13, lineHeight: 1.6,
-                          color: isUser ? '#fff' : 'rgba(255,255,255,0.88)',
-                          whiteSpace: 'pre-wrap',
-                          wordBreak: 'break-word',
-                          boxShadow: isUser ? '0 6px 20px rgba(37,99,235,0.25)' : 'none',
-                        }}>
-                          {msg.text}
-                        </div>
-                      </div>
-
-                      <div style={{
-                        fontFamily: "'Manrope', sans-serif",
-                        fontSize: 9.5, color: 'rgba(255,255,255,0.2)',
-                        paddingInline: isUser ? 4 : 40,
-                        letterSpacing: '0.03em',
-                      }}>
-                        {fmt(msg.ts)}
-                      </div>
-
-                      {showSuggestions && (
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, paddingLeft: 40, marginTop: 2 }}>
-                          {msg.suggestions!.map(s => (
-                            <button
-                              key={s.label}
-                              onClick={() => handleSuggestion(s)}
-                              style={{
-                                background: 'rgba(59,130,246,0.08)',
-                                border: '1px solid rgba(59,130,246,0.25)',
-                                borderRadius: 20, padding: '5px 12px',
-                                fontFamily: "'Manrope', sans-serif",
-                                fontSize: 11, color: '#93c5fd',
-                                cursor: 'pointer', transition: 'all 0.15s',
-                              }}
-                              onMouseEnter={e => { e.currentTarget.style.background = '#2563eb'; e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = '#2563eb'; }}
-                              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(59,130,246,0.08)'; e.currentTarget.style.color = '#93c5fd'; e.currentTarget.style.borderColor = 'rgba(59,130,246,0.25)'; }}
-                            >
-                              {s.label}
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-
-                {responding && (
-                  <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8 }}>
-                    <BotIcon />
-                    <div style={{
-                      padding: '10px 14px',
-                      borderRadius: '16px 16px 16px 4px',
-                      background: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(255,255,255,0.08)',
-                    }}>
-                      <TypingDots />
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Input */}
-              <div style={{
-                padding: '10px 12px 12px',
-                borderTop: '1px solid rgba(255,255,255,0.07)',
-                background: 'rgba(0,0,0,0.2)',
-              }}>
-                <div style={{
-                  display: 'flex', alignItems: isMultiLine ? 'flex-end' : 'center', gap: 8,
-                  background: 'rgba(255,255,255,0.055)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  borderRadius: 14, padding: '8px 8px 8px 14px',
-                  transition: 'border-color 0.15s',
-                }}>
-                  <textarea
-                    ref={inputRef}
-                    value={input}
-                    onChange={e => setInput(e.target.value.slice(0, 1000))}
-                    onKeyDown={e => {
-                      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input); }
-                    }}
-                    onFocus={e => (e.currentTarget.closest('div')!.style.borderColor = 'rgba(96,165,250,0.4)')}
-                    onBlur={e => (e.currentTarget.closest('div')!.style.borderColor = 'rgba(255,255,255,0.1)')}
-                    rows={1}
-                    placeholder="Ask about machines, pricing, installation..."
-                    style={{
-                      flex: 1, background: 'none', border: 'none', outline: 'none', resize: 'none',
-                      fontFamily: "'Manrope', sans-serif", fontSize: 13,
-                      color: 'rgba(255,255,255,0.88)', lineHeight: 1.5,
-                      minHeight: 22, maxHeight: 100,
-                      scrollbarWidth: 'none',
-                    }}
-                  />
-                  {SpeechRecognition && (
-                    <button
-                      onClick={toggleVoice}
-                      title={listening ? 'Stop listening' : 'Voice input'}
-                      style={{
-                        width: 34, height: 34, borderRadius: 10, flexShrink: 0,
-                        background: listening ? 'rgba(239,68,68,0.15)' : 'rgba(255,255,255,0.07)',
-                        border: listening ? '1px solid rgba(239,68,68,0.45)' : '1px solid transparent',
-                        cursor: 'pointer',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center',
-                        transition: 'background 0.2s, border-color 0.2s',
-                        animation: listening ? 'mic-pulse 1.2s ease-in-out infinite' : 'none',
-                      }}
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                        <rect x="9" y="2" width="6" height="11" rx="3"
-                          stroke={listening ? '#f87171' : 'rgba(255,255,255,0.45)'} strokeWidth="2"/>
-                        <path d="M5 10a7 7 0 0014 0" stroke={listening ? '#f87171' : 'rgba(255,255,255,0.45)'} strokeWidth="2" strokeLinecap="round"/>
-                        <line x1="12" y1="17" x2="12" y2="21" stroke={listening ? '#f87171' : 'rgba(255,255,255,0.45)'} strokeWidth="2" strokeLinecap="round"/>
-                        <line x1="9" y1="21" x2="15" y2="21" stroke={listening ? '#f87171' : 'rgba(255,255,255,0.45)'} strokeWidth="2" strokeLinecap="round"/>
-                      </svg>
-                    </button>
-                  )}
-
-                  <button
-                    onClick={() => send(input)}
-                    disabled={!input.trim() || responding}
-                    style={{
-                      width: 34, height: 34, borderRadius: 10, flexShrink: 0,
-                      background: input.trim() && !responding
-                        ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)'
-                        : 'rgba(255,255,255,0.07)',
-                      border: 'none', cursor: input.trim() && !responding ? 'pointer' : 'default',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      transition: 'background 0.2s, transform 0.15s',
-                      boxShadow: input.trim() && !responding ? '0 4px 12px rgba(37,99,235,0.35)' : 'none',
-                    }}
-                    onMouseEnter={e => { if (input.trim() && !responding) e.currentTarget.style.transform = 'scale(1.08)'; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; }}
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                      <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke={input.trim() && !responding ? 'white' : 'rgba(255,255,255,0.25)'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </button>
+                <div className="sai-agent-section-label">POPULAR QUESTIONS</div>
+                <div className="sai-agent-questions">
+                  {starters.map(question => <button type="button" key={question} onClick={() => send(question)}><span>{question}</span><ArrowRight size={14} /></button>)}
                 </div>
-                <div style={{
-                  fontFamily: "'Manrope', sans-serif",
-                  fontSize: 9.5,
-                  color: listening ? '#f87171' : 'rgba(255,255,255,0.18)',
-                  textAlign: 'center', marginTop: 7, letterSpacing: '0.02em',
-                  transition: 'color 0.2s',
-                }}>
-                  {listening ? '🎤 Listening… speak now' : 'Enter to send · Shift+Enter for new line'}
+                <div className="sai-agent-compose sai-agent-compose--guide">
+                  <textarea ref={inputRef} rows={1} value={input} onChange={event => setInput(event.target.value.slice(0, 1000))} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder="Ask Sai anything…" aria-label="Ask Agent Sai" />
+                  <button type="button" onClick={() => send(input)} disabled={!input.trim() || responding} aria-label="Send message"><ArrowUpRight size={17} /></button>
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Drag handle, small grip at top of button area */}
-        <div
-          style={{
-            position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%)',
-            width: 32, height: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            cursor: 'grab', zIndex: 10,
-          }}
-          onPointerDown={(e) => dragControls.start(e)}
-        >
-          <div style={{ width: 24, height: 3, borderRadius: 2, background: 'rgba(255,255,255,0.22)' }} />
-        </div>
-
-        {/* Trigger button */}
-        <motion.button
-          onClick={() => { if (!isDraggingRef.current) setOpen(o => !o); }}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          style={{
-            width: 56, height: 56, borderRadius: '50%',
-            background: open
-              ? 'linear-gradient(135deg, #374151 0%, #1f2937 100%)'
-              : 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
-            border: '2px solid rgba(255,255,255,0.15)',
-            cursor: 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            position: 'relative',
-            boxShadow: open
-              ? '0 4px 20px rgba(0,0,0,0.4)'
-              : '0 4px 24px rgba(37,99,235,0.5)',
-            transition: 'background 0.25s, box-shadow 0.25s',
-          }}
-        >
-          {!open && (
-            <span style={{
-              position: 'absolute', inset: 0, borderRadius: '50%',
-              background: '#3b82f6',
-              animation: 'bot-ping 2.5s ease-out infinite',
-            }} />
-          )}
-          <AnimatePresence mode="wait">
-            {open ? (
-              <motion.svg key="x" initial={{ opacity: 0, rotate: -90 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0 }} width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M18 6L6 18M6 6l12 12" stroke="white" strokeWidth="2.2" strokeLinecap="round"/>
-              </motion.svg>
             ) : (
-              <motion.svg key="bot" initial={{ opacity: 0, rotate: 90 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0 }} width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="8" width="18" height="12" rx="3" stroke="white" strokeWidth="1.8"/>
-                <circle cx="9" cy="14" r="1.5" fill="white"/>
-                <circle cx="15" cy="14" r="1.5" fill="white"/>
-                <path d="M8 8V6a4 4 0 018 0v2" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
-                <path d="M12 2v2" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
-              </motion.svg>
+              <>
+                <div className="sai-agent-chat" ref={scrollRef}>
+                  <p className="sai-agent-chat-note">Ask about machines, support or your next step.</p>
+                  {msgs.map(message => (
+                    <div className={`sai-agent-message sai-agent-message--${message.role}`} key={message.id}>
+                      <div className="sai-agent-message-text">{message.text}</div>
+                      {message.role === 'bot' && message.id === lastBotId && message.suggestions?.length ? (
+                        <div className="sai-agent-suggestions">{message.suggestions.map(suggestion => <button type="button" key={suggestion.label} onClick={() => handleSuggestion(suggestion)}>{suggestion.label}<ArrowUpRight size={12} /></button>)}</div>
+                      ) : null}
+                    </div>
+                  ))}
+                  {responding && <div className="sai-agent-message sai-agent-message--bot"><div className="sai-agent-typing"><i /><i /><i /></div></div>}
+                </div>
+                <div className="sai-agent-chat-footer">
+                  <div className="sai-agent-compose">
+                    <textarea ref={inputRef} rows={1} value={input} onChange={event => setInput(event.target.value.slice(0, 1000))} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder="Ask a follow-up…" aria-label="Message Agent Sai" />
+                    {SpeechRecognition && <button type="button" onClick={toggleVoice} className={listening ? 'is-listening' : ''} aria-label={listening ? 'Stop voice input' : 'Start voice input'}><Mic size={17} /></button>}
+                    <button type="button" onClick={() => send(input)} disabled={!input.trim() || responding} aria-label="Send message"><Send size={16} /></button>
+                  </div>
+                  <button type="button" className="sai-agent-contact-link" onClick={connect}>Prefer a person? Contact Sai <ArrowRight size={13} /></button>
+                </div>
+              </>
             )}
-          </AnimatePresence>
-        </motion.button>
-      </motion.div>
-    </>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
+      <motion.button
+        className="sai-agent-trigger" type="button"
+        aria-label={open ? 'Close Agent Sai' : 'Open Agent Sai'} aria-expanded={open}
+        onClick={() => { if (!isDraggingRef.current) { setOpen(previous => !previous); setHintVisible(false); setView('guide'); } }}
+        onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}
+        whileHover={{ scale: 1.045 }} whileTap={{ scale: .96 }}
+      >
+        <SaiAvatar animation={animation} size={48} />
+      </motion.button>
+    </motion.div>
   );
 };
 

@@ -45,7 +45,8 @@ const AnimatedRoutes = () => {
           <Route path="/machinery" element={<MachineryHub />} />
           <Route path="/machinery/:categorySlug" element={<MachineryCategoryRedirect />} />
           <Route path="/machinery/:categorySlug/:productId" element={<ProductPreviewRedirect />} />
-          <Route path="/partners" element={<PartnersPage />} />
+          <Route path="/hpm" element={<PartnersPage />} />
+          <Route path="/partners" element={<Navigate replace to="/hpm" />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/brochure" element={<BrochurePage />} />
           <Route path="*" element={<NotFound />} />
@@ -62,7 +63,6 @@ const AppContent = () => {
   const [showChatbot, setShowChatbot] = useState(false);
 
   useEffect(() => {
-    if (!window.matchMedia('(min-width: 768px)').matches) return;
     const timer = window.setTimeout(() => setShowChatbot(true), 1800);
     return () => window.clearTimeout(timer);
   }, []);

@@ -24,13 +24,13 @@ interface Client {
 }
 
 const CLIENTS: Client[] = [
-  { name: 'Pragati Offset',         city: 'Hyderabad',     initials: 'PO',  color: '#60A5FA', logo: logoPragati,    category: 'Premium Print',    since: '2003' },
+  { name: 'Pragati Offset',         city: 'Hyderabad',     initials: 'PO',  color: '#66B5FF', logo: logoPragati,    category: 'Premium Print',    since: '2003' },
   { name: 'Kala Jyothi',            city: 'Hyderabad',     initials: 'KJ',  color: '#34D399', logo: logoKalaJyothi, category: 'Commercial Print', since: '2005' },
   { name: 'Canpac Trends',          city: 'Ahmedabad',     initials: 'CT',  color: '#38BDF8', logo: logoCanpac,     category: 'Packaging',        since: '2008' },
   { name: 'Parksons Packaging',     city: 'Mumbai',        initials: 'PP',  color: '#A78BFA', logo: logoParksons,   category: 'Packaging',        since: '2006' },
   { name: 'Replika Press',          city: 'Sonipat',       initials: 'RP',  color: '#FB923C', logo: logoReplika,    category: 'Book Print',       since: '2010' },
   { name: 'Any Graphics',           city: 'Greater Noida', initials: 'AG',  color: '#4ADE80', logo: logoAnyGraphics, category: 'Commercial Print', since: '2007' },
-  { name: 'Hi-Tech Print Systems',  city: 'Hyderabad',     initials: 'HT',  color: '#60A5FA', logo: logoHitech,     category: 'Security Print',   since: '2002' },
+  { name: 'Hi-Tech Print Systems',  city: 'Hyderabad',     initials: 'HT',  color: '#66B5FF', logo: logoHitech,     category: 'Security Print',   since: '2002' },
   { name: 'VS Hitech Secure Print', city: 'Hyderabad',     initials: 'VS',  color: '#67E8F9', logo: logoVSHitech,   category: 'Security Print',   since: '2009' },
   { name: 'CDC Printers',           city: 'Ahmedabad',     initials: 'CDC', color: '#C4B5FD', logo: logoCDC,        category: 'Commercial Print', since: '2011' },
   { name: 'Vikas Printers',         city: 'Nasik',         initials: 'VP',  color: '#FCA5A5', logo: logoVikas,      category: 'Commercial Print', since: '2012' },
@@ -184,7 +184,7 @@ const ClientsSection = () => {
       {/* Subtle grid + central glow */}
       <div style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        backgroundImage: 'linear-gradient(rgba(96,165,250,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,0.04) 1px, transparent 1px)',
+        backgroundImage: 'linear-gradient(rgba(102,181,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(102,181,255,0.04) 1px, transparent 1px)',
         backgroundSize: '64px 64px',
         maskImage: 'radial-gradient(ellipse 80% 60% at center, black 30%, transparent 80%)',
         WebkitMaskImage: 'radial-gradient(ellipse 80% 60% at center, black 30%, transparent 80%)',

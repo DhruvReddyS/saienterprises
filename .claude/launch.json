@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "5319", "--strictPort"],
       "port": 5319
+    },
+    {
+      "name": "sai-prod",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "preview", "--port", "5320", "--strictPort"],
+      "port": 5320
     }
   ]
 }

@@ -59,12 +59,12 @@ const TestimonialCard = ({ t, dark }: { t: Testimonial; dark: boolean }) => (
       ? 'linear-gradient(135deg, #1A3A4E 0%, #0D2035 100%)'
       : 'linear-gradient(135deg, #0D1B2E 0%, #111C2E 100%)',
     border: dark
-      ? '1px solid rgba(59,130,246,0.22)'
+      ? '1px solid rgba(46,144,255,0.22)'
       : '1px solid rgba(255,255,255,0.06)',
     borderRadius: 14,
     padding: '22px 20px 18px',
     boxShadow: dark
-      ? '0 8px 32px rgba(10,20,40,0.4), 0 0 0 1px rgba(59,130,246,0.10)'
+      ? '0 8px 32px rgba(10,20,40,0.4), 0 0 0 1px rgba(46,144,255,0.10)'
       : '0 4px 24px rgba(2,6,20,0.3)',
     maxWidth: 300,
     width: '100%',
@@ -76,7 +76,7 @@ const TestimonialCard = ({ t, dark }: { t: Testimonial; dark: boolean }) => (
     <div style={{
       position: 'absolute', top: 0, left: 0, right: 0, height: 2,
       background: dark
-        ? 'linear-gradient(90deg, #3B82F6, rgba(59,130,246,0))'
+        ? 'linear-gradient(90deg, #2E90FF, rgba(46,144,255,0))'
         : 'linear-gradient(90deg, rgba(255,255,255,0.12), transparent)',
     }} />
 
@@ -84,7 +84,7 @@ const TestimonialCard = ({ t, dark }: { t: Testimonial; dark: boolean }) => (
     <div style={{
       position: 'absolute', top: 10, right: 14,
       fontSize: 56, lineHeight: 1, fontFamily: "'Manrope', sans-serif",
-      color: dark ? 'rgba(59,130,246,0.12)' : 'rgba(255,255,255,0.05)',
+      color: dark ? 'rgba(46,144,255,0.12)' : 'rgba(255,255,255,0.05)',
       userSelect: 'none', pointerEvents: 'none',
     }}>
       "
@@ -105,7 +105,7 @@ const TestimonialCard = ({ t, dark }: { t: Testimonial; dark: boolean }) => (
       display: 'flex', alignItems: 'center', gap: 10,
       paddingTop: 14,
       borderTop: dark
-        ? '1px solid rgba(59,130,246,0.12)'
+        ? '1px solid rgba(46,144,255,0.12)'
         : '1px solid rgba(255,255,255,0.06)',
     }}>
       {/* Avatar */}
@@ -113,9 +113,9 @@ const TestimonialCard = ({ t, dark }: { t: Testimonial; dark: boolean }) => (
         width: 36, height: 36, borderRadius: '50%',
         background: dark
           ? 'linear-gradient(135deg, #2D5F7C, #1A3A4E)'
-          : 'linear-gradient(135deg, rgba(59,130,246,0.25), rgba(45,95,124,0.4))',
+          : 'linear-gradient(135deg, rgba(46,144,255,0.25), rgba(45,95,124,0.4))',
         border: dark
-          ? '1.5px solid rgba(59,130,246,0.3)'
+          ? '1.5px solid rgba(46,144,255,0.3)'
           : '1.5px solid rgba(255,255,255,0.10)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         flexShrink: 0,
