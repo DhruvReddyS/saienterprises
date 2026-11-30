@@ -88,7 +88,7 @@ const TestimonialCard = ({
           {testimonial.role} · {testimonial.company}
         </p>
         {testimonial.city && (
-          <p className="mt-2 flex items-center gap-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-300/70">
+          <p className="mt-2 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-300/70">
             <MapPin className="h-3 w-3" />
             {testimonial.city}
           </p>

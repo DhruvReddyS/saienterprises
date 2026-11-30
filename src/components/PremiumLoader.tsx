@@ -108,7 +108,7 @@ const PremiumLoader = ({ onComplete }: PremiumLoaderProps) => {
         .pl__tag {
           margin-top: 14px;
           font-family: var(--font-mono);
-          font-size: 9px;
+          font-size: 10px;
           font-weight: 500;
           letter-spacing: 0.26em;
           text-transform: uppercase;

@@ -99,7 +99,7 @@ const BrandPartnersSection = () => {
                 }}>
                   <span style={{
                     fontFamily: "'Manrope', sans-serif",
-                    fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase',
+                    fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase',
                     color: 'rgba(13,20,33,0.32)',
                   }}>{f.k}</span>
                   <span style={{
@@ -165,7 +165,7 @@ const BrandPartnersSection = () => {
                     }}>{s.val}</div>
                     <div style={{
                       fontFamily: "'Manrope', sans-serif",
-                      fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase',
+                      fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
                       color: 'rgba(13,20,33,0.38)', marginTop: 4,
                     }}>{s.label}</div>
                   </div>
@@ -178,8 +178,8 @@ const BrandPartnersSection = () => {
       <style>{`
         .hpm-image-stamp{position:absolute;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:13px;width:min(88%,410px);padding:18px 20px;background:#f8fbff;border:2px solid #70a9df;border-right:0;border-bottom:0;box-shadow:-12px -12px 36px rgba(0,0,0,.22);transform:rotate(-2deg);transform-origin:bottom right}
         .hpm-image-stamp::after{content:'';position:absolute;inset:4px;border:1px solid rgba(40,116,191,.25);pointer-events:none}
-        .hpm-image-stamp img{width:62px;height:62px;object-fit:contain;flex:none}.hpm-image-stamp span{min-width:0;display:flex;flex-direction:column;gap:4px}.hpm-image-stamp small{font:700 9px/1.1 var(--font-mono);letter-spacing:.16em;color:#1767b9}.hpm-image-stamp strong{font:750 16px/1.2 var(--font-display);color:#071321}.hpm-image-stamp em{font:600 9px/1.2 var(--font-mono);font-style:normal;color:#536779}
-        @media(max-width:560px){.hpm-image-stamp{width:92%;padding:11px 12px;gap:8px}.hpm-image-stamp img{width:48px;height:48px}.hpm-image-stamp strong{font-size:12px}.hpm-image-stamp small,.hpm-image-stamp em{font-size:7px}}
+        .hpm-image-stamp img{width:62px;height:62px;object-fit:contain;flex:none}.hpm-image-stamp span{min-width:0;display:flex;flex-direction:column;gap:4px}.hpm-image-stamp small{font:700 10px/1.1 var(--font-mono);letter-spacing:.16em;color:#1767b9}.hpm-image-stamp strong{font:750 16px/1.2 var(--font-display);color:#071321}.hpm-image-stamp em{font:600 10px/1.2 var(--font-mono);font-style:normal;color:#536779}
+        @media(max-width:560px){.hpm-image-stamp{width:92%;padding:11px 12px;gap:8px}.hpm-image-stamp img{width:48px;height:48px}.hpm-image-stamp strong{font-size:12px}.hpm-image-stamp small,.hpm-image-stamp em{font-size:10px}}
       `}</style>
     </section>
   );

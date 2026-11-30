@@ -173,7 +173,7 @@ const StatsRow = () => {
             </div>
             <div style={{
               fontFamily: "'Manrope', sans-serif",
-              fontSize: 8.5, letterSpacing: '0.26em', textTransform: 'uppercase',
+              fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase',
               color: STAT_ACCENTS[i], marginTop: 10, fontWeight: 700,
               position: 'relative',
             }}>
@@ -317,7 +317,7 @@ const TimelineItem = ({ ch, i, total }: { ch: typeof timeline[0]; i: number; tot
             border: `1px solid ${ch.accent}26`,
             color: ch.accent,
             fontFamily: "'Manrope', sans-serif",
-            fontSize: 9,
+            fontSize: 10,
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
             fontWeight: 800,
@@ -412,13 +412,13 @@ const TeamCard = ({ person, i }: { person: typeof team[0]; i: number }) => {
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg,transparent 68%,rgba(6,10,16,0.18))', pointerEvents: 'none' }} />
           </div>
           <div style={{ padding: 'clamp(18px,2vw,26px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative' }}>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8.5, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 18, fontWeight: 700 }}>
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 18, fontWeight: 700 }}>
               {i === 0 ? 'Founder' : 'Co-Founder'} · Leadership
             </div>
             <h3 style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(26px,2.7vw,36px)', fontWeight: 650, color: '#05080E', lineHeight: 1.05, marginBottom: 10, letterSpacing: '-0.025em' }}>
               {person.name}
             </h3>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.17em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.38)', marginBottom: 12 }}>
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.17em', textTransform: 'uppercase', color: 'rgba(0,0,0,0.38)', marginBottom: 12 }}>
               {person.role}
             </div>
             <div style={{ width: 34, height: 2, background: 'linear-gradient(90deg,#2E90FF,#66B5FF)', marginBottom: 12 }} />
@@ -504,7 +504,7 @@ const AboutPage = () => {
             style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 'clamp(16px,2.5vh,26px)' }}
           >
             <div style={{ width: 30, height: 1, background: '#2E90FF' }} />
-            <div style={{ fontFamily: "'Manrope',sans-serif", fontSize: 9, fontWeight: 800, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#66B5FF' }}>
+            <div style={{ fontFamily: "'Manrope',sans-serif", fontSize: 10, fontWeight: 800, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#66B5FF' }}>
               About Sai Enterprises
             </div>
           </motion.div>
@@ -683,7 +683,7 @@ const AboutPage = () => {
                 <div style={{
                   position: 'relative', zIndex: 1,
                   fontFamily: "'Manrope', sans-serif",
-                  fontSize: 8.5, letterSpacing: '0.3em', textTransform: 'uppercase',
+                  fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase',
                   color: `${s.accent}DD`, fontWeight: 700,
                   marginBottom: 7,
                 }}>
@@ -769,7 +769,7 @@ const AboutPage = () => {
         <div style={{ maxWidth: 820, margin: '48px auto 0' }}>
           <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 12, marginBottom: 24,
-            fontFamily: "'Manrope', sans-serif", fontSize: 9, fontWeight: 800,
+            fontFamily: "'Manrope', sans-serif", fontSize: 10, fontWeight: 800,
             letterSpacing: '0.25em', textTransform: 'uppercase', color: '#2E90FF',
             opacity: quoteReveal.on ? 1 : 0, transition: 'opacity 0.6s 0.05s',
           }}>
@@ -901,7 +901,7 @@ const AboutPage = () => {
                   background: 'rgba(255,255,255,0.03)',
                 }}>
                   <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 28, fontWeight: 700, color: '#fff', lineHeight: 1 }}>{s.val}</div>
-                  <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700, marginTop: 4 }}>{s.label}</div>
+                  <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700, marginTop: 4 }}>{s.label}</div>
                 </div>
               ))}
             </div>
@@ -931,8 +931,8 @@ const AboutPage = () => {
                   border: l.color === '#ffffff' ? '1px solid rgba(255,255,255,0.3)' : 'none',
                 }} />
                 <div>
-                  <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}>{l.label}</div>
-                  <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: 'rgba(255,255,255,0.28)', marginTop: 1 }}>{l.desc}</div>
+                  <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)' }}>{l.label}</div>
+                  <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: 'rgba(255,255,255,0.28)', marginTop: 1 }}>{l.desc}</div>
                 </div>
               </div>
             ))}

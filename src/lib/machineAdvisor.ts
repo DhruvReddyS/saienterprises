@@ -18,11 +18,11 @@ export const extractAdvisorRequirements = (
   const next = { ...previous };
 
   const applications: Array<[string, string[]]> = [
-    ['book and publishing finishing', ['book', 'publishing', 'notebook', 'diary', 'perfect bind']],
-    ['corrugated carton production', ['corrugated', 'corrugation', 'flute', 'shipping carton']],
+    ['book and publishing finishing', ['book', 'publishing', 'notebook', 'diary', 'perfect bind', 'binder']],
+    ['corrugated carton production', ['corrugated', 'corrugation', 'flute', 'carton', 'pizza box', 'shipping box']],
     ['rigid box production', ['rigid box', 'gift box', 'premium box']],
     ['commercial offset printing', ['offset', 'commercial printing', 'sheet fed', 'heidelberg', 'komori']],
-    ['paper cutting and trimming', ['paper cutting', 'paper cutter', 'stack cutting', 'trim sheets']],
+    ['paper cutting and trimming', ['paper cutting', 'paper cutter', 'stack cutting', 'trim sheets', 'cutter', 'guillotine', 'cutting machine']],
     ['lamination and coating', ['lamination', 'laminator', 'uv coating', 'aqua coating']],
     ['wire and spiral binding', ['wire o', 'wire-o', 'spiral', 'coil binding']],
     ['plate making', ['ctp', 'ctcp', 'plate making', 'pre press', 'pre-press']],
@@ -31,18 +31,18 @@ export const extractAdvisorRequirements = (
   const application = applications.find(([, terms]) => includesAny(text, terms));
   if (application) next.application = application[0];
 
-  if (includesAny(text, ['small volume', 'low volume', 'starter', 'new setup', 'entry level', 'occasional'])) next.volume = 'starter';
-  if (includesAny(text, ['medium volume', 'growing', 'regular jobs', 'one shift'])) next.volume = 'medium';
-  if (includesAny(text, ['high volume', 'large volume', 'industrial', 'mass production', 'three shift', '24/7'])) next.volume = 'high';
+  if (includesAny(text, ['small volume', 'low volume', 'starter', 'new setup', 'entry level', 'occasional', 'small shop', 'small business', 'startup', 'start up', 'small setup', 'small unit', 'cheap', 'budget', 'small runs', 'just starting'])) next.volume = 'starter';
+  if (includesAny(text, ['medium volume', 'growing', 'regular jobs', 'one shift', 'steady', 'daily work'])) next.volume = 'medium';
+  if (includesAny(text, ['high volume', 'large volume', 'industrial', 'mass production', 'three shift', '24/7', 'factory', 'large scale', 'big plant', 'flat out'])) next.volume = 'high';
 
-  if (includesAny(text, ['fully automatic', 'automatic line', 'minimum labour', 'minimal labor'])) next.automation = 'automatic';
-  else if (includesAny(text, ['semi automatic', 'semi-auto', 'semi auto'])) next.automation = 'semi-automatic';
-  else if (includesAny(text, ['manual', 'low investment'])) next.automation = 'manual';
+  if (includesAny(text, ['fully automatic', 'automatic line', 'minimum labour', 'minimal labor', 'as automatic as possible'])) next.automation = 'automatic';
+  else if (includesAny(text, ['semi automatic', 'semi-auto', 'semi auto', 'some automation'])) next.automation = 'semi-automatic';
+  else if (includesAny(text, ['manual', 'low investment', 'keep it simple'])) next.automation = 'manual';
 
   const size = query.match(/\b\d{2,4}(?:\.\d+)?\s*(?:mm|cm|inch|inches|")\b/i)?.[0];
   if (size) next.sheetSize = size;
 
-  if (includesAny(text, ['economy', 'budget', 'lowest cost', 'affordable', 'low investment'])) next.budgetPriority = 'economy';
+  if (includesAny(text, ['economy', 'budget', 'lowest cost', 'affordable', 'low investment', 'cheap', 'cheapest', 'low cost'])) next.budgetPriority = 'economy';
   if (includesAny(text, ['premium', 'best quality', 'top end', 'maximum automation'])) next.budgetPriority = 'premium';
   if (includesAny(text, ['balanced', 'value for money', 'mid range'])) next.budgetPriority = 'balanced';
 

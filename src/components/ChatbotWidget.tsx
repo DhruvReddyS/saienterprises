@@ -16,7 +16,7 @@ import {
 import { getChatbotRAGReply } from '@/lib/chatbotRAG';
 import { buildEnquiryUrl, useEnquiryList } from '@/lib/agentSaiEnquiry';
 import SaiAvatar, { type SaiAvatarAnimation } from '@/components/SaiAvatar';
-import { AdvisorChoices, CompareCard, ContactActions, MachineCards, RichText } from '@/components/AgentSaiBlocks';
+import { AdvisorChoices, AnswerTrail, CompareCard, ContactActions, LineFlow, MachineCards, RichText } from '@/components/AgentSaiBlocks';
 import { AGENT_SAI_EVENT, AGENT_SAI_OPEN, type AgentMachine, type AgentSaiInteraction, type AgentSaiOpenRequest } from '@/lib/agentSaiEvents';
 import './ChatbotWidget.css';
 
@@ -39,6 +39,9 @@ type Msg = {
   cards?: MachineCard[];
   compare?: { left: MachineCard; right: MachineCard; rows: CompareRow[] };
   advisorStep?: AdvisorStep;
+  line?: MachineCard[];
+  /** Choices already made in the wizard, shown on its card. */
+  answers?: string[];
   contactActions?: boolean;
 };
 type Guide = { label: string; tip: string; action: string; route?: string; selector?: string };
@@ -92,6 +95,11 @@ const describeSetup = (state: ChatbotSessionState) => {
   return [advisor.application, advisor.volume && `${advisor.volume} volume`, advisor.automation].filter(Boolean).join(', ');
 };
 
+const toMsg = (reply: ChatbotReply, id: string, answers?: string[]): Msg => ({
+  id, role: 'bot', text: reply.text, suggestions: reply.suggestions, cards: reply.cards, line: reply.line,
+  compare: reply.compare, advisorStep: reply.advisorStep, contactActions: reply.contactActions, answers,
+});
+
 const ChatbotWidget = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -123,6 +131,8 @@ const ChatbotWidget = () => {
   const enquiry = useEnquiryList();
   const typeahead = input.trim().length >= 2 && !responding ? quickMatches(input) : [];
   const starters = getStarters(location.pathname);
+  const dayGreeting = (() => { const hour = new Date().getHours(); return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'; })();
+  const lastSeen = state.lastMachineId ? getMachineCardById(state.lastMachineId) : undefined;
 
   const isBrochurePage = location.pathname === '/brochure';
   const guide = getGuide(location.pathname, activeHeading);
@@ -213,11 +223,6 @@ const ChatbotWidget = () => {
   const goTo = useCallback((route: string) => {
     setOpen(false); setHintVisible(false); cue('searching'); navigate(route);
   }, [cue, navigate]);
-  const runGuide = () => {
-    setOpen(false); setHintVisible(false); cue('searching');
-    if (guide.route) navigate(guide.route);
-    else if (guide.selector) spotlight(guide.selector);
-  };
   const connect = () => {
     setOpen(false); setHintVisible(false); cue('celebrate');
     if (location.pathname === '/contact') spotlight('form');
@@ -232,11 +237,10 @@ const ChatbotWidget = () => {
     }
   };
 
+  const freshIds = useRef(new Set<string>());
   const pushBot = useCallback((reply: ChatbotReply, id = `b-${Date.now()}`) => {
-    setMsgs(previous => [...previous, {
-      id, role: 'bot', text: reply.text, suggestions: reply.suggestions, cards: reply.cards,
-      compare: reply.compare, advisorStep: reply.advisorStep, contactActions: reply.contactActions,
-    }]);
+    freshIds.current.add(id);
+    setMsgs(previous => [...previous, toMsg(reply, id)]);
   }, []);
 
   const openCard = useCallback((card: MachineCard) => {
@@ -323,6 +327,25 @@ const ChatbotWidget = () => {
     } finally { setResponding(false); }
   }, [responding, state, cue, pushBot]);
 
+  /* Answering the wizard updates its one card in place, rather than piling
+     up "Got it." replies; the choices made so far ride along on the card. */
+  const pickAdvisor = useCallback(async (choice: string) => {
+    if (responding) return;
+    const wizard = [...msgs].reverse().find(message => message.advisorStep);
+    const answers = [...(wizard?.answers ?? []), choice.replace(/,? skip$/i, '')];
+    setResponding(true); setTrayOpen(false);
+    try {
+      const [reply] = await Promise.all([getChatbotRAGReply(choice, state), new Promise(resolve => window.setTimeout(resolve, 320))]);
+      const id = `b-${Date.now()}`;
+      freshIds.current.add(id);
+      setMsgs(previous => [...previous.filter(message => message.id !== wizard?.id), toMsg(reply, id, answers)]);
+      setState(reply.state ?? state);
+      cue(reply.line ? 'celebrate' : 'happy', 1800);
+    } catch {
+      pushBot({ text: 'I lost that thread. Try again, or reach the Sai team directly.', contactActions: true }, `e-${Date.now()}`);
+    } finally { setResponding(false); }
+  }, [responding, msgs, state, cue, pushBot]);
+
   const startAdvisor = useCallback(() => {
     setInsight(null); setHintVisible(false); setOpen(true);
     send('Find my machine');
@@ -369,8 +392,8 @@ const ChatbotWidget = () => {
       setMsgs(previous => [...previous, { id: `u-${Date.now()}`, role: 'user', text: suggestion.label }]);
       pushBot({
         text: fresh.length
-          ? `Added ${fresh.length} machine${fresh.length > 1 ? 's' : ''} to your enquiry. Review it below, then send it to the Sai team in one tap.`
-          : 'Those are already in your enquiry. Send it whenever you’re ready.',
+          ? `Done. ${fresh.length === 1 ? 'It’s' : `All ${fresh.length} are`} on your job ticket below. Send it whenever you’re ready, or keep adding.`
+          : 'They’re already on your job ticket. Send it whenever you’re ready.',
         suggestions: [{ label: 'Talk to the Sai team' }],
       });
       setTrayOpen(true);
@@ -503,34 +526,50 @@ const ChatbotWidget = () => {
             {view === 'guide' ? (
               <div className="sai-agent-guide">
                 <div className="sai-agent-intro">
-                  <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> Sai Enterprises · Machinery desk</div>
-                  <h2>What are you producing?</h2>
-                  <p>Tell me the job. I’ll find the machines, put them side by side and write up the quote request.</p>
+                  <div className="sai-agent-hello">
+                    <span className="sai-agent-hello-avatar"><SaiAvatar animation={animation} size={46} /></span>
+                    <div>
+                      <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> Sai is here to help</div>
+                      <h2>{dayGreeting}.</h2>
+                    </div>
+                  </div>
+                  <p>
+                    {enquiryCount > 0
+                      ? <>Welcome back. Your job ticket has <strong>{enquiryCount} machine{enquiryCount > 1 ? 's' : ''}</strong> waiting. Add more, or send it when you’re ready.</>
+                      : <>Tell me what you make. I’ll find the right machines, put them side by side and write up the quote request for you.</>}
+                  </p>
                 </div>
+                {lastSeen && (
+                  <button className="sai-agent-lastseen" type="button" onClick={() => openCard(lastSeen)}>
+                    {lastSeen.image && <img src={lastSeen.image} alt="" />}
+                    <span><small>Pick up where you left off</small><strong>{lastSeen.name}</strong></span>
+                    <ArrowRight size={14} />
+                  </button>
+                )}
                 <button className="sai-agent-wizard" type="button" onClick={startAdvisor}>
                   <span className="sai-agent-wizard-steps" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span>
-                  <span><strong>Plan my line</strong><em>Three questions about your job, about a minute</em></span>
+                  <span><strong>Plan my line</strong><em>Three quick questions</em></span>
                   <ArrowRight size={16} />
                 </button>
                 {msgs.length > 0 && (
                   <button className="sai-agent-resume" type="button" onClick={() => setView('chat')}>
-                    <span>Continue our conversation</span><ArrowRight size={13} />
+                    Continue our chat <ArrowRight size={13} />
                   </button>
                 )}
-                <button className="sai-agent-context" type="button" onClick={insight ? actOnInsight : runGuide}>
-                  <span className="sai-agent-context-icon"><Compass size={16} strokeWidth={1.8} /></span>
-                  <span><small>{insight ? 'YOUR CURRENT FOCUS' : 'ON THIS PAGE'}</small><strong>{insight?.title ?? guide.label}</strong><em>{insight?.body ?? guide.tip}</em></span>
-                  <ArrowUpRight size={16} strokeWidth={1.8} />
-                </button>
-                <div className="sai-agent-section-label">QUICK PATHS</div>
-                <div className="sai-agent-paths">
-                  <button type="button" onClick={() => goTo('/machinery')}><Layers3 size={17} strokeWidth={1.8} /><span>Explore machines</span><ArrowUpRight size={15} /></button>
-                  <button type="button" onClick={showWorkflow}><Compass size={17} strokeWidth={1.8} /><span>How it works</span><ArrowUpRight size={15} /></button>
-                  <button type="button" onClick={connect}><Headphones size={17} strokeWidth={1.8} /><span>Talk to Sai</span><ArrowUpRight size={15} /></button>
+                {insight && (
+                  <button className="sai-agent-hint" type="button" onClick={actOnInsight}>
+                    <strong>{insight.title}</strong> {insight.action} <ArrowRight size={13} />
+                  </button>
+                )}
+                <div className="sai-agent-section-label">People often ask</div>
+                <div className="sai-agent-chips">
+                  {starters.map(question => <button type="button" key={question} onClick={() => send(question)}>{question}</button>)}
                 </div>
-                <div className="sai-agent-section-label">POPULAR QUESTIONS</div>
-                <div className="sai-agent-questions">
-                  {starters.map(question => <button type="button" key={question} onClick={() => send(question)}><span>{question}</span><ArrowRight size={14} /></button>)}
+                <div className="sai-agent-section-label">Or go straight to</div>
+                <div className="sai-agent-chips sai-agent-chips--quiet">
+                  <button type="button" onClick={() => goTo('/machinery')}><Layers3 size={14} strokeWidth={1.8} /> All machines</button>
+                  <button type="button" onClick={showWorkflow}><Compass size={14} strokeWidth={1.8} /> How it works</button>
+                  <button type="button" onClick={connect}><Headphones size={14} strokeWidth={1.8} /> Talk to Sai</button>
                 </div>
                 {enquiryTray && <div className="sai-agent-guide-tray">{enquiryTray}</div>}
                 {typeaheadList}
@@ -546,12 +585,14 @@ const ChatbotWidget = () => {
                   {msgs.map(message => {
                     const isLatest = message.role === 'bot' && message.id === lastBotId;
                     return (
-                      <div className={`sai-agent-message sai-agent-message--${message.role}`} key={message.id}>
+                      <div className={`sai-agent-message sai-agent-message--${message.role}${freshIds.current.has(message.id) ? ' is-fresh' : ''}`} key={message.id}>
+                        {message.answers?.length ? <AnswerTrail answers={message.answers} /> : null}
                         {message.text && <div className="sai-agent-message-text"><RichText text={message.text} /></div>}
+                        {message.line?.length ? <LineFlow stations={message.line} has={enquiry.has} onOpen={openCard} onToggle={toggleEnquiry} /> : null}
                         {message.cards?.length ? <MachineCards cards={message.cards} has={enquiry.has} onOpen={openCard} onToggle={toggleEnquiry} /> : null}
                         {message.compare && <CompareCard {...message.compare} has={enquiry.has} onOpen={openCard} onToggle={toggleEnquiry} />}
                         {message.contactActions && <ContactActions context={enquiry.items.map(item => item.name).join(', ') || undefined} />}
-                        {isLatest && message.advisorStep && <AdvisorChoices step={message.advisorStep} onPick={send} />}
+                        {isLatest && message.advisorStep && <AdvisorChoices step={message.advisorStep} onPick={pickAdvisor} />}
                         {isLatest && message.suggestions?.length ? (
                           <div className="sai-agent-suggestions">{message.suggestions.map(suggestion => <button type="button" key={suggestion.label} onClick={() => handleSuggestion(suggestion)}>{suggestion.label}<ArrowUpRight size={12} /></button>)}</div>
                         ) : null}

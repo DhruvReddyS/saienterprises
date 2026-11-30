@@ -34,7 +34,7 @@ const CityDetails = ({
       <div className="flex items-start justify-between gap-5 border-b border-white/[0.08] pb-6">
         <div>
           <p
-            className="text-[9px] font-bold uppercase tracking-[0.25em]"
+            className="text-[10px] font-bold uppercase tracking-[0.25em]"
             style={{ color: accent }}
           >
             Selected location
@@ -63,7 +63,7 @@ const CityDetails = ({
                   style={{ background: entryAccent, boxShadow: `0 0 10px ${entryAccent}` }}
                 />
                 <p
-                  className="text-[9px] font-bold uppercase tracking-[0.2em]"
+                  className="text-[10px] font-bold uppercase tracking-[0.2em]"
                   style={{ color: entryAccent }}
                 >
                   {presenceTypeLabels[entry.type]}
@@ -182,7 +182,7 @@ const GlobalPresenceSection = () => {
                 <p className="text-2xl font-extrabold tracking-[-0.04em] text-white sm:text-3xl">
                   {item.value}
                 </p>
-                <p className="mt-1 text-[8px] font-bold uppercase tracking-[0.19em] text-blue-300/65">
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.19em] text-blue-300/65">
                   {item.label}
                 </p>
               </div>
@@ -222,7 +222,7 @@ const GlobalPresenceSection = () => {
 
           <div className="mt-3 grid gap-5 lg:grid-cols-[minmax(0,1.45fr)_minmax(340px,0.55fr)]">
             <div className="relative min-h-[430px] overflow-hidden rounded-[32px] bg-[linear-gradient(145deg,rgba(255,255,255,0.055),rgba(255,255,255,0.015))] p-3 sm:min-h-[600px] sm:p-5">
-              <div className="absolute left-7 top-7 z-10 hidden items-center gap-2 rounded-full bg-[#07101d]/70 px-4 py-2 text-[9px] font-bold uppercase tracking-[0.18em] text-white/58 backdrop-blur-md sm:flex">
+              <div className="absolute left-7 top-7 z-10 hidden items-center gap-2 rounded-full bg-[#07101d]/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/58 backdrop-blur-md sm:flex">
                 <Building2 className="h-3.5 w-3.5 text-blue-400" />
                 Select a city or map pin
               </div>

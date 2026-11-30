@@ -26,7 +26,7 @@ const AboutSection = () => (
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)'; }}
           >
             {item}
-            <span style={{ color: '#2E90FF', fontSize: 8, opacity: 0.7 }}>◆</span>
+            <span style={{ color: '#2E90FF', fontSize: 10, opacity: 0.7 }}>◆</span>
           </span>
         ))}
       </div>

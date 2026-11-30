@@ -3,9 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import saiLogo from '@/assets/sai-logo-cmyk.png';
 import BrandImage from '@/components/BrandImage';
 import { productCategories } from '@/data/products';
-import { openAgentSai } from '@/lib/agentSaiEvents';
-import { useRecentMachines } from '@/lib/recentMachines';
-import type { MachineCard } from '@/lib/chatbotEngine';
+
 
 const navLinks = [
   { label: 'Home',      to: '/' },
@@ -15,15 +13,6 @@ const navLinks = [
   { label: 'Brochure',  to: '/brochure' },
   { label: 'Contact Us', shortLabel: 'Contact', to: '/contact' },
 ];
-
-/* The machines buyers come for first in each stage. Anything missing an
-   image or renamed in the catalogue falls back to the stage's own order. */
-const FEATURED: Record<string, string[]> = {
-  'pre-press': ['Fully Automatic CTCP', 'CTP', 'Plate Processor'],
-  press: ['Sheet Fed Offset', 'Komori Printing Machine', 'Mini Offset'],
-  'post-press': ['HPM Programmable Paper Cutter System', 'Perfect Binder', 'Thermal & Water Base Laminator with Sheeter'],
-  corrugation: ['Double Profile Paper Corrugation Machine', 'Fully Automatic Flute Laminator', 'Eccentric Slotter'],
-};
 
 /* Each production stage carries one of the logo's four process inks, in
    workflow order: cyan plates, magenta press, yellow finishing, key boxes. */
@@ -35,38 +24,12 @@ const STAGE_INK: Record<string, string> = {
   allied: '#A7AFBA',
 };
 
-const machineIndex = productCategories.flatMap((cat) => cat.products.map((product) => ({ product, cat })));
-
-const featuredFor = (cat: (typeof productCategories)[number]) => {
-  const withImages = cat.products.filter((p) => p.image);
-  const picks = (FEATURED[cat.slug] ?? [])
-    .map((name) => withImages.find((p) => p.name === name))
-    .filter((p): p is (typeof withImages)[number] => Boolean(p));
-  return [...picks, ...withImages.filter((p) => !picks.includes(p))].slice(0, 3);
-};
-
 const Header = () => {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
-  const [activeCat, setActiveCat] = useState(productCategories[0]?.slug ?? '');
-  const [menuQuery, setMenuQuery] = useState('');
-  const [menuResults, setMenuResults] = useState<MachineCard[]>([]);
-  const recentIds = useRecentMachines();
-  const recent = recentIds
-    .map((id) => machineIndex.find((entry) => entry.product.id === id))
-    .filter((entry): entry is (typeof machineIndex)[number] => Boolean(entry))
-    .slice(0, 4);
 
-  /* The search engine loads only once someone types in the menu. */
-  useEffect(() => {
-    const query = menuQuery.trim();
-    if (query.length < 2) { setMenuResults([]); return; }
-    let live = true;
-    import('@/lib/chatbotEngine').then(({ quickMatches }) => { if (live) setMenuResults(quickMatches(query, 5)); });
-    return () => { live = false; };
-  }, [menuQuery]);
   const closeTimer = useRef<number>();
   const megaRef = useRef<HTMLDivElement>(null);
 
@@ -80,7 +43,6 @@ const Header = () => {
   useEffect(() => {
     setMobileOpen(false);
     setMegaOpen(false);
-    setMenuQuery('');
     document.body.style.overflow = '';
   }, [location]);
 
@@ -200,8 +162,8 @@ const Header = () => {
         </div>
 
         {/* ── MACHINERY PANEL ──
-            Set like a press sheet pulled for checking: crop marks, the CMYK
-            control strip, and the stages in the order a job runs through them. */}
+            A press sheet of the five stages, each with its photo and its
+            process ink, in the order a job runs through the floor. */}
         <div
           ref={megaRef}
           className={`mega${megaOpen ? ' is-open' : ''}`}
@@ -211,113 +173,31 @@ const Header = () => {
           aria-hidden={!megaOpen}
         >
           <div className="mega__sheet">
-            <i className="mega__crop mega__crop--tl" /><i className="mega__crop mega__crop--tr" />
-            <i className="mega__crop mega__crop--bl" /><i className="mega__crop mega__crop--br" />
             <div className="mega__strip" aria-hidden="true">
               {['#00AEEF', '#EC008C', '#FFE600', '#14171D', '#7FD6F7', '#F57FC5', '#FFF27F', '#8A8D92', '#00AEEF', '#EC008C', '#FFE600', '#14171D'].map((ink, i) => <span key={i} style={{ background: ink }} />)}
             </div>
-
-            <div className="mega__head">
-              <div>
-                <span className="mega__kicker">Machinery · {totalMachines} machines · {productCategories.length} stages</span>
-                <strong>Every machine a print floor runs on.</strong>
-              </div>
-              <svg className="mega__reg" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="9" /><circle cx="16" cy="16" r="4.5" /><path d="M16 1v30M1 16h30" /></svg>
-            </div>
-
-            <div className="mega__body">
-              <ol className="mega__flow">
-                {productCategories.map((cat, i) => {
-                  const isAllied = cat.slug === 'allied';
-                  return (
-                    <li key={cat.id} className={isAllied ? 'is-aside' : undefined}>
-                      <Link
-                        to={`/machinery?category=${cat.slug}`}
-                        className={`mega__stage${activeCat === cat.slug && !menuQuery ? ' is-active' : ''}`}
-                        onMouseEnter={() => { setActiveCat(cat.slug); setMenuQuery(''); }}
-                        onFocus={() => setActiveCat(cat.slug)}
-                        tabIndex={megaOpen ? 0 : -1}
-                      >
-                        <span className="mega__stage-no">{isAllied ? '+' : String(i + 1).padStart(2, '0')}</span>
-                        <span className="mega__stage-ink" style={{ background: STAGE_INK[cat.slug] ?? '#A7AFBA' }} />
-                        <span className="mega__stage-name">{cat.name.replace(' Machinery', '').replace('Allied / Consumables', 'Allied & spares')}</span>
-                        <span className="mega__stage-count">{cat.products.length}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ol>
-
-              <div className="mega__pane">
-                <label className="mega__search">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-                  <input
-                    type="search"
-                    value={menuQuery}
-                    onChange={(event) => setMenuQuery(event.target.value.slice(0, 60))}
-                    placeholder="Search a machine, a job or a size. Try “cartons”"
-                    aria-label="Search machinery"
-                    tabIndex={megaOpen ? 0 : -1}
-                  />
-                </label>
-
-                {menuQuery.trim().length >= 2 ? (
-                  <div className="mega__results">
-                    {menuResults.length ? menuResults.map((card) => (
-                      <Link key={card.id} to={`/machinery?category=${card.categorySlug}&preview=${card.id}`} className="mega__line" tabIndex={megaOpen ? 0 : -1}>
-                        <span className="mega__line-img">{card.image && <img src={card.image} alt="" loading="lazy" decoding="async" />}</span>
-                        <span className="mega__line-tx"><strong>{card.name}</strong><small>{card.categoryName}{card.sizes?.[0] ? ` · ${card.sizes[0]}` : ''}</small></span>
-                        <span className="mega__line-go" aria-hidden="true">→</span>
-                      </Link>
-                    )) : (
-                      <p className="mega__empty">
-                        Nothing listed under “{menuQuery.trim()}”.{' '}
-                        <button type="button" onClick={() => { setMegaOpen(false); openAgentSai({ prompt: menuQuery.trim() }); }}>Ask Agent Sai instead →</button>
-                      </p>
-                    )}
-                  </div>
-                ) : productCategories.filter((cat) => cat.slug === activeCat).map((cat) => (
-                  <div className="mega__preview" key={cat.slug}>
-                    <Link to={`/machinery?category=${cat.slug}`} className="mega__plate" tabIndex={megaOpen ? 0 : -1}>
-                      <span className="mega__plate-img">{cat.heroImage && <img src={cat.heroImage} alt="" loading="lazy" decoding="async" />}</span>
-                      <span className="mega__plate-tx">
-                        <strong>{cat.name}</strong>
-                        <em>{cat.description}</em>
-                        <span className="mega__plate-cta">Open all {cat.products.length} →</span>
-                      </span>
-                    </Link>
-                    <div className="mega__label">Most asked for</div>
-                    {featuredFor(cat).map((p) => (
-                      <Link key={p.id} to={`/machinery?category=${cat.slug}&preview=${p.id}`} className="mega__line" tabIndex={megaOpen ? 0 : -1}>
-                        <span className="mega__line-img"><img src={p.image} alt="" loading="lazy" decoding="async" /></span>
-                        <span className="mega__line-tx"><strong>{p.name}</strong><small>{p.sizes?.slice(0, 2).join(' · ') || p.features?.[0] || p.brand || cat.name}</small></span>
-                        <span className="mega__line-go" aria-hidden="true">→</span>
-                      </Link>
-                    ))}
-                  </div>
-                ))}
-
-                {recent.length > 0 && !menuQuery && (
-                  <div className="mega__recent">
-                    <span className="mega__label">You looked at</span>
-                    <div>
-                      {recent.map(({ product, cat }) => (
-                        <Link key={product.id} to={`/machinery?category=${cat.slug}&preview=${product.id}`} tabIndex={megaOpen ? 0 : -1}>{product.name}</Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="mega__slug">
-              <button type="button" className="mega__ask" tabIndex={megaOpen ? 0 : -1} onClick={() => { setMegaOpen(false); openAgentSai({ wizard: true }); }}>
-                <b>Don’t know the machine name?</b> Tell Agent Sai what you make. Three questions, one shortlist. →
-              </button>
-              <span className="mega__slug-links">
-                <Link to="/brochure" tabIndex={megaOpen ? 0 : -1}>E-brochure</Link>
-                <Link to="/contact" tabIndex={megaOpen ? 0 : -1}>Talk to Sai</Link>
-              </span>
+            <div className="mega__grid">
+              {productCategories.map((cat, i) => (
+                <Link
+                  key={cat.id}
+                  to={`/machinery?category=${cat.slug}`}
+                  className="mega__cat"
+                  tabIndex={megaOpen ? 0 : -1}
+                  style={{ transitionDelay: megaOpen ? `${30 + i * 30}ms` : '0ms' }}
+                >
+                  <span className="mega__cat-img">{cat.heroImage && <img src={cat.heroImage} alt="" loading="lazy" decoding="async" />}</span>
+                  <span className="mega__cat-tx">
+                    <span className="mega__cat-ink" style={{ background: STAGE_INK[cat.slug] ?? '#A7AFBA' }} />
+                    <span className="mega__cat-no">{cat.slug === 'allied' ? '+' : String(i + 1).padStart(2, '0')}</span>
+                    <strong>{cat.name.replace(' Machinery', '').replace('Allied / Consumables', 'Allied & spares')}</strong>
+                    <small>{cat.products.length}</small>
+                  </span>
+                </Link>
+              ))}
+              <Link to="/machinery" className="mega__cat mega__cat--all" tabIndex={megaOpen ? 0 : -1} style={{ transitionDelay: megaOpen ? '180ms' : '0ms' }}>
+                <span className="mega__cat-img"><b>{totalMachines}</b><em>machines</em></span>
+                <span className="mega__cat-tx"><strong>All machinery →</strong></span>
+              </Link>
             </div>
           </div>
         </div>
@@ -365,7 +245,7 @@ const Header = () => {
           }
           .hdr__brand-tx small {
             font-family: var(--font-mono);
-            font-size: 8.5px; font-weight: 500; line-height: 1;
+            font-size: 10px; font-weight: 500; line-height: 1;
             letter-spacing: 0.16em; text-transform: uppercase;
             color: rgb(var(--fg-4));
           }
@@ -441,121 +321,50 @@ const Header = () => {
           /* ══ MACHINERY PANEL — a press sheet ═══════════════════ */
           .mega {
             position: absolute; top: 100%; left: 50%;
-            width: min(920px, calc(100vw - 40px));
-            padding: 16px 14px 14px;
+            width: min(600px, calc(100vw - 40px));
+            padding-top: 10px;
             opacity: 0; visibility: hidden; pointer-events: none;
             transform: translate(-50%, -6px);
             transition: opacity .2s ease, transform .3s var(--ease-out-expo), visibility .2s;
           }
           .mega.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
           .mega__sheet {
-            --paper: #F4F1EA; --ink: #14171D; --ink-2: #4A5160; --ink-3: #868C96; --rule: #D9D4C7;
-            position: relative;
+            --paper: #F4F1EA; --ink: #14171D; --ink-2: #4A5160; --ink-3: #868C96; --rule: #DCD6C8;
+            overflow: hidden;
             background: var(--paper);
             color: var(--ink);
             border-radius: 3px;
-            box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 28px 60px -18px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.3);
+            box-shadow: 0 24px 54px -16px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.3);
           }
-          /* Crop marks sit just outside the sheet, as they do on a real pull. */
-          .mega__crop { position: absolute; width: 12px; height: 12px; pointer-events: none; }
-          .mega__crop::before, .mega__crop::after { content: ''; position: absolute; background: rgba(255,255,255,.42); }
-          .mega__crop::before { width: 12px; height: 1px; }
-          .mega__crop::after { width: 1px; height: 12px; }
-          .mega__crop--tl { top: -14px; left: -14px; }
-          .mega__crop--tl::before { bottom: 0; right: 0; } .mega__crop--tl::after { bottom: 0; right: 0; }
-          .mega__crop--tr { top: -14px; right: -14px; }
-          .mega__crop--tr::before { bottom: 0; left: 0; } .mega__crop--tr::after { bottom: 0; left: 0; }
-          .mega__crop--bl { bottom: -14px; left: -14px; }
-          .mega__crop--bl::before { top: 0; right: 0; } .mega__crop--bl::after { top: 0; right: 0; }
-          .mega__crop--br { bottom: -14px; right: -14px; }
-          .mega__crop--br::before { top: 0; left: 0; } .mega__crop--br::after { top: 0; left: 0; }
-
-          .mega__strip { display: flex; height: 7px; }
+          .mega__strip { display: flex; height: 6px; }
           .mega__strip span { flex: 1; }
           .mega__strip span:nth-child(n+5):nth-child(-n+8) { flex: .6; }
 
-          .mega__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 18px 24px 16px; border-bottom: 1px solid var(--rule); }
-          .mega__kicker { display: block; margin-bottom: 7px; font: 600 9.5px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
-          .mega__head strong { font: 600 22px/1.05 var(--font-display); letter-spacing: -.035em; color: var(--ink); }
-          .mega__reg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .55; }
-
-          .mega__body { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
-
-          /* The workflow: numbered, inked, connected by the rule between rows. */
-          .mega__flow { list-style: none; margin: 0; padding: 10px 0 12px; border-right: 1px solid var(--rule); counter-reset: none; }
-          .mega__flow li.is-aside { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--rule); }
-          .mega__stage {
-            display: grid; grid-template-columns: 26px 4px minmax(0,1fr) auto; align-items: center; gap: 12px;
-            padding: 11px 18px 11px 22px; text-decoration: none; color: var(--ink-2);
-            transition: background .15s, color .15s;
+          .mega__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); }
+          .mega__cat {
+            display: grid; grid-template-rows: 96px auto;
+            background: var(--paper); text-decoration: none; color: var(--ink);
+            opacity: 0; transform: translateY(4px);
+            transition: opacity .3s ease, transform .35s var(--ease-out-expo), background .15s;
           }
-          .mega__stage-no { font: 600 11px/1 var(--font-mono); color: var(--ink-3); }
-          .mega__stage-ink { width: 4px; height: 22px; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
-          .mega__stage-name { font: 600 15px/1.1 var(--font-display); letter-spacing: -.02em; }
-          .mega__stage-count { font: 500 10.5px/1 var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-          .mega__stage.is-active { background: #fff; color: var(--ink); box-shadow: inset 0 1px var(--rule), inset 0 -1px var(--rule); }
-          .mega__stage.is-active .mega__stage-no { color: var(--ink); }
-          .mega__stage:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+          .mega.is-open .mega__cat { opacity: 1; transform: none; }
+          .mega__cat:hover, .mega__cat:focus-visible { background: #fff; outline: 0; }
+          .mega__cat-img { display: grid; place-items: center; overflow: hidden; padding: 10px 12px 2px; }
+          .mega__cat-img img { max-width: 100%; max-height: 82px; object-fit: contain; mix-blend-mode: multiply; transition: transform .3s var(--ease-out-expo); }
+          .mega__cat:hover .mega__cat-img img { transform: scale(1.06); }
+          .mega__cat-tx { display: grid; grid-template-columns: 4px 20px minmax(0,1fr) auto; align-items: center; gap: 8px; padding: 9px 14px 12px; }
+          .mega__cat-ink { width: 4px; height: 16px; border-radius: 1px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+          .mega__cat-no { font: 600 10px/1 var(--font-mono); color: var(--ink-3); }
+          .mega__cat-tx strong { overflow: hidden; font: 600 13.5px/1.15 var(--font-display); letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
+          .mega__cat-tx small { font: 500 10px/1 var(--font-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+          .mega__cat:focus-visible .mega__cat-tx strong { text-decoration: underline; text-underline-offset: 3px; }
 
-          .mega__pane { padding: 16px 22px 14px; min-width: 0; min-height: 360px; background: #fff; }
-          .mega__search {
-            display: flex; align-items: center; gap: 9px; margin-bottom: 16px; padding: 0 2px 9px;
-            border-bottom: 1.5px solid var(--ink); color: var(--ink-2);
-          }
-          .mega__search svg { width: 16px; height: 16px; flex: none; }
-          .mega__search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 500 14px/1.3 var(--font-text); }
-          .mega__search input::placeholder { color: var(--ink-3); }
-          .mega__search input::-webkit-search-cancel-button { cursor: pointer; }
-
-          .mega__preview { animation: mega-in .22s ease; }
-          @keyframes mega-in { from { opacity: 0; } to { opacity: 1; } }
-          .mega__plate { display: grid; grid-template-columns: 168px minmax(0,1fr); gap: 18px; align-items: center; margin-bottom: 16px; text-decoration: none; color: inherit; }
-          .mega__plate-img { display: grid; place-items: center; height: 112px; background: var(--paper); border: 1px solid var(--rule); }
-          .mega__plate-img img { max-width: 90%; max-height: 100px; object-fit: contain; mix-blend-mode: multiply; transition: transform .3s var(--ease-out-expo); }
-          .mega__plate:hover .mega__plate-img img { transform: scale(1.04); }
-          .mega__plate-tx { display: grid; gap: 6px; }
-          .mega__plate-tx strong { font: 600 20px/1.1 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
-          .mega__plate-tx em { font-style: normal; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
-          .mega__plate-cta { font: 600 10.5px/1 var(--font-mono); letter-spacing: .06em; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-          .mega__plate:hover .mega__plate-cta { text-decoration-thickness: 2px; }
-
-          .mega__label { display: block; margin: 0 0 4px; font: 600 9.5px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
-          .mega__line {
-            display: grid; grid-template-columns: 44px minmax(0,1fr) 16px; align-items: center; gap: 13px;
-            padding: 8px 4px; border-bottom: 1px solid #ECE8DE; text-decoration: none; color: var(--ink);
-            transition: background .15s;
-          }
-          .mega__line:hover, .mega__line:focus-visible { background: var(--paper); outline: 0; }
-          .mega__line-img { display: grid; place-items: center; width: 44px; height: 34px; background: var(--paper); }
-          .mega__line-img img { max-width: 40px; max-height: 30px; object-fit: contain; mix-blend-mode: multiply; }
-          .mega__line-tx { display: grid; gap: 2px; min-width: 0; }
-          .mega__line-tx strong { overflow: hidden; font: 600 13px/1.2 var(--font-display); letter-spacing: -.01em; text-overflow: ellipsis; white-space: nowrap; }
-          .mega__line-tx small { overflow: hidden; font: 500 10px/1.2 var(--font-mono); color: var(--ink-3); text-overflow: ellipsis; white-space: nowrap; }
-          .mega__line-go { color: var(--ink-3); transition: transform .2s, color .2s; }
-          .mega__line:hover .mega__line-go { color: var(--ink); transform: translateX(3px); }
-          .mega__empty { margin: 8px 0; font-size: 13px; color: var(--ink-2); }
-          .mega__empty button { border: 0; padding: 0; background: none; color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-
-          .mega__recent { margin-top: 14px; }
-          .mega__recent > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
-          .mega__recent a { padding: 5px 9px; border: 1px solid var(--rule); border-radius: 2px; font-size: 11px; color: var(--ink-2); text-decoration: none; transition: border-color .15s, color .15s; }
-          .mega__recent a:hover { border-color: var(--ink); color: var(--ink); }
-
-          /* The slug line printers run along the foot of a sheet. */
-          .mega__slug { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 22px; border-top: 1px solid var(--rule); }
-          .mega__ask { border: 0; padding: 0; background: none; text-align: left; font-size: 12px; color: var(--ink-2); cursor: pointer; }
-          .mega__ask b { color: var(--ink); font-weight: 650; margin-right: 4px; }
-          .mega__ask:hover { color: var(--ink); }
-          .mega__ask:hover b { text-decoration: underline; text-underline-offset: 3px; }
-          .mega__slug-links { display: flex; gap: 18px; flex: none; }
-          .mega__slug-links a { font: 600 10px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
-          .mega__slug-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-
-          @media (max-width: 1100px) {
-            .mega__body { grid-template-columns: 220px minmax(0,1fr); }
-            .mega__plate { grid-template-columns: 1fr; }
-            .mega__plate-img { height: 96px; }
-          }
+          .mega__cat--all { background: var(--ink); color: var(--paper); }
+          .mega__cat--all:hover, .mega__cat--all:focus-visible { background: #000; }
+          .mega__cat--all .mega__cat-img { align-content: end; justify-items: start; gap: 2px; padding: 0 16px; }
+          .mega__cat--all b { font: 600 38px/1 var(--font-display); letter-spacing: -.05em; }
+          .mega__cat--all em { font: 500 10px/1 var(--font-mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: rgba(244,241,234,.6); }
+          .mega__cat--all .mega__cat-tx { grid-template-columns: 1fr; padding-left: 16px; }
 
           /* ══ PHONE BOTTOM NAV ══════════════════════════════════ */
           .pnav {
@@ -585,11 +394,11 @@ const Header = () => {
             box-shadow: 0 0 10px hsl(var(--brand) / 0.8);
           }
           .pnav__ico, .pnav__ico svg { display: block; width: 20px; height: 20px; }
-          .pnav__label { font-size: 8.5px; font-weight: 650; letter-spacing: 0.08em; line-height: 1; }
+          .pnav__label { font-size: 10px; font-weight: 650; letter-spacing: 0.08em; line-height: 1; }
           .pnav__item.is-active .pnav__label { font-weight: 750; }
 
           @media (prefers-reduced-motion: reduce) {
-            .hdr__main-in, .mega, .mega__preview, .mega__line-go { transition: none !important; animation: none !important; }
+            .hdr__main-in, .mega, .mega__cat, .mega__cat-img img { transition: none !important; animation: none !important; }
           }
         `}</style>
       </header>
@@ -646,7 +455,7 @@ const Header = () => {
           }
           .drawer__name { font-size: 18px; font-weight: 760; color: #fff; letter-spacing: -0.02em; }
           .drawer__sub {
-            font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase;
+            font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
             color: rgb(var(--fg-4)); margin-top: 3px;
           }
           .drawer__link {

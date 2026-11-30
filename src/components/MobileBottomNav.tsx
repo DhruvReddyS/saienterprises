@@ -122,7 +122,7 @@ const MobileBottomNav = () => {
               {tab.icon}
             </span>
             <span style={{
-              fontSize: 9,
+              fontSize: 10,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
               fontWeight: active ? 700 : 500,

@@ -74,7 +74,7 @@ export const CinematicFooter = (_props: { hideCta?: boolean }) => {
             </Link>
 
             <p className="ftr__blurb">
-              India's trusted graphic machinery supplier — pre-press to post-press,
+              India's trusted graphic machinery supplier. Pre-press to post-press,
               corrugation and allied finishing, handled end to end by one team.
             </p>
 
@@ -119,7 +119,7 @@ export const CinematicFooter = (_props: { hideCta?: boolean }) => {
             <Link to="/hpm" className="ftr__hpm">
               <img src={hpmLogo} alt="HPM" loading="lazy" decoding="async" />
               <strong>Sole agent in India</strong>
-              <span>Machines, spares and service — direct from the manufacturer.</span>
+              <span>Machines, spares and service, direct from the manufacturer.</span>
               <em>
                 Explore HPM
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -269,7 +269,7 @@ export const CinematicFooter = (_props: { hideCta?: boolean }) => {
         .ftr__brand strong { display: block; font-size: 18px; font-weight: 760; color: #fff; letter-spacing: -0.022em; line-height: 1; }
         .ftr__brand small {
           display: block; margin-top: 4px;
-          font-size: 8px; font-weight: 600;
+          font-size: 10px; font-weight: 600;
           letter-spacing: 0.2em; text-transform: uppercase;
           color: rgb(var(--fg-4));
         }

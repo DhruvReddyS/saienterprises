@@ -228,7 +228,7 @@ export default function BookViewer() {
           {/* Page number */}
           <div style={{
             position: 'absolute', bottom: 10, right: 12,
-            fontFamily: "'Manrope', sans-serif", fontSize: 9,
+            fontFamily: "'Manrope', sans-serif", fontSize: 10,
             letterSpacing: '0.14em', color: 'rgba(255,255,255,0.35)',
             background: 'rgba(0,0,0,0.5)', padding: '3px 8px',
           }}>
@@ -299,7 +299,7 @@ export default function BookViewer() {
           marginBottom: 24, paddingBottom: 16,
           borderBottom: '1px solid rgba(255,255,255,0.06)',
         }}>
-          <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)' }}>
+          <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)' }}>
             Sai Enterprises · Catalogue 2026
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -392,7 +392,7 @@ export default function BookViewer() {
               {leftPageNum && (
                 <div style={{
                   position: 'absolute', bottom: 10, left: 14,
-                  fontFamily: "'Manrope', sans-serif", fontSize: 8,
+                  fontFamily: "'Manrope', sans-serif", fontSize: 10,
                   letterSpacing: '0.1em', color: 'rgba(0,0,0,0.3)',
                 }}>
                   {leftPageNum}
@@ -449,7 +449,7 @@ export default function BookViewer() {
               {rightPageNum && (
                 <div style={{
                   position: 'absolute', bottom: 10, right: 14,
-                  fontFamily: "'Manrope', sans-serif", fontSize: 8,
+                  fontFamily: "'Manrope', sans-serif", fontSize: 10,
                   letterSpacing: '0.1em', color: 'rgba(0,0,0,0.3)',
                 }}>
                   {rightPageNum}
@@ -597,7 +597,7 @@ export default function BookViewer() {
             </div>
             <div style={{
               fontFamily: "'Manrope', sans-serif",
-              fontSize: 8, letterSpacing: '0.2em', textTransform: 'uppercase',
+              fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
               color: 'rgba(255,255,255,0.25)', marginTop: 4,
             }}>
               of {TOTAL} pages

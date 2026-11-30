@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { ArrowUpRight, Check, Mail, MessageCircle, Phone, Plus } from 'lucide-react';
 import { companyInfo } from '@/data/products';
 import type { AdvisorStep, CompareRow, MachineCard } from '@/lib/chatbotEngine';
@@ -18,7 +18,9 @@ export const RichText = ({ text }: { text: string }) => (
     {text.split('\n').map((line, index) => (
       line.trim() === ''
         ? <span className="sai-rt-gap" key={index} />
-        : <span className="sai-rt-line" key={index}>{renderInline(line)}</span>
+        : /^_.+_$/.test(line.trim())
+          ? <span className="sai-rt-note" key={index} style={{ '--i': index } as CSSProperties}>{line.trim().slice(1, -1)}</span>
+        : <span className="sai-rt-line" key={index} style={{ '--i': index } as CSSProperties}>{renderInline(line)}</span>
     ))}
   </>
 );
@@ -125,3 +127,39 @@ export const ContactActions = ({ context }: { context?: string }) => {
     </div>
   );
 };
+
+/* A recommended line, drawn the way it stands on a floor: stations in
+   order, joined by the conveyor, each one tappable. Station markers use
+   the logo's process inks so the line reads as Sai's own. */
+const STATION_INKS = ['#00AEEF', '#EC008C', '#FFE600', '#14171D'];
+
+export const LineFlow = ({ stations, has, onOpen, onToggle }: { stations: MachineCard[]; has: (id: string) => boolean; onOpen: CardProps['onOpen']; onToggle: CardProps['onToggle'] }) => (
+  <ol className="sai-line" aria-label="Recommended production line">
+    {stations.map((card, index) => {
+      const added = has(card.id);
+      return (
+        <li key={card.id} className="sai-line-station" style={{ '--station-ink': STATION_INKS[index % STATION_INKS.length] } as CSSProperties}>
+          <span className="sai-line-node" aria-hidden="true">{index + 1}</span>
+          <button type="button" className="sai-line-body" onClick={() => onOpen(card)}>
+            <span className="sai-line-img">{card.image ? <img src={card.image} alt="" loading="lazy" decoding="async" /> : null}</span>
+            <span className="sai-line-tx">
+              <small>{index === 0 ? 'Start here' : `Then`}</small>
+              <strong>{card.name}</strong>
+              {card.sizes?.length ? <em>{card.sizes.slice(0, 2).join(' · ')}</em> : null}
+            </span>
+          </button>
+          <button type="button" className={`sai-line-add${added ? ' is-added' : ''}`} onClick={() => onToggle(card)} aria-pressed={added} aria-label={added ? `Remove ${card.name} from job ticket` : `Add ${card.name} to job ticket`}>
+            {added ? <Check size={15} /> : <Plus size={15} />}
+          </button>
+        </li>
+      );
+    })}
+  </ol>
+);
+
+/* What the visitor has told the wizard so far, kept on the card itself. */
+export const AnswerTrail = ({ answers }: { answers: string[] }) => (
+  <div className="sai-answers" aria-label="Your answers">
+    {answers.map((answer) => <span key={answer}><Check size={11} /> {answer}</span>)}
+  </div>
+);

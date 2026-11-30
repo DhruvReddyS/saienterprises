@@ -162,7 +162,7 @@ export default function CTAWithVerticalMarquee() {
               marginBottom: 30,
             }}>
               Tell us your output, floor space and budget. We'll point you at the
-              right machine for your print floor — and say so if you don't need one.
+              right machine for your print floor, and tell you if you don't need one.
             </p>
 
             {/* What the next step actually involves, so the CTA is not a leap. */}
@@ -283,7 +283,7 @@ export default function CTAWithVerticalMarquee() {
                   className="marquee-item"
                   style={{
                     fontFamily: "'Manrope', sans-serif",
-                    fontSize: 'clamp(24px, 2.7vw, 40px)',
+                    fontSize: 'clamp(22px, 2.15vw, 34px)', /* the longest line must fit the column */
                     fontWeight: 500,
                     letterSpacing: '-0.02em',
                     color: '#111827',

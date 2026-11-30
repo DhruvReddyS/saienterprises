@@ -72,7 +72,7 @@ const CoverPage = () => (
     </div>
     <div style={{
       position: 'absolute', bottom: 32,
-      fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.2em',
+      fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.2em',
       color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase',
     }}>
       4000+ Machines · 2000+ Clients · 24 Years
@@ -85,7 +85,7 @@ const TocPage = () => (
     height: '100%', background: '#F8FAFE',
     display: 'flex', flexDirection: 'column', padding: '40px 36px', overflow: 'hidden',
   }}>
-    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.28em', color: '#2E90FF', marginBottom: 8, textTransform: 'uppercase' }}>
+    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.28em', color: '#2E90FF', marginBottom: 8, textTransform: 'uppercase' }}>
       Contents
     </div>
     <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 32, fontWeight: 600, color: '#05080E', marginBottom: 32 }}>
@@ -102,7 +102,7 @@ const TocPage = () => (
         </div>
       ))}
     </div>
-    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: 'rgba(0,0,0,0.3)', marginTop: 16, letterSpacing: '0.15em' }}>
+    <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: 'rgba(0,0,0,0.3)', marginTop: 16, letterSpacing: '0.15em' }}>
       SAI ENTERPRISES · CATALOGUE 2026
     </div>
   </div>
@@ -129,7 +129,7 @@ const CategoryIntroPage = ({ category }: { category: ProductCategory }) => {
         </div>
       )}
       <div style={{ position: 'relative', zIndex: 2 }}>
-        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.28em', color: accent, marginBottom: 12, textTransform: 'uppercase' }}>
+        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.28em', color: accent, marginBottom: 12, textTransform: 'uppercase' }}>
           Section
         </div>
         <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 'clamp(32px,4vw,52px)', fontWeight: 700, color: '#fff', lineHeight: 0.9, marginBottom: 20 }}>
@@ -139,7 +139,7 @@ const CategoryIntroPage = ({ category }: { category: ProductCategory }) => {
         <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 12, color: 'rgba(255,255,255,0.55)', lineHeight: 1.7, maxWidth: 280 }}>
           {category.description}
         </div>
-        <div style={{ marginTop: 24, fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.3)' }}>
+        <div style={{ marginTop: 24, fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.2em', color: 'rgba(255,255,255,0.3)' }}>
           {category.products.length} MACHINES IN THIS SECTION
         </div>
       </div>
@@ -158,7 +158,7 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
 
       {/* Header */}
       <div style={{ padding: '16px 24px 12px', borderBottom: '1px solid rgba(0,0,0,0.06)', flexShrink: 0 }}>
-        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.24em', textTransform: 'uppercase', color: accent, marginBottom: 4 }}>
+        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.24em', textTransform: 'uppercase', color: accent, marginBottom: 4 }}>
           {category.name}
         </div>
         <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 18, fontWeight: 600, color: '#05080E', lineHeight: 1.1 }}>
@@ -181,7 +181,7 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           borderBottom: '1px solid rgba(0,0,0,0.04)',
         }}>
-          <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: 'rgba(0,0,0,0.25)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+          <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: 'rgba(0,0,0,0.25)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
             Image on request
           </div>
         </div>
@@ -197,13 +197,13 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
 
         {product.sizes && product.sizes.length > 0 && (
           <div>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.22em', textTransform: 'uppercase', color: accent, marginBottom: 5 }}>
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: accent, marginBottom: 5 }}>
               Available Sizes
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
               {product.sizes.map((s) => (
                 <span key={s} style={{
-                  fontFamily: "'Manrope', sans-serif", fontSize: 9,
+                  fontFamily: "'Manrope', sans-serif", fontSize: 10,
                   padding: '2px 8px', border: `1px solid ${accent}33`,
                   color: '#05080E', background: `${accent}0A`,
                 }}>
@@ -216,7 +216,7 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
 
         {product.features && product.features.length > 0 && (
           <div>
-            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.22em', textTransform: 'uppercase', color: accent, marginBottom: 5 }}>
+            <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: accent, marginBottom: 5 }}>
               Key Features
             </div>
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
@@ -234,8 +234,8 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
           <div>
             {Object.entries(product.specifications).slice(0, 3).map(([k, v]) => (
               <div key={k} style={{ display: 'flex', gap: 8, paddingBottom: 3, borderBottom: '1px solid rgba(0,0,0,0.05)', marginBottom: 3 }}>
-                <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: 'rgba(0,0,0,0.4)', minWidth: 80, flexShrink: 0 }}>{k}</span>
-                <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: '#05080E', fontWeight: 500 }}>{v}</span>
+                <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: 'rgba(0,0,0,0.4)', minWidth: 80, flexShrink: 0 }}>{k}</span>
+                <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: '#05080E', fontWeight: 500 }}>{v}</span>
               </div>
             ))}
           </div>
@@ -244,11 +244,11 @@ const MachinePage = ({ product, category }: { product: Product; category: Produc
 
       {/* Footer */}
       <div style={{ padding: '8px 24px', borderTop: '1px solid rgba(0,0,0,0.06)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.15em', color: 'rgba(0,0,0,0.3)', textTransform: 'uppercase' }}>
+        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.15em', color: 'rgba(0,0,0,0.3)', textTransform: 'uppercase' }}>
           Sai Enterprises · 2026
         </div>
         {product.brand && (
-          <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.12em', color: accent }}>
+          <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.12em', color: accent }}>
             {product.brand}
           </div>
         )}
@@ -416,7 +416,7 @@ const BrochureViewer = () => {
               key={cat.id}
               onClick={() => jumpToSpread(spread)}
               style={{
-                fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.16em',
+                fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.16em',
                 textTransform: 'uppercase', padding: '6px 12px',
                 background: currentSpread >= spread ? `${ACCENT[cat.id] ?? '#2E90FF'}22` : 'transparent',
                 border: `1px solid ${currentSpread >= spread ? (ACCENT[cat.id] ?? '#2E90FF') + '55' : 'rgba(255,255,255,0.12)'}`,
@@ -438,7 +438,7 @@ const BrochureViewer = () => {
       {/* Book */}
       <div style={{ padding: '48px 24px 64px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 32 }}>
         {/* Keyboard hint */}
-        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.18em', color: 'rgba(255,255,255,0.2)', textTransform: 'uppercase' }}>
+        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.18em', color: 'rgba(255,255,255,0.2)', textTransform: 'uppercase' }}>
           Use ← → arrow keys or click the arrows to turn pages
         </div>
 
@@ -562,7 +562,7 @@ const BrochureViewer = () => {
             );
           })}
           {spreadCount > 40 && (
-            <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.1em' }}>
+            <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.1em' }}>
               +{spreadCount - 40} more
             </span>
           )}

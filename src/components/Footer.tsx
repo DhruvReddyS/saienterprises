@@ -47,7 +47,7 @@ const AccordionSection = ({ title, children }: { title: string; children: React.
           color: '#fff',
         }}
       >
-        <span style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700, fontFamily: "'Manrope', sans-serif" }}>
+        <span style={{ fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700, fontFamily: "'Manrope', sans-serif" }}>
           {title}
         </span>
         <motion.span
@@ -99,7 +99,7 @@ const Footer = () => (
             <img src={saiLogo} alt="Sai Enterprises" loading="lazy" decoding="async" style={{ height: 40, objectFit: 'contain', flexShrink: 0 }} />
             <div>
               <div style={{ fontSize: 16, fontWeight: 700, color: '#fff', lineHeight: 1.1, letterSpacing: '-0.01em' }}>Sai Enterprises</div>
-              <div style={{ fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.32)', marginTop: 3 }}>Graphic Machinery · Est. 2000</div>
+              <div style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.32)', marginTop: 3 }}>Graphic Machinery · Est. 2000</div>
             </div>
           </div>
           <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.38)', lineHeight: 1.85, maxWidth: 320, marginBottom: 28 }}>
@@ -122,14 +122,14 @@ const Footer = () => (
             ))}
           </div>
           <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-            <div style={{ fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 7 }}>Offices</div>
+            <div style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 7 }}>Offices</div>
             <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)', lineHeight: 1.7 }}>Hyderabad · Delhi · Pune · Vijayawada · Nairobi</div>
           </div>
         </div>
 
         {/* Navigate */}
         <div>
-          <div style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 22, fontWeight: 700 }}>Navigate</div>
+          <div style={{ fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 22, fontWeight: 700 }}>Navigate</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {navLinks.map((l) => (
               <Link key={l.to} to={l.to} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'rgba(255,255,255,0.4)', textDecoration: 'none', transition: 'color 0.2s' }}
@@ -145,7 +145,7 @@ const Footer = () => (
 
         {/* Machinery */}
         <div>
-          <div style={{ fontSize: 9, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 22, fontWeight: 700 }}>Machinery</div>
+          <div style={{ fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 22, fontWeight: 700 }}>Machinery</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {productCategories.map((cat) => (
               <Link key={cat.slug} to={`/machinery?category=${cat.slug}`} style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: 'rgba(255,255,255,0.4)', textDecoration: 'none', transition: 'color 0.2s' }}
@@ -177,7 +177,7 @@ const Footer = () => (
               </span>
               <span>
                 <span style={{ display: 'block', fontSize: 12.5, fontWeight: 800, color: '#fff', lineHeight: 1.2 }}>Sole Agent, India</span>
-                <span style={{ display: 'block', marginTop: 3, fontSize: 8.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#66B5FF', fontWeight: 800 }}>Partners →</span>
+                <span style={{ display: 'block', marginTop: 3, fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#66B5FF', fontWeight: 800 }}>Partners →</span>
               </span>
             </Link>
           </div>
@@ -185,8 +185,8 @@ const Footer = () => (
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 0 24px', flexWrap: 'wrap', gap: 12 }}>
-        <span style={{ fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.15)' }}>© 2026 Sai Enterprises · All rights reserved · Hyderabad, India</span>
-        <span style={{ fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.12)' }}>HPM · Graphic Machinery · Est. 2000</span>
+        <span style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.15)' }}>© 2026 Sai Enterprises · All rights reserved · Hyderabad, India</span>
+        <span style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.12)' }}>HPM · Graphic Machinery · Est. 2000</span>
       </div>
     </div>
 
@@ -197,7 +197,7 @@ const Footer = () => (
         <img src={saiLogo} alt="Sai Enterprises" loading="lazy" decoding="async" style={{ height: 36, objectFit: 'contain', flexShrink: 0 }} />
         <div>
           <div style={{ fontSize: 15, fontWeight: 700, color: '#fff', lineHeight: 1.1 }}>Sai Enterprises</div>
-          <div style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginTop: 3 }}>Graphic Machinery · Est. 2000</div>
+          <div style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', marginTop: 3 }}>Graphic Machinery · Est. 2000</div>
         </div>
       </div>
 
@@ -245,7 +245,7 @@ const Footer = () => (
 
       {/* Offices */}
       <div style={{ marginBottom: 20, padding: '12px 14px', background: 'rgba(46,144,255,0.04)', border: '1px solid rgba(46,144,255,0.1)', borderRadius: 8 }}>
-        <div style={{ fontSize: 8.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 6, fontWeight: 700 }}>Our Offices</div>
+        <div style={{ fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#2E90FF', marginBottom: 6, fontWeight: 700 }}>Our Offices</div>
         <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)', lineHeight: 1.7 }}>Hyderabad · Delhi · Pune · Vijayawada · Nairobi</div>
       </div>
 
@@ -257,7 +257,7 @@ const Footer = () => (
           </span>
           <span style={{ minWidth: 0 }}>
             <span style={{ display: 'block', fontSize: 14, fontWeight: 800, color: '#fff' }}>Sole Agent, India</span>
-            <span style={{ display: 'block', marginTop: 3, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#66B5FF', fontWeight: 700 }}>Partners →</span>
+            <span style={{ display: 'block', marginTop: 3, fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#66B5FF', fontWeight: 700 }}>Partners →</span>
           </span>
         </Link>
       </div>
@@ -294,7 +294,7 @@ const Footer = () => (
 
       {/* Bottom */}
       <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid rgba(255,255,255,0.05)', textAlign: 'center' }}>
-        <div style={{ fontSize: 9, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.12)', lineHeight: 1.8 }}>
+        <div style={{ fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.12)', lineHeight: 1.8 }}>
           © 2026 Sai Enterprises · All rights reserved<br />
           HPM · Graphic Machinery · Est. 2000 · Hyderabad, India
         </div>

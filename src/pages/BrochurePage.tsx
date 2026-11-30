@@ -96,7 +96,7 @@ const BrochurePage = () => {
             </Link>
           </div>
           <div style={{display:'flex',gap:0,flexWrap:'wrap',marginTop:44,borderTop:'1px solid rgba(255,255,255,.12)'}}>
-            {[['36','Catalogue pages'],['04','Production stages'],['24','Years of experience']].map(([value,label])=><div key={label} style={{minWidth:165,padding:'18px 28px 0 0',marginRight:28,borderRight:'1px solid rgba(255,255,255,.1)'}}><strong style={{display:'block',fontSize:28,lineHeight:1,color:'#fff'}}>{value}</strong><span style={{display:'block',marginTop:6,fontSize:9,letterSpacing:'.15em',textTransform:'uppercase',color:'#79a9d2'}}>{label}</span></div>)}
+            {[['36','Catalogue pages'],['04','Production stages'],['24','Years of experience']].map(([value,label])=><div key={label} style={{minWidth:165,padding:'18px 28px 0 0',marginRight:28,borderRight:'1px solid rgba(255,255,255,.1)'}}><strong style={{display:'block',fontSize:28,lineHeight:1,color:'#fff'}}>{value}</strong><span style={{display:'block',marginTop:6,fontSize:10,letterSpacing:'.15em',textTransform:'uppercase',color:'#79a9d2'}}>{label}</span></div>)}
           </div>
         </div>
       </div>

@@ -82,7 +82,7 @@ const TestimonialsSection = () => (
     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[580px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/10 blur-[110px]" />
 
     <header className="relative z-10 mx-auto max-w-3xl px-6 text-center">
-      <div className="inline-flex items-center gap-2 border border-white/10 bg-white/[0.04] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.3em] text-blue-300">
+      <div className="inline-flex items-center gap-2 border border-white/10 bg-white/[0.04] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-blue-300">
         <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(102,181,255,0.8)]" />
         Client stories
       </div>

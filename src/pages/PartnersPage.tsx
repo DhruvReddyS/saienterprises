@@ -336,7 +336,7 @@ const ProductCard = ({ p, i }: { p: typeof hpmProducts[0]; i: number }) => {
           <div style={{
             background: '#2E90FF', border: '1px solid rgba(102,181,255,0.35)',
             padding: '5px 9px',
-            fontFamily: "'Manrope', sans-serif", fontSize: 7.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#fff',
+            fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#fff',
             fontWeight: 800,
           }}>
             {p.code}
@@ -344,7 +344,7 @@ const ProductCard = ({ p, i }: { p: typeof hpmProducts[0]; i: number }) => {
           <div style={{
             background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)',
             padding: '5px 9px',
-            fontFamily: "'Manrope', sans-serif", fontSize: 7.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)',
+            fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)',
             fontWeight: 800,
           }}>
             {(p as typeof hpmProducts[0]).category}
@@ -380,7 +380,7 @@ const ProductCard = ({ p, i }: { p: typeof hpmProducts[0]; i: number }) => {
               border: '1px solid rgba(255,255,255,0.07)',
               minHeight: 64,
             }}>
-              <span style={{ display: 'block', fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(102,181,255,0.78)', fontWeight: 800 }}>{s.k}</span>
+              <span style={{ display: 'block', fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'rgba(102,181,255,0.78)', fontWeight: 800 }}>{s.k}</span>
               <span style={{ display: 'block', marginTop: 8, fontFamily: "'Manrope', sans-serif", fontSize: 11.5, color: 'rgba(255,255,255,0.86)', fontWeight: 800, lineHeight: 1.25, overflowWrap: 'anywhere' }}>{s.v}</span>
             </div>
           ))}
@@ -500,7 +500,7 @@ const PartnersPage = () => {
               <BrandImage src={hpmLogo} alt="HPM" style={{ height: 36, opacity: 0.98 }} />
               <div style={{ width: 1, height: 28, background: 'rgba(255,255,255,0.12)' }} />
               <div style={{
-                fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.32em',
+                fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.32em',
                 textTransform: 'uppercase', color: '#2E90FF', fontWeight: 700,
                 display: 'flex', alignItems: 'center', gap: 8,
               }}>
@@ -631,7 +631,7 @@ const PartnersPage = () => {
                     {s.isText ? (
                       <div style={{ lineHeight: 1, marginBottom: 8 }}>
                         <div style={{
-                          fontFamily: "'Manrope', sans-serif", fontSize: 9, letterSpacing: '0.2em',
+                          fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.2em',
                           textTransform: 'uppercase', color: `${s.accent}CC`, fontWeight: 700, marginBottom: 3,
                         }}>{s.primary}</div>
                         <div style={{
@@ -668,7 +668,7 @@ const PartnersPage = () => {
                       }}
                     />
                     <div style={{
-                      fontFamily: "'Manrope', sans-serif", fontSize: 8, letterSpacing: '0.22em',
+                      fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.22em',
                       textTransform: 'uppercase', color: 'rgba(255,255,255,0.32)', fontWeight: 700,
                     }}>{s.label}</div>
                   </div>
@@ -892,7 +892,7 @@ const PartnersPage = () => {
                         border: '1px solid rgba(46,144,255,0.18)',
                         color: '#2563EB',
                         fontFamily: "'Manrope', sans-serif",
-                        fontSize: 9,
+                        fontSize: 10,
                         letterSpacing: '0.18em',
                         textTransform: 'uppercase',
                         fontWeight: 800,
@@ -993,7 +993,7 @@ const PartnersPage = () => {
                       left: 22,
                       bottom: 20,
                       fontFamily: "'Manrope', sans-serif",
-                      fontSize: 9,
+                      fontSize: 10,
                       letterSpacing: '0.18em',
                       textTransform: 'uppercase',
                       fontWeight: 800,
@@ -1073,7 +1073,7 @@ const PartnersPage = () => {
                   {cat}
                   <span style={{
                     background: isActive ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.06)',
-                    padding: '1px 7px', fontSize: 8,
+                    padding: '1px 7px', fontSize: 10,
                     borderRadius: 0, transition: 'background 0.25s',
                   }}>
                     {count}

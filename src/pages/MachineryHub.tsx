@@ -460,7 +460,7 @@ const MachineCard = ({
                 <path d="m21 15-5-5L5 21"/>
               </svg>
             </div>
-            <span style={{ fontSize: 8, color: 'rgba(6,10,16,0.25)', letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: "'Manrope', sans-serif" }}>
+            <span style={{ fontSize: 10, color: 'rgba(6,10,16,0.25)', letterSpacing: '0.14em', textTransform: 'uppercase', fontFamily: "'Manrope', sans-serif" }}>
               On request
             </span>
           </div>
@@ -476,7 +476,7 @@ const MachineCard = ({
             boxShadow: '0 8px 20px rgba(6,10,16,.18)',
             backdropFilter: 'blur(10px)',
             fontFamily: "'Manrope', sans-serif",
-            fontSize: 8, fontWeight: 800, letterSpacing: '.13em',
+            fontSize: 10, fontWeight: 800, letterSpacing: '.13em',
             textTransform: 'uppercase',
           }}>
             <FileText size={12} />
@@ -490,7 +490,7 @@ const MachineCard = ({
         {/* Category pill */}
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: 4, width: 'fit-content',
-          fontSize: 8, letterSpacing: '0.16em', textTransform: 'uppercase',
+          fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase',
           color: accent, background: 'transparent', borderRadius: 0,
           padding: '0 0 0 7px', marginBottom: 9, borderLeft: `2px solid ${accent}`,
           fontFamily: "'Manrope', sans-serif", fontWeight: 700,
@@ -528,7 +528,7 @@ const MachineCard = ({
             borderRadius: 8, background: `${accent}08`,
             color: 'rgba(6,10,16,.52)',
             fontFamily: "'Manrope', sans-serif",
-            fontSize: 8.5, fontWeight: 650, letterSpacing: '.05em',
+            fontSize: 10, fontWeight: 650, letterSpacing: '.05em',
           }}>
             <FileText size={12} color={accent} />
             Official specifications available
@@ -538,13 +538,13 @@ const MachineCard = ({
         {/* Footer */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 'auto', paddingTop: 8, borderTop: '1px solid rgba(6,10,16,0.06)' }}>
           {m.sizes && m.sizes.length > 0 ? (
-            <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: 'rgba(6,10,16,0.35)', letterSpacing: '0.08em' }}>
+            <span style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: 'rgba(6,10,16,0.35)', letterSpacing: '0.08em' }}>
               {m.sizes.length} size{m.sizes.length > 1 ? 's' : ''}
             </span>
           ) : <span />}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <span style={{
-              fontFamily: "'Manrope', sans-serif", fontSize: 9, fontWeight: 700,
+              fontFamily: "'Manrope', sans-serif", fontSize: 10, fontWeight: 700,
               letterSpacing: '0.12em', textTransform: 'uppercase',
               color: accent, opacity: hov ? 1 : 0.58, transition: 'opacity 0.2s',
               display: 'flex', alignItems: 'center', gap: 4,
@@ -565,7 +565,7 @@ const MachineCard = ({
                   color: '#fff', background: accent,
                   boxShadow: `0 7px 16px ${accent}28`,
                   fontFamily: "'Manrope', sans-serif",
-                  fontSize: 8.5, fontWeight: 800, letterSpacing: '.1em',
+                  fontSize: 10, fontWeight: 800, letterSpacing: '.1em',
                   textTransform: 'uppercase',
                   transition: 'transform .2s ease, box-shadow .2s ease',
                 }}

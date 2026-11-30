@@ -220,7 +220,7 @@ const MachinePreviewModal = ({ product: p, onClose }: Props) => {
                 {p.brand && (
                   <div style={{
                     display: 'inline-flex', alignItems: 'center', gap: 8,
-                    fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase',
+                    fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',
                     color: 'rgba(15,34,51,0.58)',
                     padding: '7px 12px', border: '1px solid rgba(26,58,78,0.10)',
                     width: 'fit-content', background: 'rgba(46,144,255,0.06)',
@@ -235,7 +235,7 @@ const MachinePreviewModal = ({ product: p, onClose }: Props) => {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 8,
-                    fontSize: 9,
+                    fontSize: 10,
                     letterSpacing: '0.22em',
                     textTransform: 'uppercase',
                     color: accent,
@@ -289,7 +289,7 @@ const MachinePreviewModal = ({ product: p, onClose }: Props) => {
                       <FileText size={17} />
                     </span>
                     <div>
-                      <p style={{ margin: 0, fontSize: 9, fontWeight: 800, letterSpacing: '.18em', textTransform: 'uppercase', color: accent }}>
+                      <p style={{ margin: 0, fontSize: 10, fontWeight: 800, letterSpacing: '.18em', textTransform: 'uppercase', color: accent }}>
                         Official machine catalogue
                       </p>
                       <p style={{ margin: '3px 0 0', fontSize: 11, color: 'rgba(16,35,56,.56)' }}>
@@ -357,7 +357,7 @@ const MachinePreviewModal = ({ product: p, onClose }: Props) => {
                   <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 7 }}>
                     {effectiveFeatures.map((f) => (
                       <li key={f} style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                        <span style={{ color: accent, marginTop: 3, flexShrink: 0, fontSize: 7 }}>◆</span>
+                        <span style={{ color: accent, marginTop: 3, flexShrink: 0, fontSize: 10 }}>◆</span>
                         <span style={{ fontSize: 13, color: 'rgba(26,58,78,0.65)', lineHeight: 1.6 }}>{f}</span>
                       </li>
                     ))}
@@ -481,7 +481,7 @@ const CloseBtn = ({ onClose }: { onClose: () => void }) => {
 const Section = ({ label, accent, children }: { label: string; accent: string; children: React.ReactNode }) => (
   <div>
     <div style={{
-      fontSize: 8, letterSpacing: '0.26em', textTransform: 'uppercase',
+      fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase',
       color: accent, marginBottom: 12,
       fontWeight: 700,
       display: 'flex', alignItems: 'center', gap: 8,

@@ -64,6 +64,8 @@ export type ChatbotReply = {
   cards?: MachineCard[];
   compare?: { left: MachineCard; right: MachineCard; rows: CompareRow[] };
   advisorStep?: AdvisorStep;
+  /** A recommended production line, drawn as connected stations. */
+  line?: MachineCard[];
   contactActions?: boolean;
   state?: ChatbotSessionState;
 };
@@ -159,8 +161,8 @@ const applicationChoices = [
   'Lamination & coating',
   'Plate making',
 ];
-const volumeChoices = ['Starter / low volume', 'Regular medium volume', 'High-volume industrial'];
-const automationChoices = ['Lower investment manual', 'Semi-automatic', 'Fully automatic'];
+const volumeChoices = ['Just starting / small runs', 'Steady daily work', 'Running flat out'];
+const automationChoices = ['Keep it simple and affordable', 'Some automation', 'As automatic as possible'];
 
 /* Each application maps to the stages of a working line, in production
    order. The advisor picks the best machine for each stage, so the shortlist
@@ -181,13 +183,13 @@ const productionMachines = indexedMachines.filter((machine) => machine.categoryS
 
 const nextAdvisorStep = (advisor: AdvisorRequirements): AdvisorStep | null => {
   if (!advisor.application) {
-    return { step: 1, total: ADVISOR_STEPS, question: 'What do you produce most?', choices: applicationChoices };
+    return { step: 1, total: ADVISOR_STEPS, question: 'What comes off your floor most?', choices: applicationChoices };
   }
   if (!advisor.volume) {
-    return { step: 2, total: ADVISOR_STEPS, question: 'How much do you run?', choices: volumeChoices };
+    return { step: 2, total: ADVISOR_STEPS, question: 'How busy is it, roughly?', choices: volumeChoices };
   }
   if (!advisor.automation) {
-    return { step: 3, total: ADVISOR_STEPS, question: 'How automated should it be?', choices: automationChoices };
+    return { step: 3, total: ADVISOR_STEPS, question: 'How hands-on should the machines be?', choices: automationChoices };
   }
   return null;
 };
@@ -216,9 +218,10 @@ const alternativesTo = (machine: SearchableMachine, limit: number) => {
 const fitScore = (machine: SearchableMachine, score: number, advisor: AdvisorRequirements) => {
   const name = machine.name.toLowerCase();
   const isSemi = /semi/.test(name);
-  const isAutomatic = /automatic|programmable/.test(name) && !isSemi;
-  let adjusted = score;
-  if (advisor.automation === 'automatic') adjusted += (isAutomatic ? 45 : isSemi ? -15 : 0) + (/fully automatic/.test(name) ? 30 : 0);
+  const isAutomatic = /automatic/.test(name) && !isSemi;
+  /* Past a clear match, a closer name shouldn't outvote what the customer asked for. */
+  let adjusted = Math.min(score, 150);
+  if (advisor.automation === 'automatic') adjusted += (isAutomatic ? 45 : isSemi ? -15 : 0) + (/fully automatic/.test(name) ? 90 : 0);
   if (advisor.automation === 'semi-automatic') adjusted += isSemi ? 45 : 0;
   if (advisor.automation === 'manual') adjusted += isAutomatic ? -45 : 10;
   if (advisor.volume === 'high' && /heavy|industrial|high speed|web|fully/.test(name)) adjusted += 20;
@@ -233,8 +236,10 @@ const rankForAdvisor = (advisor: AdvisorRequirements) => {
 
   const picked: SearchableMachine[] = [];
   stages.forEach((stage) => {
-    const best = searchMachines(stage, productionMachines, 6)
-      .filter(({ machine, score }) => score >= 40 && !picked.some((item) => item.id === machine.id))
+    const results = searchMachines(stage, productionMachines, 8);
+    const floor = Math.max(40, (results[0]?.score ?? 0) * 0.3);
+    const best = results
+      .filter(({ machine, score }) => score >= floor && !picked.some((item) => item.id === machine.id))
       .map(({ machine, score }) => ({ machine, score: fitScore(machine, score, advisor) }))
       .sort((a, b) => b.score - a.score)[0];
     if (best) picked.push(best.machine);
@@ -242,21 +247,36 @@ const rankForAdvisor = (advisor: AdvisorRequirements) => {
   return picked;
 };
 
-const describeAdvisor = (advisor: AdvisorRequirements) => {
-  const volume = { starter: 'starter-volume', medium: 'medium-volume', high: 'high-volume' }[advisor.volume ?? 'medium'];
-  const automation = { manual: 'manual', 'semi-automatic': 'semi-automatic', automatic: 'fully automatic' }[advisor.automation ?? 'semi-automatic'];
-  return `${volume}, ${automation} ${advisor.application}`;
+/* How a person would say it: "a busy book floor", not "high-volume book and publishing finishing". */
+const FLOOR: Record<string, { floor: string; ack: string }> = {
+  'book and publishing finishing': { floor: 'book', ack: 'Books. Good, that narrows it down.' },
+  'corrugated carton production': { floor: 'carton', ack: 'Cartons. Lots of good options there.' },
+  'rigid box production': { floor: 'rigid box', ack: 'Rigid boxes. Nice, premium work.' },
+  'commercial offset printing': { floor: 'print', ack: 'Commercial print. Got it.' },
+  'paper cutting and trimming': { floor: 'cutting', ack: 'Cutting. That’s home turf for Sai.' },
+  'lamination and coating': { floor: 'finishing', ack: 'Lamination and coating. Got it.' },
+  'wire and spiral binding': { floor: 'binding', ack: 'Wire-O and spiral. Got it.' },
+  'plate making': { floor: 'plate room', ack: 'Plates. Got it.' },
+  'paper bag and disposable products': { floor: 'paper products', ack: 'Bags and cups. Got it.' },
+};
+const floorOf = (advisor: AdvisorRequirements) => FLOOR[advisor.application ?? '']?.floor ?? 'production';
+
+export const describeAdvisor = (advisor: AdvisorRequirements) => {
+  const pace = { starter: 'a small, growing', medium: 'a steady', high: 'a busy' }[advisor.volume ?? 'medium'];
+  const hands = { manual: 'kept simple and affordable', 'semi-automatic': 'with some automation', automatic: 'as automatic as it gets' }[advisor.automation ?? 'semi-automatic'];
+  return `${pace} ${floorOf(advisor)} floor, ${hands}`;
 };
 
 const advisorReply = (advisor: AdvisorRequirements, state: ChatbotSessionState, query: string): ChatbotReply => {
   const step = nextAdvisorStep(advisor);
   if (step) {
+    const ack = FLOOR[advisor.application ?? '']?.ack;
     return {
       text: step.step === 1
-        ? 'Three quick questions and I’ll shortlist the machines that fit your floor.'
-        : state.advisorActive
-          ? 'Got it.'
-          : `Let’s find the right setup for **${advisor.application}**. Two quick questions.`,
+        ? 'Let’s plan your line. Three quick questions, then I’ll lay the machines out in order.'
+        : step.step === 2
+          ? (state.advisorActive ? ack ?? 'Got it.' : `Let’s set up your ${floorOf(advisor)} floor. Two quick questions.`)
+          : 'Last one.',
       advisorStep: step,
       state: { ...state, advisor, advisorActive: true, lastIntent: 'general', lastQuery: query },
     };
@@ -265,7 +285,7 @@ const advisorReply = (advisor: AdvisorRequirements, state: ChatbotSessionState, 
   const shortlist = rankForAdvisor(advisor);
   if (!shortlist.length) {
     return {
-      text: `I couldn’t match ${advisor.application} to a listed machine. The Sai team configures lines beyond the catalogue, so they’re the right next step.`,
+      text: `Nothing in the catalogue lines up neatly for ${advisor.application}. The Sai team builds lines beyond what’s listed here, so they’re worth a call.`,
       contactActions: true,
       state: { ...state, advisor, advisorActive: false, lastQuery: query },
     };
@@ -277,13 +297,11 @@ const advisorReply = (advisor: AdvisorRequirements, state: ChatbotSessionState, 
   );
   const lineCards = shortlist.map((machine) => toMachineCard(machine));
   return {
-    text: `For **${describeAdvisor(advisor)}**, this is the line I’d start with:\n**${shortlist.map((machine) => machine.name).join(' → ')}**\n\nTap **+ Enquiry** on the ones you want. The Sai team confirms capacity and site needs before quoting.`,
-    cards: [
-      ...shortlist.map((machine, index) => toMachineCard(machine, index === 0 ? 'Best match' : `Step ${index + 1}`)),
-      ...companions.slice(0, 1).map((machine) => toMachineCard(machine, 'Add-on')),
-    ],
+    text: `Here’s the line I’d put on ${describeAdvisor(advisor)}. Work flows top to bottom.`,
+    line: lineCards,
+    cards: companions.length ? companions.slice(0, 2).map((machine) => toMachineCard(machine, 'Worth adding')) : undefined,
     suggestions: [
-      { label: `Add the whole line to my enquiry`, addToEnquiry: lineCards },
+      { label: `Add the whole line to my job ticket`, addToEnquiry: lineCards },
       { label: 'Show alternatives to the first one' },
       { label: 'Start over with different needs' },
     ],
@@ -384,7 +402,7 @@ const namedMachine = (normalized: string) => {
 
 const GREETINGS = ['hi', 'hello', 'hey', 'hii', 'namaste', 'good morning', 'good afternoon', 'good evening', 'yo'];
 
-export const getChatbotReply = (query: string, state: ChatbotSessionState = {}): ChatbotReply => {
+const coreReply = (query: string, state: ChatbotSessionState = {}): ChatbotReply => {
   const normalized = normalize(query);
   const tokens = normalized.split(' ').filter(Boolean);
   const base = (intent: ChatbotSessionState['lastIntent'] = 'general') => ({ ...state, advisorActive: false, lastIntent: intent, lastQuery: query });
@@ -615,6 +633,228 @@ export const getChatbotReply = (query: string, state: ChatbotSessionState = {}):
     ],
     state: base(),
   };
+};
+
+/* ══ The brain: understanding before answering ═════════════════════════
+   No language model. Everything below is plain rules over Sai's own
+   catalogue, so it is fast, free, private and can't invent a machine. */
+
+/* Hinglish the way customers actually type it. */
+const HINGLISH: Record<string, string> = {
+  chahiye: 'need', chaiye: 'need', chahie: 'need', chaahiye: 'need', mangta: 'need', mangtha: 'need',
+  kitna: 'price', kitne: 'price', kitni: 'price', daam: 'price', dam: 'price', keemat: 'price', kimat: 'price',
+  sasta: 'cheap', saste: 'cheap', sasti: 'cheap', sastha: 'cheap',
+  bada: 'large', badi: 'large', bade: 'large', chota: 'small', chhota: 'small', choti: 'small', chhoti: 'small',
+  dikhao: 'show', dikha: 'show', dikhado: 'show', batao: 'tell', bata: 'tell', bolo: 'tell',
+  kahan: 'where', kaha: 'where', kidhar: 'where', kab: 'when', konsa: 'which', kaunsa: 'which', kaun: 'which',
+  accha: 'good', acha: 'good', badhiya: 'good', dhanyavad: 'thanks', shukriya: 'thanks',
+  machin: 'machine', mashine: 'machine', mechine: 'machine', macine: 'machine',
+  hai: '', hain: '', ka: '', ki: '', ke: '', ko: '', ji: '', bhai: '', bro: '', yaar: '', please: '', pls: '', plz: '',
+};
+
+/* Words people use that are not in the catalogue but must never be "corrected". */
+const KEEP = new Set(('about after again also because before being below between both could does doing during each from have having here into just like more most much need only other over same should some such than that their them then there these they this those through under until very want what when where which while would your yours small large cheap price show tell good thanks hello quote quotation').split(' '));
+
+const INTENT_WORDS = ['compare', 'versus', 'price', 'pricing', 'quotation', 'delivery', 'install', 'installation', 'service', 'maintenance', 'warranty', 'training', 'brochure', 'catalogue', 'contact', 'whatsapp', 'email', 'office', 'address', 'recommend', 'suggest', 'cheap', 'budget', 'automatic', 'manual', 'volume', 'alternative', 'similar', 'spares', 'consumables'];
+
+let vocabulary: string[] | null = null;
+const vocab = () => {
+  if (vocabulary) return vocabulary;
+  const words = new Set<string>(INTENT_WORDS);
+  indexedMachines.forEach((machine) => normalize(`${machine.name} ${machine.categoryName} ${machine.resolvedBrand}`).split(' ').forEach((word) => words.add(word)));
+  Object.values(categoryKeywords).flat().concat(useCaseMap.flatMap((item) => item.keywords)).forEach((phrase) => normalize(phrase).split(' ').forEach((word) => words.add(word)));
+  vocabulary = [...words].filter((word) => word.length >= 3);
+  return vocabulary;
+};
+
+const editDistance = (a: string, b: string) => {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i += 1) {
+    let previous = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const current = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
+      previous = current;
+    }
+  }
+  return row[b.length];
+};
+
+/* Fix one word if it is clearly a slip of the finger on a catalogue word. */
+const correctWord = (word: string) => {
+  if (word.length < 5 || KEEP.has(word) || /\d/.test(word)) return word;
+  const words = vocab();
+  if (words.includes(word) || words.some((known) => known.startsWith(word))) return word;
+  /* Plurals are not typos: "machines", "boxes", "cutters" stay as typed. */
+  const stem = word.endsWith('es') ? word.slice(0, -2) : word.endsWith('s') ? word.slice(0, -1) : word;
+  if (stem !== word && (words.includes(stem) || words.includes(word.slice(0, -1)))) return word;
+  const limit = word.length >= 8 ? 2 : 1;
+  let best = word;
+  let bestDistance = limit + 1;
+  for (const known of words) {
+    if (known[0] !== word[0] && word.length < 8) continue;
+    const distance = editDistance(word, known);
+    if (distance < bestDistance) { best = known; bestDistance = distance; }
+  }
+  return bestDistance <= limit ? best : word;
+};
+
+/** What the visitor meant, in words the catalogue understands. */
+export const understand = (raw: string) => {
+  const words = normalize(raw).split(' ').filter(Boolean)
+    .map((word) => (word in HINGLISH ? HINGLISH[word] : word))
+    .filter(Boolean);
+  const fixed = words.map(correctWord);
+  const corrected = fixed.some((word, index) => word !== words[index]);
+  return { text: fixed.join(' '), corrected };
+};
+
+/* ── Sizes: "1150mm cutter", "32 inch laminator", 24" ─────────────── */
+const toMm = (value: number, unit: string) => (unit.startsWith('mm') ? value : unit.startsWith('cm') ? value * 10 : value * 25.4);
+const parseSizes = (text: string) =>
+  [...text.matchAll(/(\d{2,4}(?:\.\d+)?)\s*(mm|cm|inches|inch|in\b|"|”|'')/gi)].map((match) => toMm(Number(match[1]), match[2].toLowerCase()));
+
+const machineSizesMm = (machine: SearchableMachine) => parseSizes((machine.sizes ?? []).join(' , '));
+
+const sizeReply = (raw: string, cleaned: string, state: ChatbotSessionState): ChatbotReply | null => {
+  const wanted = parseSizes(raw)[0];
+  if (!wanted) return null;
+  const subject = cleaned.replace(/\b\d+(\.\d+)?\s*(mm|cm|inches|inch|in)?\b/g, ' ').replace(/\s+/g, ' ').trim();
+  const pool = subject.length >= 3
+    ? searchMachines(subject, productionMachines, 20).filter((result) => result.score >= 20).map((result) => result.machine)
+    : productionMachines;
+  const sized = pool.filter((machine) => machineSizesMm(machine).length);
+  if (!sized.length) return null;
+  const label = /inch|in\b|"|”/i.test(raw) ? `${Math.round(wanted / 25.4)}"` : `${Math.round(wanted)}mm`;
+  const fits = sized.filter((machine) => machineSizesMm(machine).some((size) => Math.abs(size - wanted) / wanted <= 0.06));
+  if (fits.length) {
+    return {
+      text: `${fits.length === 1 ? 'This one comes' : `These ${fits.length} come`} in **${label}**:`,
+      cards: fits.slice(0, 6).map((machine, index) => toMachineCard(machine, index === 0 ? 'Fits your size' : undefined)),
+      suggestions: [{ label: 'What else do I need with it?' }, { label: 'Talk to the Sai team' }],
+      state: { ...state, advisorActive: false, lastMachineId: fits[0].id, lastCategorySlug: fits[0].categorySlug, lastIntent: 'machine', lastQuery: raw },
+    };
+  }
+  const nearest = [...sized].sort((a, b) =>
+    Math.min(...machineSizesMm(a).map((size) => Math.abs(size - wanted))) - Math.min(...machineSizesMm(b).map((size) => Math.abs(size - wanted))));
+  return {
+    text: `Nothing is listed at exactly **${label}**. These are the closest sizes, and the Sai team can check special builds:`,
+    cards: nearest.slice(0, 4).map((machine) => toMachineCard(machine)),
+    suggestions: [{ label: 'Talk to the Sai team' }],
+    state: { ...state, advisorActive: false, lastMachineId: nearest[0].id, lastQuery: raw },
+  };
+};
+
+/* ── One-shot advice: enough said, skip the questions ─────────────── */
+const fillAssumptions = (advisor: AdvisorRequirements) => {
+  const filled = { ...advisor };
+  const assumed: string[] = [];
+  if (!filled.volume) {
+    filled.volume = filled.budgetPriority === 'economy' ? 'starter' : filled.budgetPriority === 'premium' ? 'high' : filled.automation === 'automatic' ? 'high' : 'medium';
+    assumed.push(`${filled.volume === 'starter' ? 'lower' : filled.volume === 'high' ? 'high' : 'regular'} volume`);
+  }
+  if (!filled.automation) {
+    filled.automation = filled.budgetPriority === 'economy' || filled.volume === 'starter' ? 'manual' : filled.volume === 'high' ? 'automatic' : 'semi-automatic';
+    assumed.push(filled.automation === 'automatic' ? 'fully automatic' : filled.automation);
+  }
+  return { filled, assumed };
+};
+
+const tweakChips = (advisor: AdvisorRequirements): ChatbotSuggestion[] => [
+  ...(advisor.automation !== 'automatic' ? [{ label: 'Make it fully automatic' }] : []),
+  ...(advisor.automation !== 'manual' ? [{ label: 'Make it cheaper' }] : []),
+  ...(advisor.volume !== 'high' ? [{ label: 'Higher volume' }] : []),
+];
+
+const adviseNow = (advisor: AdvisorRequirements, assumed: string[], state: ChatbotSessionState, query: string): ChatbotReply => {
+  const reply = advisorReply(advisor, state, query);
+  if (reply.advisorStep) return reply;
+  return {
+    ...reply,
+    text: `${assumed.length ? `I’ve guessed **${assumed.join(' and ')}** from what you said. Tap below to change it.\n\n` : ''}${reply.text}`,
+    suggestions: [
+      ...(reply.suggestions ?? []).filter((item) => item.addToEnquiry),
+      ...tweakChips(advisor),
+    ],
+  };
+};
+
+const smartReply = (raw: string, cleaned: string, state: ChatbotSessionState): ChatbotReply | null => {
+  const words = cleaned.split(' ').filter(Boolean);
+
+  if (words.length <= 7 && hasAny(cleaned, ['what can you do', 'help', 'how does this work', 'who are you', 'what are you', 'how to use'])) {
+    return {
+      text: 'I know every machine Sai sells. Try me with:\n**A job:** “I make cartons”, “book binding line”\n**A size:** “1150mm cutter”, “32 inch laminator”\n**A budget:** “cheap cutter for a small shop”\n**A choice:** “CTP vs CTCP”\n**A follow-up:** “what else do I need with it?”\nAdd machines to your job ticket as we go, then send it to Sai in one tap.',
+      suggestions: [{ label: 'Find my machine' }, { label: 'Cheap cutter for a small shop' }, { label: 'CTP vs CTCP' }],
+      state: { ...state, advisorActive: false, lastQuery: raw },
+    };
+  }
+
+  /* Adjust the last recommendation without starting again. */
+  if (state.advisor?.application && !state.advisorActive && hasAny(cleaned, ['make it fully automatic', 'fully automatic', 'more automatic', 'make it cheaper', 'cheaper', 'make it manual', 'semi automatic', 'higher volume', 'more volume', 'lower volume', 'smaller'])) {
+    const next: AdvisorRequirements = { ...state.advisor };
+    if (hasAny(cleaned, ['fully automatic', 'more automatic'])) { next.automation = 'automatic'; next.budgetPriority = undefined; if (next.volume === 'starter') next.volume = 'medium'; }
+    if (hasAny(cleaned, ['semi automatic'])) next.automation = 'semi-automatic';
+    if (hasAny(cleaned, ['cheaper', 'make it manual'])) { next.automation = 'manual'; next.budgetPriority = 'economy'; if (next.volume === 'high') next.volume = 'medium'; }
+    if (hasAny(cleaned, ['higher volume', 'more volume'])) next.volume = 'high';
+    if (hasAny(cleaned, ['lower volume', 'smaller'])) next.volume = 'starter';
+    return adviseNow(next, [], state, raw);
+  }
+
+  const sized = sizeReply(raw, cleaned, state);
+  if (sized) return sized;
+
+  /* "Cheap cutter for a small shop": the job and the scale are both there. */
+  if (!state.advisorActive && !parseCompareQuery(cleaned)) {
+    const advisor = extractAdvisorRequirements(cleaned, {});
+    const sayingEnough = advisor.application && (advisor.volume || advisor.automation || advisor.budgetPriority);
+    const asking = hasAny(cleaned, ['need', 'want', 'looking', 'recommend', 'suggest', 'best', 'which', 'cheap', 'budget', 'for my', 'for a', 'setup', 'starting']);
+    if (sayingEnough && asking) {
+      const { filled, assumed } = fillAssumptions(advisor);
+      return adviseNow(filled, assumed, { ...state, advisor: {} }, raw);
+    }
+  }
+
+  /* A price question about a named machine: answer, and show the machine. */
+  if (hasAny(cleaned, ['price', 'pricing', 'cost', 'quotation', 'quote', 'rate'])) {
+    const machine = namedMachine(cleaned);
+    const faq = getMachineFaqAnswer(cleaned);
+    if (machine && faq) {
+      const card = toMachineCard(machine);
+      return {
+        text: `${faq}\n\nAdd **${machine.name}** to your job ticket and the Sai team will come back with a figure for your setup.`,
+        cards: [card],
+        suggestions: [{ label: `Add it to my job ticket`, addToEnquiry: [card] }, { label: 'Talk to the Sai team' }],
+        state: { ...state, advisorActive: false, lastMachineId: machine.id, lastCategorySlug: machine.categorySlug, lastIntent: 'machine', lastQuery: raw },
+      };
+    }
+  }
+  return null;
+};
+
+const greetingForNow = () => {
+  const hour = new Date().getHours();
+  return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+};
+
+/* Small touches after the answer is chosen. */
+const polish = (reply: ChatbotReply, corrected: string | null): ChatbotReply => {
+  let text = reply.text;
+  if (reply.contactActions && new Date().getDay() === 0) {
+    text += '\n\nIt’s Sunday, so the team will pick this up on Monday. WhatsApp is the quickest way to reach them.';
+  }
+  if (text.startsWith('Hi, I’m Sai.')) text = text.replace('Hi, I’m Sai.', `${greetingForNow()}, I’m Sai.`);
+  if (corrected) text = `_Reading that as “${corrected}”._\n${text}`;
+  return { ...reply, text };
+};
+
+export const getChatbotReply = (query: string, state: ChatbotSessionState = {}): ChatbotReply => {
+  const { text: cleaned, corrected } = understand(query);
+  const correctedNote = corrected && cleaned ? cleaned : null;
+  const smart = cleaned ? smartReply(query, cleaned, state) : null;
+  return polish(smart ?? coreReply(cleaned || query, state), correctedNote);
 };
 
 /** Live type-ahead and menu search: the machines a query is heading towards.

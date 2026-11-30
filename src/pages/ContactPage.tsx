@@ -100,7 +100,7 @@ const FloatField = ({
       />
       <label htmlFor={name} style={{
         position: 'absolute', top: active ? 0 : 14, left: 0,
-        fontFamily: "'Manrope', sans-serif", fontSize: active ? 9 : 13,
+        fontFamily: "'Manrope', sans-serif", fontSize: active ? 10 : 13,
         letterSpacing: active ? '0.18em' : '0.04em', textTransform: 'uppercase',
         color: focused ? '#2E90FF' : 'rgba(6,10,16,0.35)',
         pointerEvents: 'none', transition: 'all 0.2s cubic-bezier(0.16,1,0.3,1)', fontWeight: 600,
@@ -135,7 +135,7 @@ const SearchMultiSelect = ({ label, options, values, onChange, placeholder, sear
 
   return (
     <div ref={root} style={{ marginBottom: 15, position: 'relative' }}>
-      <label style={{ display: 'block', font: '700 9px/1 var(--font-mono)', letterSpacing: '.17em', textTransform: 'uppercase', color: values.length ? '#2379dd' : 'rgba(6,10,16,.45)', marginBottom: 8 }}>{label}</label>
+      <label style={{ display: 'block', font: '700 10px/1 var(--font-mono)', letterSpacing: '.17em', textTransform: 'uppercase', color: values.length ? '#2379dd' : 'rgba(6,10,16,.45)', marginBottom: 8 }}>{label}</label>
       <button type="button" aria-label={`${label}, ${values.length} selected`} aria-expanded={open} onClick={() => { setOpen(!open); setQuery(''); }}
         style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '11px 14px', background: '#fff', border: `1px solid ${open ? '#2E90FF' : 'rgba(6,10,16,.15)'}`, color: values.length ? '#071321' : 'rgba(6,10,16,.45)', cursor: 'pointer', textAlign: 'left', fontSize: 12.5, boxShadow: open ? '0 0 0 3px rgba(46,144,255,.1)' : 'none', transition: 'border-color .2s, box-shadow .2s' }}>
         <span>{values.length ? `${selected[0].label}${values.length > 1 ? ` + ${values.length - 1} more` : ''}` : placeholder}</span>
@@ -182,7 +182,7 @@ const MessageField = ({ value, onChange, error }: { value: string; onChange: (v:
       <label htmlFor="message" style={{
         position: 'absolute', top: active ? 0 : 22, left: 0,
         fontFamily: "'Manrope', sans-serif",
-        fontSize: active ? 9 : 13, letterSpacing: active ? '0.18em' : '0.04em',
+        fontSize: active ? 10 : 13, letterSpacing: active ? '0.18em' : '0.04em',
         textTransform: 'uppercase',
         color: focused ? '#2E90FF' : 'rgba(6,10,16,0.35)',
         pointerEvents: 'none', transition: 'all 0.2s cubic-bezier(0.16,1,0.3,1)', fontWeight: 600,
@@ -289,7 +289,7 @@ const ContactRow = ({ icon, label, lines, href, delay, on }: {
         {icon}
       </div>
       <div>
-        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 8.5, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.28)', marginBottom: 4, fontWeight: 700 }}>
+        <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.28)', marginBottom: 4, fontWeight: 700 }}>
           {label}
         </div>
         {lines.map((l) => (
@@ -338,7 +338,7 @@ const OfficesStrip = () => {
       <div style={{ maxWidth: 1400, margin: '0 auto' }}>
         <div style={{
           display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28,
-          fontFamily: "'Manrope', sans-serif", fontSize: 8.5, letterSpacing: '0.3em',
+          fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.3em',
           textTransform: 'uppercase', color: 'rgba(255,255,255,0.22)', fontWeight: 700,
         }}>
           <div style={{ width: 20, height: 1, background: 'rgba(255,255,255,0.2)' }} />
@@ -357,10 +357,10 @@ const OfficesStrip = () => {
               <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 17, fontWeight: 600, color: o.isHQ ? '#fff' : 'rgba(255,255,255,0.7)', marginBottom: 4, lineHeight: 1.1 }}>
                 {o.name}
               </div>
-              <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 7.5, letterSpacing: '0.2em', textTransform: 'uppercase', color: o.isHQ ? '#FACC15' : o.accent === '#2E90FF' ? '#66B5FF' : 'rgba(255,255,255,0.28)', marginBottom: 2 }}>
+              <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: o.isHQ ? '#FACC15' : o.accent === '#2E90FF' ? '#66B5FF' : 'rgba(255,255,255,0.28)', marginBottom: 2 }}>
                 {o.role}
               </div>
-              <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 9, color: 'rgba(255,255,255,0.18)' }}>
+              <div style={{ fontFamily: "'Manrope', sans-serif", fontSize: 10, color: 'rgba(255,255,255,0.18)' }}>
                 {o.country}
               </div>
             </div>
@@ -492,7 +492,7 @@ const ContactPage = () => {
               .contact-office__title{grid-column:1/-1;display:flex;align-items:center;gap:12px;font:700 11px/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:#eaf4ff}
               .contact-office__index{font:700 10px/1 var(--font-mono);color:#60aaff;letter-spacing:0}
               .contact-office__title::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,rgba(82,161,255,.45),transparent)}
-              .contact-office__label{display:block;margin-bottom:7px;font:700 9px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#6fabee}
+              .contact-office__label{display:block;margin-bottom:7px;font:700 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#6fabee}
               .contact-office address,.contact-office__person{font:400 11.5px/1.5 var(--font-body);color:rgba(255,255,255,.66);font-style:normal}
               .contact-office__person+.contact-office__person{margin-top:11px}
               .contact-office__person strong{display:block;color:#fff;font-weight:700;margin-bottom:2px}
