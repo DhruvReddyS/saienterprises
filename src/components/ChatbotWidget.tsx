@@ -1,10 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Headphones, Layers3, Mic, RotateCcw, Send, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardList, Compass, Headphones, Layers3, Mic, RotateCcw, Send, Sparkles, Wand2, X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { type ChatbotSessionState, type ChatbotSuggestion } from '@/lib/chatbotEngine';
+import {
+  getMachineCardById,
+  type AdvisorStep,
+  type ChatbotReply,
+  type ChatbotSessionState,
+  type ChatbotSuggestion,
+  type CompareRow,
+  type MachineCard,
+} from '@/lib/chatbotEngine';
 import { getChatbotRAGReply } from '@/lib/chatbotRAG';
+import { buildEnquiryUrl, useEnquiryList } from '@/lib/agentSaiEnquiry';
 import SaiAvatar, { type SaiAvatarAnimation } from '@/components/SaiAvatar';
+import { AdvisorChoices, CompareCard, ContactActions, MachineCards, RichText } from '@/components/AgentSaiBlocks';
 import { AGENT_SAI_EVENT, type AgentMachine, type AgentSaiInteraction } from '@/lib/agentSaiEvents';
 import './ChatbotWidget.css';
 
@@ -19,7 +29,16 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 const speechWindow = window as Window & { SpeechRecognition?: SpeechRecognitionConstructor; webkitSpeechRecognition?: SpeechRecognitionConstructor };
 const SpeechRecognition = speechWindow.SpeechRecognition ?? speechWindow.webkitSpeechRecognition ?? null;
 
-type Msg = { id: string; role: 'bot' | 'user'; text: string; suggestions?: ChatbotSuggestion[] };
+type Msg = {
+  id: string;
+  role: 'bot' | 'user';
+  text: string;
+  suggestions?: ChatbotSuggestion[];
+  cards?: MachineCard[];
+  compare?: { left: MachineCard; right: MachineCard; rows: CompareRow[] };
+  advisorStep?: AdvisorStep;
+  contactActions?: boolean;
+};
 type Guide = { label: string; tip: string; action: string; route?: string; selector?: string };
 type Insight = {
   kind: 'machine' | 'category' | 'search';
@@ -46,32 +65,26 @@ const getGuide = (path: string, heading: string): Guide => {
 
 const starters = [
   'Which paper cutter is right for me?',
+  'Compare CTP vs CTCP',
   'Do you install and service machines?',
   'Where can I meet your team?',
 ];
 
-const quickAnswers: Record<string, { text: string; suggestions: ChatbotSuggestion[] }> = {
-  [starters[0]]: {
-    text: 'The right cutter depends on your sheet size, daily volume and level of automation. Sai carries HPM cutters and connected paper handling systems. Share those three details and I can help narrow the options.',
-    suggestions: [
-      { label: 'Browse paper cutters', categorySlug: 'post-press' },
-      { label: 'Ask Sai to recommend one', route: 'contact' },
-    ],
-  },
-  [starters[1]]: {
-    text: 'Yes. Sai helps with machine selection, installation, operator training and support after purchase. Tell us what you run and where your floor is located so the right team can advise you.',
-    suggestions: [
-      { label: 'See how Sai works', route: 'about' },
-      { label: 'Contact the service team', route: 'contact' },
-    ],
-  },
-  [starters[2]]: {
-    text: 'Sai is headquartered in Hyderabad, with a Delhi office and teams across Vijayawada, Pune and Kenya. The contact page has the office details and people to reach for your enquiry.',
-    suggestions: [
-      { label: 'View contact details', route: 'contact' },
-      { label: 'Explore Sai’s story', route: 'about' },
-    ],
-  },
+/* The conversation survives page changes and reloads within the tab. */
+const CHAT_KEY = 'agent-sai-chat-v2';
+const MAX_STORED = 40;
+const loadChat = (): { msgs: Msg[]; state: ChatbotSessionState } => {
+  try {
+    const parsed = JSON.parse(sessionStorage.getItem(CHAT_KEY) ?? 'null');
+    if (parsed && Array.isArray(parsed.msgs)) return { msgs: parsed.msgs.slice(-MAX_STORED), state: parsed.state ?? {} };
+  } catch { /* corrupt or blocked storage: start fresh */ }
+  return { msgs: [], state: {} };
+};
+
+const describeSetup = (state: ChatbotSessionState) => {
+  const advisor = state.advisor;
+  if (!advisor?.application) return undefined;
+  return [advisor.application, advisor.volume && `${advisor.volume} volume`, advisor.automation].filter(Boolean).join(', ');
 };
 
 const ChatbotWidget = () => {
@@ -86,12 +99,13 @@ const ChatbotWidget = () => {
   const insightTimer = useRef<number>();
   const dismissUntil = useRef(0);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const initial = useRef(loadChat()).current;
 
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<'guide' | 'chat'>('guide');
   const [input, setInput] = useState('');
-  const [msgs, setMsgs] = useState<Msg[]>([]);
-  const [state, setState] = useState<ChatbotSessionState>({});
+  const [msgs, setMsgs] = useState<Msg[]>(initial.msgs);
+  const [state, setState] = useState<ChatbotSessionState>(initial.state);
   const [responding, setResponding] = useState(false);
   const [listening, setListening] = useState(false);
   const [activeHeading, setActiveHeading] = useState('');
@@ -99,7 +113,9 @@ const ChatbotWidget = () => {
   const [hovering, setHovering] = useState(false);
   const [mood, setMood] = useState<SaiAvatarAnimation | null>(null);
   const [insight, setInsight] = useState<Insight | null>(null);
+  const [trayOpen, setTrayOpen] = useState(false);
   const [dockSide, setDockSide] = useState<'left' | 'right'>(location.pathname === '/brochure' ? 'left' : 'right');
+  const enquiry = useEnquiryList();
 
   const isBrochurePage = location.pathname === '/brochure';
   const guide = getGuide(location.pathname, activeHeading);
@@ -118,6 +134,10 @@ const ChatbotWidget = () => {
     window.clearTimeout(insightTimer.current);
   }, []);
   useEffect(() => { setDockSide(location.pathname === '/brochure' ? 'left' : 'right'); }, [location.pathname]);
+
+  useEffect(() => {
+    try { sessionStorage.setItem(CHAT_KEY, JSON.stringify({ msgs: msgs.slice(-MAX_STORED), state })); } catch { /* ignore */ }
+  }, [msgs, state]);
 
   useEffect(() => {
     let frame = 0;
@@ -167,6 +187,14 @@ const ChatbotWidget = () => {
     if (view === 'chat' && open) requestAnimationFrame(() => { if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; });
   }, [view, open, msgs, responding]);
 
+  /* Escape closes the panel, as people expect from any popover. */
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   const spotlight = useCallback((selector: string) => {
     const target = document.querySelector<HTMLElement>(selector);
     if (!target) return;
@@ -197,19 +225,40 @@ const ChatbotWidget = () => {
     }
   };
 
+  const pushBot = useCallback((reply: ChatbotReply, id = `b-${Date.now()}`) => {
+    setMsgs(previous => [...previous, {
+      id, role: 'bot', text: reply.text, suggestions: reply.suggestions, cards: reply.cards,
+      compare: reply.compare, advisorStep: reply.advisorStep, contactActions: reply.contactActions,
+    }]);
+  }, []);
+
+  const openCard = useCallback((card: MachineCard) => {
+    goTo(`/machinery?category=${encodeURIComponent(card.categorySlug)}&preview=${encodeURIComponent(card.id)}`);
+  }, [goTo]);
+
+  const toggleEnquiry = useCallback((card: MachineCard) => {
+    const adding = !enquiry.has(card.id);
+    enquiry.toggle(card);
+    if (adding) { cue('celebrate', 1400); setTrayOpen(false); }
+  }, [enquiry, cue]);
+
+  const sendEnquiry = useCallback(() => {
+    if (!enquiry.items.length) return;
+    cue('celebrate');
+    goTo(buildEnquiryUrl(enquiry.items, describeSetup(state)));
+  }, [enquiry.items, state, goTo, cue]);
+
   const openMachineChat = useCallback((machine: AgentMachine) => {
     setInsight(null); setHintVisible(false); setView('chat'); setOpen(true);
-    setState(previous => ({ ...previous, lastMachineId: machine.id, lastCategorySlug: machine.categorySlug, lastIntent: 'machine' }));
-    setMsgs(previous => [...previous, {
-      id: `machine-${Date.now()}`, role: 'bot',
-      text: `You're looking at ${machine.name}. ${machine.description} To check whether it fits your floor, what do you produce, what size do you run, and roughly how much per day?`,
-      suggestions: [
-        { label: 'View this machine', categorySlug: machine.categorySlug, productId: machine.id },
-        { label: 'Ask Sai for a recommendation', route: 'contact', contactMachine: machine.name, contactCategory: machine.categoryName },
-      ],
-    }]);
+    setState(previous => ({ ...previous, lastMachineId: machine.id, lastCategorySlug: machine.categorySlug, lastIntent: 'machine', advisorActive: false }));
+    const card = getMachineCardById(machine.id);
+    pushBot({
+      text: `Let’s check whether **${machine.name}** fits your floor. What do you produce, what size do you run, and roughly how much per day?`,
+      cards: card ? [card] : undefined,
+      suggestions: [{ label: 'What else do I need with it?' }, { label: 'Show similar machines' }, { label: 'Find my machine' }],
+    }, `machine-${Date.now()}`);
     cue('curious', 2200);
-  }, [cue]);
+  }, [cue, pushBot]);
 
   useEffect(() => {
     if (location.pathname !== '/machinery') { setInsight(null); return; }
@@ -234,8 +283,8 @@ const ChatbotWidget = () => {
         interactionTimer.current = window.setTimeout(() => show({
           kind: 'category', category: detail.category, categorySlug: detail.categorySlug,
           title: `Exploring ${detail.category}?`,
-          body: `${detail.count} machines in this range. Tell me what you produce and I'll help narrow the list.`,
-          action: 'Help me shortlist',
+          body: `${detail.count} machines in this range. Answer 3 quick questions and I'll shortlist the right ones.`,
+          action: 'Shortlist for me',
         }), 450);
       } else if (detail.type === 'search-empty') {
         interactionTimer.current = window.setTimeout(() => show({
@@ -249,45 +298,61 @@ const ChatbotWidget = () => {
     return () => { window.removeEventListener(AGENT_SAI_EVENT, onInteraction); window.clearTimeout(interactionTimer.current); };
   }, [location.pathname, open, cue, openMachineChat]);
 
-  const actOnInsight = () => {
-    if (!insight) return;
-    if (insight.kind === 'machine' && insight.machine) { openMachineChat(insight.machine); return; }
-    setInsight(null); setHintVisible(false); setView('chat'); setOpen(true); cue('curious');
-    if (insight.kind === 'category') {
-      setState(previous => ({ ...previous, lastCategorySlug: insight.categorySlug, lastIntent: 'category' }));
-      setMsgs(previous => [...previous, { id: `category-${Date.now()}`, role: 'bot', text: `Let's narrow ${insight.category}. What do you make, what output do you need, and which step is slowing you down?`, suggestions: [{ label: `Browse ${insight.category}`, categorySlug: insight.categorySlug }, { label: 'Talk to the Sai team', route: 'contact' }] }]);
-    } else {
-      setMsgs(previous => [...previous, { id: `search-${Date.now()}`, role: 'bot', text: 'Tell me what material you handle and what the machine needs to do. A product name is optional; the workflow is enough to start.', suggestions: [{ label: 'Browse all machinery', route: 'machinery' }, { label: 'Ask the Sai team', route: 'contact' }] }]);
-    }
-  };
-
   const send = useCallback(async (raw: string) => {
-    const text = raw.trim();
+    const text = raw.trim().slice(0, 500);
     if (!text || responding) return;
-    setView('chat'); setInput('');
+    setView('chat'); setInput(''); setTrayOpen(false);
     setMsgs(previous => [...previous, { id: `u-${Date.now()}`, role: 'user', text }]);
     setResponding(true);
     try {
-      const reply = quickAnswers[text] ?? await getChatbotRAGReply(text, state);
-      setMsgs(previous => [...previous, { id: `b-${Date.now()}`, role: 'bot', text: reply.text, suggestions: reply.suggestions }]);
-      setState('state' in reply && reply.state ? reply.state : state);
-      cue('happy', 2000);
+      /* A short beat reads as Sai thinking rather than a canned instant reply. */
+      const [reply] = await Promise.all([getChatbotRAGReply(text, state), new Promise(resolve => window.setTimeout(resolve, 380))]);
+      pushBot(reply);
+      setState(reply.state ?? state);
+      cue(reply.cards?.length || reply.compare ? 'excited' : 'happy', 1800);
     } catch {
-      setMsgs(previous => [...previous, { id: `e-${Date.now()}`, role: 'bot', text: 'I lost that thread. Try again, or I can connect you directly with Sai.' }]);
+      pushBot({ text: 'I lost that thread. Try again, or reach the Sai team directly.', contactActions: true }, `e-${Date.now()}`);
       cue('confused', 1800);
     } finally { setResponding(false); }
-  }, [responding, state, cue]);
+  }, [responding, state, cue, pushBot]);
+
+  const startAdvisor = useCallback(() => {
+    setInsight(null); setHintVisible(false); setOpen(true);
+    send('Find my machine');
+  }, [send]);
+
+  const actOnInsight = () => {
+    if (!insight) return;
+    if (insight.kind === 'machine' && insight.machine) { openMachineChat(insight.machine); return; }
+    if (insight.kind === 'category') { startAdvisor(); return; }
+    setInsight(null); setHintVisible(false); setView('chat'); setOpen(true); cue('curious');
+    pushBot({ text: 'Tell me what material you handle and what the machine needs to do. A product name is optional; the job is enough to start.', suggestions: [{ label: 'Find my machine' }, { label: 'Browse all machinery', route: 'machinery' }] }, `search-${Date.now()}`);
+  };
 
   const handleSuggestion = useCallback((suggestion: ChatbotSuggestion) => {
+    if (suggestion.addToEnquiry?.length) {
+      const fresh = suggestion.addToEnquiry.filter(card => !enquiry.has(card.id));
+      fresh.forEach(card => enquiry.toggle(card));
+      cue('celebrate', 1600);
+      setMsgs(previous => [...previous, { id: `u-${Date.now()}`, role: 'user', text: suggestion.label }]);
+      pushBot({
+        text: fresh.length
+          ? `Added ${fresh.length} machine${fresh.length > 1 ? 's' : ''} to your enquiry. Review it below, then send it to the Sai team in one tap.`
+          : 'Those are already in your enquiry. Send it whenever you’re ready.',
+        suggestions: [{ label: 'Talk to the Sai team' }],
+      });
+      setTrayOpen(true);
+      return;
+    }
     if (suggestion.contactMachine && suggestion.route === 'contact') {
       goTo(`/contact?${new URLSearchParams({ category: suggestion.contactCategory ?? '', machine: suggestion.contactMachine, message: suggestion.contactMessage ?? '' })}`); return;
     }
-    if (suggestion.productId && suggestion.categorySlug) { goTo(`/machinery/${suggestion.categorySlug}?preview=${suggestion.productId}`); return; }
-    if (suggestion.categorySlug) { goTo(`/machinery/${suggestion.categorySlug}`); return; }
+    if (suggestion.productId && suggestion.categorySlug) { goTo(`/machinery?category=${suggestion.categorySlug}&preview=${suggestion.productId}`); return; }
+    if (suggestion.categorySlug && !suggestion.label.toLowerCase().startsWith('show')) { goTo(`/machinery?category=${suggestion.categorySlug}`); return; }
     const routes: Record<string, string> = { contact: '/contact', machinery: '/machinery', partners: '/hpm', hpm: '/hpm', about: '/about', brochure: '/brochure' };
     if (suggestion.route && routes[suggestion.route]) { goTo(routes[suggestion.route]); return; }
     send(suggestion.label);
-  }, [goTo, send]);
+  }, [goTo, send, enquiry, cue, pushBot]);
 
   const toggleVoice = useCallback(() => {
     if (!SpeechRecognition) return;
@@ -300,12 +365,35 @@ const ChatbotWidget = () => {
     rec.onresult = event => {
       const transcript = Array.from(event.results).map(result => result[0].transcript).join('');
       setInput(transcript);
-      if (event.results[event.results.length - 1].isFinal) rec.stop();
+      if (event.results[event.results.length - 1].isFinal) { rec.stop(); send(transcript); }
     };
     recognitionRef.current = rec; rec.start();
-  }, [listening]);
+  }, [listening, send]);
 
+  const resetChat = () => { setMsgs([]); setState({}); setView('guide'); setTrayOpen(false); };
   const lastBotId = [...msgs].reverse().find(message => message.role === 'bot')?.id;
+  const enquiryCount = enquiry.items.length;
+
+  const enquiryTray = enquiryCount > 0 && (
+    <div className={`sai-tray ${trayOpen ? 'is-open' : ''}`}>
+      <button type="button" className="sai-tray-toggle" onClick={() => setTrayOpen(value => !value)} aria-expanded={trayOpen}>
+        <ClipboardList size={15} />
+        <span><strong>{enquiryCount} machine{enquiryCount > 1 ? 's' : ''}</strong> in your enquiry</span>
+        <small>{trayOpen ? 'Hide' : 'Review'}</small>
+      </button>
+      {trayOpen && (
+        <ul className="sai-tray-list">
+          {enquiry.items.map(item => (
+            <li key={item.id}>
+              <button type="button" className="sai-tray-name" onClick={() => openCard(item)}>{item.name}</button>
+              <button type="button" className="sai-tray-remove" onClick={() => enquiry.remove(item.id)} aria-label={`Remove ${item.name}`}><X size={12} /></button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <button type="button" className="sai-tray-send" onClick={sendEnquiry}>Send enquiry to Sai <ArrowRight size={14} /></button>
+    </div>
+  );
 
   return (
     <motion.div
@@ -353,6 +441,7 @@ const ChatbotWidget = () => {
         {open && (
           <motion.section
             className={`sai-agent-panel sai-agent-panel--${dockSide}`}
+            role="dialog"
             aria-label="Agent Sai"
             initial={{ opacity: 0, y: 14, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: .98 }}
             transition={{ duration: .25, ease: [.22, 1, .36, 1] }}
@@ -360,18 +449,33 @@ const ChatbotWidget = () => {
             <header className="sai-agent-header">
               {view === 'chat' && <button className="sai-agent-icon-button" type="button" onClick={() => setView('guide')} aria-label="Back to guide"><ArrowLeft size={17} /></button>}
               <span className="sai-agent-mini-avatar"><SaiAvatar animation={animation} size={32} /></span>
-              <span className="sai-agent-header-title"><strong>Agent Sai</strong><small>Here to help you find your way</small></span>
-              {view === 'chat' && <button className="sai-agent-icon-button" type="button" onClick={() => { setMsgs([]); setState({}); setView('guide'); }} aria-label="Start over"><RotateCcw size={15} /></button>}
+              <span className="sai-agent-header-title"><strong>Agent Sai</strong><small>{responding ? 'Thinking…' : 'Machinery advisor'}</small></span>
+              {enquiryCount > 0 && (
+                <button className="sai-agent-enquiry-badge" type="button" onClick={() => { setView('chat'); setTrayOpen(true); }} aria-label={`Your enquiry: ${enquiryCount} machines`}>
+                  <ClipboardList size={14} /><span>{enquiryCount}</span>
+                </button>
+              )}
+              {view === 'chat' && <button className="sai-agent-icon-button" type="button" onClick={resetChat} aria-label="Start over"><RotateCcw size={15} /></button>}
               <button className="sai-agent-icon-button" type="button" onClick={() => setOpen(false)} aria-label="Close Agent Sai"><X size={17} /></button>
             </header>
 
             {view === 'guide' ? (
               <div className="sai-agent-guide">
                 <div className="sai-agent-intro">
-                  <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> YOUR SITE GUIDE</div>
-                  <h2>Where can I take you?</h2>
-                  <p>Find machinery, learn how Sai works, or reach the right person.</p>
+                  <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> YOUR MACHINERY ADVISOR</div>
+                  <h2>What are you producing?</h2>
+                  <p>I’ll shortlist machines, compare them and build your enquiry.</p>
                 </div>
+                <button className="sai-agent-wizard" type="button" onClick={startAdvisor}>
+                  <span className="sai-agent-wizard-icon"><Wand2 size={18} /></span>
+                  <span><strong>Find my machine</strong><em>3 quick questions → a ranked shortlist</em></span>
+                  <ArrowRight size={16} />
+                </button>
+                {msgs.length > 0 && (
+                  <button className="sai-agent-resume" type="button" onClick={() => setView('chat')}>
+                    <span>Continue our conversation</span><ArrowRight size={13} />
+                  </button>
+                )}
                 <button className="sai-agent-context" type="button" onClick={insight ? actOnInsight : runGuide}>
                   <span className="sai-agent-context-icon"><Sparkles size={16} strokeWidth={1.8} /></span>
                   <span><small>{insight ? 'YOUR CURRENT FOCUS' : 'ON THIS PAGE'}</small><strong>{insight?.title ?? guide.label}</strong><em>{insight?.body ?? guide.tip}</em></span>
@@ -387,32 +491,41 @@ const ChatbotWidget = () => {
                 <div className="sai-agent-questions">
                   {starters.map(question => <button type="button" key={question} onClick={() => send(question)}><span>{question}</span><ArrowRight size={14} /></button>)}
                 </div>
+                {enquiryTray && <div className="sai-agent-guide-tray">{enquiryTray}</div>}
                 <div className="sai-agent-compose sai-agent-compose--guide">
-                  <textarea ref={inputRef} rows={1} value={input} onChange={event => setInput(event.target.value.slice(0, 1000))} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder="Ask Sai anything…" aria-label="Ask Agent Sai" />
+                  <textarea ref={inputRef} rows={1} value={input} maxLength={500} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder="Ask about a machine, a job or a size…" aria-label="Ask Agent Sai" />
                   <button type="button" onClick={() => send(input)} disabled={!input.trim() || responding} aria-label="Send message"><ArrowUpRight size={17} /></button>
                 </div>
               </div>
             ) : (
               <>
-                <div className="sai-agent-chat" ref={scrollRef}>
-                  <p className="sai-agent-chat-note">Ask about machines, support or your next step.</p>
-                  {msgs.map(message => (
-                    <div className={`sai-agent-message sai-agent-message--${message.role}`} key={message.id}>
-                      <div className="sai-agent-message-text">{message.text}</div>
-                      {message.role === 'bot' && message.id === lastBotId && message.suggestions?.length ? (
-                        <div className="sai-agent-suggestions">{message.suggestions.map(suggestion => <button type="button" key={suggestion.label} onClick={() => handleSuggestion(suggestion)}>{suggestion.label}<ArrowUpRight size={12} /></button>)}</div>
-                      ) : null}
-                    </div>
-                  ))}
-                  {responding && <div className="sai-agent-message sai-agent-message--bot"><div className="sai-agent-typing"><i /><i /><i /></div></div>}
+                <div className="sai-agent-chat" ref={scrollRef} aria-live="polite">
+                  <p className="sai-agent-chat-note">Tap <strong>+ Enquiry</strong> on any machine to build your quote request.</p>
+                  {msgs.map(message => {
+                    const isLatest = message.role === 'bot' && message.id === lastBotId;
+                    return (
+                      <div className={`sai-agent-message sai-agent-message--${message.role}`} key={message.id}>
+                        {message.text && <div className="sai-agent-message-text"><RichText text={message.text} /></div>}
+                        {message.cards?.length ? <MachineCards cards={message.cards} has={enquiry.has} onOpen={openCard} onToggle={toggleEnquiry} /> : null}
+                        {message.compare && <CompareCard {...message.compare} has={enquiry.has} onOpen={openCard} onToggle={toggleEnquiry} />}
+                        {message.contactActions && <ContactActions context={enquiry.items.map(item => item.name).join(', ') || undefined} />}
+                        {isLatest && message.advisorStep && <AdvisorChoices step={message.advisorStep} onPick={send} />}
+                        {isLatest && message.suggestions?.length ? (
+                          <div className="sai-agent-suggestions">{message.suggestions.map(suggestion => <button type="button" key={suggestion.label} onClick={() => handleSuggestion(suggestion)}>{suggestion.label}<ArrowUpRight size={12} /></button>)}</div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                  {responding && <div className="sai-agent-message sai-agent-message--bot"><div className="sai-agent-typing" aria-label="Agent Sai is typing"><i /><i /><i /></div></div>}
                 </div>
                 <div className="sai-agent-chat-footer">
+                  {enquiryTray}
                   <div className="sai-agent-compose">
-                    <textarea ref={inputRef} rows={1} value={input} onChange={event => setInput(event.target.value.slice(0, 1000))} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder="Ask a follow-up…" aria-label="Message Agent Sai" />
+                    <textarea ref={inputRef} rows={1} value={input} maxLength={500} onChange={event => setInput(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); send(input); } }} placeholder={listening ? 'Listening…' : 'Ask a follow-up…'} aria-label="Message Agent Sai" />
                     {SpeechRecognition && <button type="button" onClick={toggleVoice} className={listening ? 'is-listening' : ''} aria-label={listening ? 'Stop voice input' : 'Start voice input'}><Mic size={17} /></button>}
                     <button type="button" onClick={() => send(input)} disabled={!input.trim() || responding} aria-label="Send message"><Send size={16} /></button>
                   </div>
-                  <button type="button" className="sai-agent-contact-link" onClick={connect}>Prefer a person? Contact Sai <ArrowRight size={13} /></button>
+                  {!enquiryCount && <button type="button" className="sai-agent-contact-link" onClick={connect}>Prefer a person? Contact Sai <ArrowRight size={13} /></button>}
                 </div>
               </>
             )}
@@ -423,12 +536,13 @@ const ChatbotWidget = () => {
       <motion.button
         className="sai-agent-trigger" type="button"
         aria-label={open ? 'Close Agent Sai' : 'Open Agent Sai'} aria-expanded={open}
-        onClick={() => { if (!isDraggingRef.current) { setOpen(previous => !previous); setHintVisible(false); setView('guide'); } }}
+        onClick={() => { if (!isDraggingRef.current) { setOpen(previous => !previous); setHintVisible(false); setView(msgs.length ? 'chat' : 'guide'); } }}
         onMouseEnter={() => setHovering(true)} onMouseLeave={() => setHovering(false)}
         whileHover={{ scale: 1.045 }} whileTap={{ scale: .96 }}
       >
         <SaiAvatar animation={animation} size={48} />
       </motion.button>
+      {enquiryCount > 0 && !open && <span className="sai-agent-trigger-badge" aria-hidden="true">{enquiryCount}</span>}
     </motion.div>
   );
 };

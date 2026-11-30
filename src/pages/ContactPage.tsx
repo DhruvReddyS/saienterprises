@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { clearEnquiryList } from '@/lib/agentSaiEnquiry';
 import { setPageMeta } from '@/lib/seo';
 import { motion, AnimatePresence } from 'framer-motion';
 import Header from '@/components/Header';
@@ -398,11 +399,13 @@ const ContactPage = () => {
       website: '',
     };
   });
-  const [categoryIds, setCategoryIds] = useState<string[]>(() => {
-    const id = normaliseCat(params.get('category') ?? '');
-    return INQUIRY_CATS.some((category) => category.id === id) ? [id] : [];
-  });
-  const [machineNames, setMachineNames] = useState<string[]>(() => params.get('machine') ? [params.get('machine')!] : []);
+  /* Agent Sai's enquiry list can hand over several machines and categories. */
+  const [categoryIds, setCategoryIds] = useState<string[]>(() => [...new Set(
+    params.getAll('category').map(normaliseCat).filter((id) => INQUIRY_CATS.some((category) => category.id === id)),
+  )]);
+  const [machineNames, setMachineNames] = useState<string[]>(() => [...new Set(
+    params.getAll('machine').map((name) => name.trim().slice(0, 120)).filter(Boolean),
+  )].slice(0, 12));
   const availableMachines = [...new Set(INQUIRY_CATS.filter((category) => !categoryIds.length || categoryIds.includes(category.id)).flatMap((category) => category.machines))]
     .map((machine) => ({ value: machine, label: machine }));
 
@@ -443,6 +446,7 @@ const ContactPage = () => {
       await submitContactInquiry(validated.data, { startedAt: formStartedAt.current, signal: controller.signal });
 
       setSubmitted(true);
+      clearEnquiryList();
       setForm({ name: '', email: '', company: '', phone: '', message: '', website: '' });
       setCategoryIds([]);
       setMachineNames([]);

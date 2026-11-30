@@ -109,7 +109,7 @@ export const getMachineFaqAnswer = (query: string) => {
   if (includesAny(text, ['delivery', 'lead time', 'shipping', 'dispatch'])) {
     return 'Delivery time depends on stock, configuration, manufacturer, and destination. New, configured, and pre-owned machines can have different lead times, so the sales team confirms this with the quotation.';
   }
-  if (includesAny(text, ['power', 'electricity', 'electrical', 'space required', 'floor space'])) {
+  if (includesAny(text, ['power supply', 'power requirement', 'power load', 'electricity', 'electrical', 'space required', 'floor space', 'footprint'])) {
     return 'Power load, phase, compressed-air needs, machine footprint, and access clearance vary by model. Ask about a specific machine and Sai Enterprises will provide the exact site-readiness requirements.';
   }
   if (includesAny(text, ['new or used', 'new vs used', 'pre owned', 'pre-owned', 'second hand'])) {
