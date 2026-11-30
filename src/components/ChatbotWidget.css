@@ -1,4 +1,22 @@
+/* ─────────────────────────────────────────────────────────────────────
+   Agent Sai, set like the paperwork of a print shop: warm sheet stock,
+   ink-black type, the logo's four process inks as the only colour, and
+   the enquiry as a numbered job ticket. No glass, no gradients.
+   ───────────────────────────────────────────────────────────────────── */
+
 .sai-agent-anchor {
+  --paper: #F4F1EA;
+  --sheet: #FFFFFF;
+  --ink: #14171D;
+  --ink-2: #4A5160;
+  --ink-3: #868C96;
+  --rule: #DCD6C8;
+  --rule-soft: #ECE7DC;
+  --cyan: #00AEEF;
+  --magenta: #EC008C;
+  --yellow: #FFE600;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   position: fixed;
   right: 20px;
   bottom: 22px;
@@ -6,407 +24,362 @@
   touch-action: none;
 }
 .sai-agent-anchor--left { right: auto; left: 20px; }
+
+/* ── Trigger ─────────────────────────────────────────────────────────── */
 .sai-agent-trigger {
   position: relative;
-  width: 58px;
-  height: 58px;
-  display: grid;
-  place-items: center;
+  width: 58px; height: 58px;
+  display: grid; place-items: center;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.52);
+  border: 1px solid rgba(255,255,255,.5);
   border-radius: 50%;
-  background: #080d16;
-  box-shadow: 0 8px 30px rgba(0,0,0,.28), 0 0 0 5px rgba(255,255,255,.1);
+  background: #0A0D13;
+  box-shadow: 0 8px 26px rgba(0,0,0,.32), 0 0 0 4px rgba(255,255,255,.08);
   cursor: grab;
 }
 .sai-agent-trigger:active { cursor: grabbing; }
-.sai-agent-trigger::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(99,166,255,.28);
-  pointer-events: none;
-}
-.sai-agent-trigger:focus-visible,
-.sai-agent-panel button:focus-visible,
-.sai-agent-nudge:focus-visible,
-.sai-agent-insight button:focus-visible {
-  outline: 2px solid #2879e6;
-  outline-offset: 3px;
-}
-.sai-agent-nudge {
-  position: absolute;
-  bottom: 7px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-  border: 1px solid rgba(255,255,255,.7);
-  border-radius: 100px;
-  padding: 10px 12px;
-  background: rgba(252,253,255,.96);
-  box-shadow: 0 9px 24px rgba(0,0,0,.22);
-  color: #17253a;
-  font-size: 11px;
-  font-weight: 650;
-  cursor: pointer;
-  backdrop-filter: blur(16px);
-}
-.sai-agent-nudge svg:first-child { color: #2778e2; }
-.sai-agent-nudge svg:last-child { color: #718299; }
-.sai-agent-nudge--right { right: 68px; }
-.sai-agent-nudge--left { left: 68px; }
-.sai-agent-insight {
-  position: absolute;
-  bottom: 81px;
-  width: 318px;
-  max-width: calc(100vw - 26px);
-  padding: 19px 20px 17px;
-  border: 1px solid rgba(139,171,207,.36);
-  border-radius: 19px;
-  background: rgba(14,21,33,.97);
-  color: #f7f9fc;
-  box-shadow: 0 22px 55px rgba(0,0,0,.32);
-  backdrop-filter: blur(20px);
-  touch-action: auto;
-}
-.sai-agent-insight--right { right: 0; transform-origin: bottom right; }
-.sai-agent-insight--left { left: 0; transform-origin: bottom left; }
-.sai-agent-insight::after { content: ''; position: absolute; bottom: -23px; width: 1px; height: 22px; background: rgba(139,171,207,.5); }
-.sai-agent-insight--right::after { right: 28px; }
-.sai-agent-insight--left::after { left: 28px; }
-.sai-agent-insight-label { display: flex; align-items: center; gap: 6px; color: #87bafa; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
-.sai-agent-insight > strong { display: block; max-width: 260px; margin-top: 10px; color: #fff; font-size: 18px; font-weight: 650; line-height: 1.2; letter-spacing: -.035em; }
-.sai-agent-insight > p { max-width: 270px; margin: 7px 0 12px; color: #a9b7c9; font-size: 11px; line-height: 1.45; }
-.sai-agent-insight-close { position: absolute; top: 11px; right: 11px; display: grid; place-items: center; width: 23px; height: 23px; border: 0; border-radius: 7px; background: transparent; color: #8191a6; cursor: pointer; }
-.sai-agent-insight-close:hover { background: rgba(255,255,255,.08); color: #fff; }
-.sai-agent-insight-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
-.sai-agent-insight-actions button { display: flex; align-items: center; gap: 4px; border: 0; border-bottom: 1px solid transparent; padding: 0 0 3px; background: transparent; color: #86baff; font-size: 11px; font-weight: 700; cursor: pointer; }
-.sai-agent-insight-actions button:first-child { border-color: #4f9efa; }
-.sai-agent-insight-actions button:last-child:not(:first-child) { color: #b2c1d2; }
-.sai-agent-insight-actions button:hover { color: #fff; }
-.sai-agent-panel {
-  position: absolute;
-  bottom: 73px;
-  width: 358px;
-  max-width: calc(100vw - 26px);
-  max-height: min(646px, calc(100dvh - 112px));
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 24px;
-  background: rgba(250,252,255,.97);
-  color: #172337;
-  box-shadow: 0 24px 70px rgba(0,0,0,.28), 0 5px 18px rgba(1,19,45,.1);
-  backdrop-filter: blur(26px) saturate(140%);
-  touch-action: auto;
-}
-.sai-agent-panel--right { right: 0; transform-origin: bottom right; }
-.sai-agent-panel--left { left: 0; transform-origin: bottom left; }
-.sai-agent-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 14px;
-  border-bottom: 1px solid #e8edf3;
-  background: rgba(255,255,255,.8);
-}
-.sai-agent-mini-avatar {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #090e17;
-}
-.sai-agent-header-title { flex: 1; min-width: 0; display: grid; gap: 1px; }
-.sai-agent-header-title strong { color: #172337; font-size: 13px; font-weight: 750; letter-spacing: -.015em; }
-.sai-agent-header-title small { color: #8591a0; font-size: 10px; }
-.sai-agent-icon-button {
-  flex: 0 0 29px;
-  width: 29px;
-  height: 29px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 9px;
-  color: #788596;
-  background: transparent;
-  cursor: pointer;
-  transition: color .18s, background .18s;
-}
-.sai-agent-icon-button:hover { background: #edf2f7; color: #1c2c42; }
-.sai-agent-guide { padding: 17px; overflow-y: auto; scrollbar-width: thin; }
-.sai-agent-intro { padding: 0 2px 16px; }
-.sai-agent-eyebrow { display: flex; align-items: center; gap: 7px; color: #6c7f95; font-size: 9px; letter-spacing: .13em; font-weight: 800; }
-.sai-agent-status { width: 6px; height: 6px; border-radius: 50%; background: #28b678; }
-.sai-agent-intro h2 { margin: 10px 0 4px; color: #14243b; font-size: 26px; letter-spacing: -.055em; line-height: 1.1; font-weight: 700; }
-.sai-agent-intro p { margin: 0; color: #6e7c8e; font-size: 11.5px; line-height: 1.5; }
-.sai-agent-context {
-  width: 100%;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 11px;
-  text-align: left;
-  border: 1px solid #dbe9fa;
-  border-radius: 15px;
-  background: linear-gradient(110deg,#eaf4ff,#f6faff);
-  color: #1d3b60;
-  cursor: pointer;
-  transition: border-color .18s, transform .18s, box-shadow .18s;
-}
-.sai-agent-context:hover { border-color: #9bc7f8; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(39,120,226,.08); }
-.sai-agent-context-icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 11px; background: #dcecff; color: #287be4; }
-.sai-agent-context > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 1px; }
-.sai-agent-context small { color: #6b94bd; font-size: 8px; letter-spacing: .12em; font-weight: 800; }
-.sai-agent-context strong { font-size: 12px; color: #183754; font-weight: 750; }
-.sai-agent-context em { font-size: 10px; color: #657e98; font-style: normal; line-height: 1.3; }
-.sai-agent-context > svg { color: #6a96c0; }
-.sai-agent-section-label { margin: 18px 2px 7px; color: #8c98a7; font-size: 9px; letter-spacing: .13em; font-weight: 800; }
-.sai-agent-paths { overflow: hidden; border: 1px solid #e8edf3; border-radius: 14px; background: #fff; }
-.sai-agent-paths button, .sai-agent-questions button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 0;
-  text-align: left;
-  background: transparent;
-  cursor: pointer;
-  transition: background .16s, color .16s;
-}
-.sai-agent-paths button { padding: 10px 12px; color: #26354a; font-size: 11.5px; font-weight: 650; }
-.sai-agent-paths button + button { border-top: 1px solid #eef1f5; }
-.sai-agent-paths button > svg:first-child { color: #387dd0; }
-.sai-agent-paths button > span, .sai-agent-questions button > span { flex: 1; }
-.sai-agent-paths button > svg:last-child, .sai-agent-questions button > svg { color: #9aa7b6; }
-.sai-agent-paths button:hover, .sai-agent-questions button:hover { background: #f4f8fc; color: #1765c0; }
-.sai-agent-questions { display: grid; }
-.sai-agent-questions button { padding: 7px 3px; color: #4e6075; font-size: 11px; line-height: 1.25; }
-.sai-agent-questions button + button { border-top: 1px solid #eef1f5; }
-.sai-agent-compose { display: flex; align-items: center; gap: 5px; padding: 4px 5px 4px 12px; border: 1px solid #dce4ed; border-radius: 13px; background: #fff; transition: border-color .18s, box-shadow .18s; }
-.sai-agent-compose:focus-within { border-color: #91bdf2; box-shadow: 0 0 0 3px rgba(49,132,229,.1); }
-.sai-agent-compose--guide { margin-top: 13px; }
-.sai-agent-compose textarea { flex: 1; min-width: 0; min-height: 24px; max-height: 86px; padding: 5px 0; resize: none; border: 0; outline: 0; background: transparent; color: #20314a; font-size: 11.5px; line-height: 1.4; scrollbar-width: none; }
-.sai-agent-compose textarea::placeholder { color: #97a4b3; }
-.sai-agent-compose button { flex: 0 0 29px; width: 29px; height: 29px; display: grid; place-items: center; border: 0; border-radius: 9px; background: #2177dd; color: white; cursor: pointer; }
-.sai-agent-compose button:disabled { background: #ecf0f4; color: #a9b5c1; cursor: default; }
-.sai-agent-compose button.is-listening { background: #ed5b66; }
-.sai-agent-compose button:not(:disabled):hover { background: #1765c2; }
-.sai-agent-chat { flex: 1; min-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; padding: 15px; scrollbar-width: thin; }
-.sai-agent-chat-note { margin: 0 0 4px; color: #9aa6b4; font-size: 10px; text-align: center; }
-.sai-agent-message { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.sai-agent-message--user { align-items: flex-end; }
-.sai-agent-message-text { max-width: 88%; padding: 9px 11px; border-radius: 13px 13px 13px 4px; background: #eef3f8; color: #26364b; font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-.sai-agent-message--user .sai-agent-message-text { border-radius: 13px 13px 4px 13px; background: #2177dd; color: #fff; }
-.sai-agent-suggestions { display: flex; flex-wrap: wrap; gap: 5px; max-width: 92%; }
-.sai-agent-suggestions button { display: flex; align-items: center; gap: 4px; border: 1px solid #d4e4f6; border-radius: 9px; padding: 6px 8px; background: #f8fbff; color: #2569b5; font-size: 10px; cursor: pointer; }
-.sai-agent-suggestions button:hover { background: #eaf4ff; }
-.sai-agent-typing { display: flex; align-items: center; gap: 4px; padding: 13px; border-radius: 12px; background: #eef3f8; }
-.sai-agent-typing i { width: 5px; height: 5px; border-radius: 50%; background: #91a8c1; animation: sai-agent-dot 1.1s ease-in-out infinite; }
-.sai-agent-typing i:nth-child(2) { animation-delay: .13s; }
-.sai-agent-typing i:nth-child(3) { animation-delay: .26s; }
-@keyframes sai-agent-dot { 0%,70%,100% { opacity: .35; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-3px); } }
-.sai-agent-chat-footer { padding: 10px 12px 8px; border-top: 1px solid #e8edf3; background: rgba(255,255,255,.85); }
-.sai-agent-contact-link { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; border: 0; padding: 9px 0 1px; background: transparent; color: #687f98; font-size: 10px; cursor: pointer; }
-.sai-agent-contact-link:hover { color: #216cc7; }
-.agent-sai-spotlight { outline: 2px solid #55aaff !important; outline-offset: 9px; box-shadow: 0 0 36px rgba(46,144,255,.26); transition: outline-color .3s, box-shadow .3s; }
-@media (max-width: 639px) {
-  .sai-agent-anchor { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 15px; }
-  .sai-agent-anchor--left { right: auto; left: 15px; }
-  .sai-agent-panel { bottom: 69px; max-height: calc(100dvh - 157px); }
-  .sai-agent-guide { padding: 15px; }
-  .sai-agent-trigger { width: 54px; height: 54px; }
-  .sai-agent-nudge--right { right: 63px; }
-  .sai-agent-nudge--left { left: 63px; }
-  .sai-agent-insight { bottom: 73px; width: 298px; padding: 16px 17px 15px; }
-  .sai-agent-insight--right::after { right: 26px; }
-  .sai-agent-insight--left::after { left: 26px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sai-agent-typing i { animation: none; }
-  .sai-agent-panel, .sai-agent-nudge { transition: none; }
-}
-
-/* ── Agent Sai v2: interactive parts ─────────────────────────────────── */
-.sai-agent-panel { width: 384px; }
 .sai-agent-trigger-badge {
-  position: absolute; top: -4px; right: -4px; z-index: 2;
-  min-width: 20px; height: 20px; padding: 0 5px;
+  position: absolute; top: -3px; right: -3px; z-index: 2;
+  min-width: 21px; height: 21px; padding: 0 5px;
   display: grid; place-items: center;
-  border: 2px solid #080d16; border-radius: 10px;
-  background: #2177dd; color: #fff; font-size: 10px; font-weight: 800;
+  border: 2px solid #0A0D13; border-radius: 11px;
+  background: var(--magenta); color: #fff;
+  font: 700 10px/1 var(--mono);
   pointer-events: none;
 }
 .sai-agent-anchor--left .sai-agent-trigger-badge { right: auto; left: 40px; }
+
+.sai-agent-trigger:focus-visible,
+.sai-agent-panel button:focus-visible,
+.sai-agent-panel a:focus-visible,
+.sai-agent-nudge:focus-visible,
+.sai-agent-insight button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* ── Nudge and insight (outside the panel, over the dark site) ──────── */
+.sai-agent-nudge {
+  position: absolute; bottom: 9px;
+  display: flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+  border: 0; border-radius: 2px;
+  padding: 10px 13px;
+  background: var(--paper);
+  box-shadow: 0 10px 24px rgba(0,0,0,.3);
+  color: var(--ink);
+  font: 600 11.5px/1 var(--display);
+  letter-spacing: -.01em;
+  cursor: pointer;
+}
+.sai-agent-nudge-ink { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 10px 0 0 var(--magenta); margin-right: 10px; }
+.sai-agent-nudge svg { color: var(--ink-3); }
+.sai-agent-nudge--right { right: 68px; }
+.sai-agent-nudge--left { left: 68px; }
+
+.sai-agent-insight {
+  position: absolute; bottom: 80px;
+  width: 300px; max-width: calc(100vw - 26px);
+  padding: 16px 18px 15px;
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 22px 50px rgba(0,0,0,.4);
+  touch-action: auto;
+}
+.sai-agent-insight::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg, var(--cyan) 0 25%, var(--magenta) 25% 50%, var(--yellow) 50% 75%, var(--ink) 75%); }
+.sai-agent-insight--right { right: 0; transform-origin: bottom right; }
+.sai-agent-insight--left { left: 0; transform-origin: bottom left; }
+.sai-agent-insight-label { display: block; margin-top: 2px; color: var(--ink-3); font: 600 9.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.sai-agent-insight > strong { display: block; max-width: 250px; margin-top: 9px; color: var(--ink); font: 600 17px/1.2 var(--display); letter-spacing: -.03em; }
+.sai-agent-insight > p { max-width: 260px; margin: 6px 0 12px; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
+.sai-agent-insight-close { position: absolute; top: 12px; right: 10px; display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 2px; background: transparent; color: var(--ink-3); cursor: pointer; }
+.sai-agent-insight-close:hover { background: var(--rule-soft); color: var(--ink); }
+.sai-agent-insight-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.sai-agent-insight-actions button { display: flex; align-items: center; gap: 4px; border: 0; padding: 0; background: transparent; color: var(--ink); font: 600 12px/1.2 var(--display); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.sai-agent-insight-actions button:hover { text-decoration-thickness: 2px; }
+.sai-agent-insight-actions button:last-child:not(:first-child) { color: var(--ink-2); text-decoration: none; }
+
+/* ── Panel ──────────────────────────────────────────────────────────── */
+.sai-agent-panel {
+  position: absolute; bottom: 74px;
+  width: 388px; max-width: calc(100vw - 26px);
+  max-height: min(660px, calc(100dvh - 112px));
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 28px 70px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.25);
+  touch-action: auto;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+/* The four-ink control strip across the head of the sheet. */
+.sai-agent-panel::before { content: ''; flex: none; height: 5px; background: linear-gradient(90deg, var(--cyan) 0 25%, var(--magenta) 25% 50%, var(--yellow) 50% 75%, var(--ink) 75%); }
+.sai-agent-panel--right { right: 0; transform-origin: bottom right; }
+.sai-agent-panel--left { left: 0; transform-origin: bottom left; }
+
+.sai-agent-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px 11px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+.sai-agent-mini-avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; overflow: hidden; border-radius: 50%; background: #0A0D13; }
+.sai-agent-header-title { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sai-agent-header-title strong { overflow: hidden; color: var(--ink); font: 650 14px/1.1 var(--display); letter-spacing: -.02em; white-space: nowrap; text-overflow: ellipsis; }
+.sai-agent-header-title small { overflow: hidden; color: var(--ink-3); font: 500 9.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.sai-agent-icon-button {
+  flex: 0 0 30px; width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 2px;
+  color: var(--ink-2); background: transparent;
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.sai-agent-icon-button:hover { background: var(--rule-soft); color: var(--ink); }
 .sai-agent-enquiry-badge {
-  display: inline-flex; align-items: center; gap: 4px; height: 27px; padding: 0 8px;
-  border: 1px solid #cfe2f7; border-radius: 9px; background: #edf5ff; color: #1d68c1;
-  font-size: 11px; font-weight: 800; cursor: pointer;
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px;
+  border: 1px solid var(--ink); border-radius: 2px;
+  background: var(--sheet); color: var(--ink);
+  font: 700 11px/1 var(--mono); cursor: pointer;
 }
-.sai-agent-enquiry-badge:hover { background: #e0eeff; }
+.sai-agent-enquiry-badge:hover { background: var(--ink); color: var(--paper); }
 
-/* Rich text */
-.sai-rt-line { display: block; }
-.sai-rt-gap { display: block; height: 6px; }
-.sai-agent-message-text { white-space: normal; }
-.sai-agent-message-text strong { font-weight: 750; color: inherit; }
-.sai-agent-chat-note strong { color: #2569b5; font-weight: 700; }
+/* ── Guide view ─────────────────────────────────────────────────────── */
+.sai-agent-guide { padding: 18px 16px 14px; overflow-y: auto; scrollbar-width: thin; }
+.sai-agent-intro { padding: 0 2px 16px; }
+.sai-agent-eyebrow { display: flex; align-items: center; gap: 7px; color: var(--ink-3); font: 600 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.sai-agent-status { width: 6px; height: 6px; border-radius: 50%; background: #1E9E5A; box-shadow: 0 0 0 3px rgba(30,158,90,.15); }
+.sai-agent-intro h2 { margin: 11px 0 6px; color: var(--ink); font: 650 27px/1.05 var(--display); letter-spacing: -.045em; }
+.sai-agent-intro p { margin: 0; color: var(--ink-2); font-size: 12.5px; line-height: 1.5; }
 
-/* Wizard CTA on the guide */
 .sai-agent-wizard {
-  width: 100%; display: flex; align-items: center; gap: 11px; padding: 13px;
-  margin-bottom: 9px; text-align: left; border: 0; border-radius: 16px;
-  background: linear-gradient(120deg, #1a6fd6, #2f8cf0); color: #fff; cursor: pointer;
-  box-shadow: 0 10px 24px rgba(33,119,221,.28);
-  transition: transform .18s, box-shadow .18s;
+  width: 100%; display: flex; align-items: center; gap: 13px;
+  padding: 14px 14px 14px 15px; margin-bottom: 8px;
+  text-align: left; border: 0; border-radius: 2px;
+  background: var(--ink); color: var(--paper);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.sai-agent-wizard:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(33,119,221,.34); }
-.sai-agent-wizard-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; border-radius: 11px; background: rgba(255,255,255,.18); }
-.sai-agent-wizard > span:nth-child(2) { flex: 1; display: grid; gap: 2px; }
-.sai-agent-wizard strong { font-size: 13.5px; font-weight: 750; letter-spacing: -.01em; }
-.sai-agent-wizard em { font-style: normal; font-size: 10.5px; opacity: .85; }
+.sai-agent-wizard:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -10px rgba(20,23,29,.7); }
+.sai-agent-wizard-steps { display: flex; gap: 3px; }
+.sai-agent-wizard-steps i { display: grid; place-items: center; width: 19px; height: 19px; border-radius: 1px; font: 700 10px/1 var(--mono); font-style: normal; color: var(--ink); }
+.sai-agent-wizard-steps i:nth-child(1) { background: var(--cyan); }
+.sai-agent-wizard-steps i:nth-child(2) { background: var(--magenta); color: #fff; }
+.sai-agent-wizard-steps i:nth-child(3) { background: var(--yellow); }
+.sai-agent-wizard > span:nth-child(2) { flex: 1; display: grid; gap: 3px; }
+.sai-agent-wizard strong { font: 650 14.5px/1.1 var(--display); letter-spacing: -.02em; }
+.sai-agent-wizard em { font-style: normal; font-size: 11px; color: rgba(244,241,234,.62); }
 .sai-agent-resume {
   width: 100%; display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 9px; padding: 9px 12px; border: 1px dashed #c9d8ea; border-radius: 12px;
-  background: #fff; color: #2a5f9c; font-size: 11px; font-weight: 700; cursor: pointer;
+  margin-bottom: 8px; padding: 10px 12px;
+  border: 1px dashed var(--rule); border-radius: 2px;
+  background: transparent; color: var(--ink-2);
+  font: 600 11.5px/1 var(--display); cursor: pointer;
 }
-.sai-agent-resume:hover { background: #f4f8fc; }
+.sai-agent-resume:hover { border-color: var(--ink); color: var(--ink); }
+.sai-agent-context {
+  width: 100%; display: flex; gap: 11px; align-items: center;
+  padding: 11px 12px; text-align: left;
+  border: 1px solid var(--rule); border-radius: 2px;
+  background: var(--sheet); color: var(--ink);
+  cursor: pointer; transition: border-color .15s;
+}
+.sai-agent-context:hover { border-color: var(--ink); }
+.sai-agent-context-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 2px; background: var(--paper); color: var(--ink-2); }
+.sai-agent-context > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sai-agent-context small { color: var(--ink-3); font: 600 8.5px/1 var(--mono); letter-spacing: .12em; }
+.sai-agent-context strong { font: 600 13px/1.2 var(--display); color: var(--ink); }
+.sai-agent-context em { font-size: 11px; color: var(--ink-2); font-style: normal; line-height: 1.35; }
+.sai-agent-context > svg { color: var(--ink-3); }
+
+.sai-agent-section-label { margin: 18px 2px 7px; color: var(--ink-3); font: 600 9.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.sai-agent-paths { border-top: 1px solid var(--rule); }
+.sai-agent-paths button, .sai-agent-questions button {
+  width: 100%; display: flex; align-items: center; gap: 11px;
+  border: 0; text-align: left; background: transparent; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.sai-agent-paths button { padding: 10px 4px; border-bottom: 1px solid var(--rule); color: var(--ink); font: 600 12.5px/1.2 var(--display); }
+.sai-agent-paths button > svg:first-child { color: var(--ink-2); }
+.sai-agent-paths button > span, .sai-agent-questions button > span { flex: 1; }
+.sai-agent-paths button > svg:last-child, .sai-agent-questions button > svg { color: var(--ink-3); transition: transform .15s; }
+.sai-agent-paths button:hover, .sai-agent-questions button:hover { background: var(--sheet); }
+.sai-agent-paths button:hover > svg:last-child, .sai-agent-questions button:hover > svg { transform: translateX(2px); color: var(--ink); }
+.sai-agent-questions { display: grid; }
+.sai-agent-questions button { padding: 8px 4px; color: var(--ink-2); font-size: 12px; line-height: 1.3; }
+.sai-agent-questions button + button { border-top: 1px solid var(--rule-soft); }
 .sai-agent-guide-tray { margin-top: 14px; }
 
-/* Machine cards: one row that scrolls sideways */
+/* ── Composer ───────────────────────────────────────────────────────── */
+.sai-agent-compose {
+  display: flex; align-items: center; gap: 5px;
+  padding: 5px 5px 5px 12px;
+  border: 1px solid var(--rule); border-radius: 2px;
+  background: var(--sheet);
+  transition: border-color .15s;
+}
+.sai-agent-compose:focus-within { border-color: var(--ink); }
+.sai-agent-compose--guide { margin-top: 14px; }
+.sai-agent-compose textarea { flex: 1; min-width: 0; min-height: 24px; max-height: 86px; padding: 5px 0; resize: none; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12.5px; line-height: 1.4; scrollbar-width: none; }
+.sai-agent-compose textarea::placeholder { color: var(--ink-3); }
+.sai-agent-compose button { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 2px; background: var(--ink); color: var(--paper); cursor: pointer; }
+.sai-agent-compose button:disabled { background: var(--rule-soft); color: var(--ink-3); cursor: default; }
+.sai-agent-compose button.is-listening { background: var(--magenta); color: #fff; }
+.sai-agent-compose button:not(:disabled):hover { background: #000; }
+
+/* ── Conversation ───────────────────────────────────────────────────── */
+.sai-agent-chat { flex: 1; min-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 16px 15px; scrollbar-width: thin; }
+.sai-agent-chat-note { margin: 0 0 2px; color: var(--ink-3); font: 500 9.5px/1.4 var(--mono); letter-spacing: .04em; text-align: center; }
+.sai-agent-chat-note strong { color: var(--ink); }
+.sai-agent-message { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; animation: sai-msg-in .3s cubic-bezier(.22,1,.36,1) both; }
+@keyframes sai-msg-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+.sai-agent-message--user { align-items: flex-end; }
+/* Sai writes on the page; the visitor's words are set in ink tags. */
+.sai-agent-message-text { max-width: 94%; padding: 0 0 0 11px; border-left: 2px solid var(--ink); color: var(--ink); font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+.sai-agent-message--user .sai-agent-message-text { max-width: 82%; padding: 8px 11px; border: 0; border-radius: 2px; background: var(--ink); color: var(--paper); }
+.sai-agent-message-text strong { font-weight: 700; }
+.sai-rt-line { display: block; }
+.sai-rt-gap { display: block; height: 7px; }
+
+.sai-agent-suggestions { display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+.sai-agent-suggestions button { display: flex; align-items: center; gap: 5px; border: 1px solid var(--rule); border-radius: 2px; padding: 7px 9px; background: var(--sheet); color: var(--ink); font: 600 11px/1.2 var(--display); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.sai-agent-suggestions button svg { color: var(--ink-3); }
+.sai-agent-suggestions button:hover { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.sai-agent-suggestions button:hover svg { color: var(--paper); }
+
+.sai-agent-typing { display: flex; align-items: center; gap: 4px; padding: 8px 0 8px 11px; border-left: 2px solid var(--ink); }
+.sai-agent-typing i { width: 6px; height: 6px; border-radius: 50%; animation: sai-agent-dot 1.1s ease-in-out infinite; }
+.sai-agent-typing i:nth-child(1) { background: var(--cyan); }
+.sai-agent-typing i:nth-child(2) { background: var(--magenta); animation-delay: .13s; }
+.sai-agent-typing i:nth-child(3) { background: var(--yellow); animation-delay: .26s; }
+@keyframes sai-agent-dot { 0%,70%,100% { opacity: .4; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-3px); } }
+
+.sai-agent-chat-footer { padding: 10px 12px 9px; border-top: 1px solid var(--rule); background: var(--paper); }
+.sai-agent-contact-link { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; border: 0; padding: 9px 0 1px; background: transparent; color: var(--ink-2); font-size: 11px; cursor: pointer; }
+.sai-agent-contact-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Machine cards: catalogue clippings on white stock ──────────────── */
 .sai-cards {
-  display: flex; gap: 8px; width: calc(100% + 15px); margin-right: -15px; padding: 2px 15px 6px 0;
+  display: flex; gap: 9px;
+  width: calc(100% + 15px); margin-right: -15px; padding: 2px 15px 6px 0;
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; overscroll-behavior-x: contain;
 }
 .sai-cards > div { scroll-snap-align: start; }
-.sai-cards.is-single > div { flex: 0 1 230px; }
+.sai-cards.is-single > div { flex: 0 1 240px; }
 .sai-card {
-  width: 158px; height: 100%; display: flex; flex-direction: column; overflow: hidden;
-  border: 1px solid #e1e8f0; border-radius: 14px; background: #fff;
-  box-shadow: 0 2px 8px rgba(20,40,70,.05);
+  width: 162px; height: 100%; display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--rule); border-radius: 2px; background: var(--sheet);
 }
 .sai-cards.is-single .sai-card { width: 100%; }
-.sai-card-media {
-  position: relative; display: grid; place-items: center; height: 96px; padding: 6px;
-  border: 0; background: linear-gradient(180deg, #f3f6fa, #e9eef5); cursor: pointer;
-}
-.sai-card-media img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .25s; }
+.sai-card-media { position: relative; display: grid; place-items: center; height: 100px; padding: 8px; border: 0; border-bottom: 1px solid var(--rule-soft); background: var(--sheet); cursor: pointer; }
+.sai-card-media img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .3s cubic-bezier(.22,1,.36,1); }
 .sai-card-media:hover img { transform: scale(1.05); }
-.sai-card-fallback { color: #8b9aac; font-size: 10px; font-weight: 700; }
-.sai-card-tag {
-  position: absolute; top: 6px; left: 6px; padding: 3px 6px; border-radius: 6px;
-  background: rgba(23,35,55,.78); color: #fff; font-size: 8.5px; font-weight: 750; letter-spacing: .03em;
-}
-.sai-card-tag.is-primary { background: #2177dd; }
-.sai-card-body { flex: 1; display: grid; align-content: start; gap: 2px; padding: 8px 9px 6px; }
-.sai-card-body small { color: #6f87a2; font-size: 8.5px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-.sai-card-body strong {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  color: #172337; font-size: 11.5px; font-weight: 700; line-height: 1.25;
-}
-.sai-card-body em { color: #7d8b9c; font-size: 9.5px; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sai-card-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #eef1f5; }
-.sai-card-actions button {
-  display: flex; align-items: center; justify-content: center; gap: 3px; padding: 7px 0;
-  border: 0; background: transparent; color: #2569b5; font-size: 10px; font-weight: 750; cursor: pointer;
-}
-.sai-card-actions button + button { border-left: 1px solid #eef1f5; }
-.sai-card-actions button:hover { background: #f3f8fe; }
-.sai-card-actions button.is-added { background: #e9f8f0; color: #138a55; }
+.sai-card-fallback { color: var(--ink-3); font: 600 10px/1 var(--mono); }
+.sai-card-tag { position: absolute; top: 0; left: 0; padding: 4px 7px; background: var(--paper); color: var(--ink-2); font: 700 8.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; border-right: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); }
+.sai-card-tag.is-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sai-card-body { flex: 1; display: grid; align-content: start; gap: 3px; padding: 9px 10px 8px; }
+.sai-card-body small { color: var(--ink-3); font: 600 8.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.sai-card-body strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink); font: 600 12.5px/1.25 var(--display); letter-spacing: -.015em; }
+.sai-card-body em { overflow: hidden; color: var(--ink-3); font: 500 9.5px/1.3 var(--mono); font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+.sai-card-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule-soft); }
+.sai-card-actions button { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 0; border: 0; background: transparent; color: var(--ink); font: 600 10.5px/1 var(--display); cursor: pointer; transition: background .15s, color .15s; }
+.sai-card-actions button + button { border-left: 1px solid var(--rule-soft); }
+.sai-card-actions button:hover { background: var(--paper); }
+.sai-card-actions button.is-added { background: var(--ink); color: var(--paper); }
 
-/* Compare */
-.sai-compare { width: 100%; overflow: hidden; border: 1px solid #e1e8f0; border-radius: 14px; background: #fff; }
-.sai-compare-head { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #eef1f5; }
-.sai-compare-head > div { display: grid; justify-items: center; gap: 5px; padding: 9px 7px; text-align: center; }
-.sai-compare-head > div + div { border-left: 1px solid #eef1f5; }
-.sai-compare-media { display: grid; place-items: center; width: 100%; height: 66px; border: 0; border-radius: 9px; background: #f2f5f9; cursor: pointer; }
-.sai-compare-media img { max-width: 92%; max-height: 60px; object-fit: contain; }
-.sai-compare-head strong { color: #172337; font-size: 11px; line-height: 1.25; }
-.sai-compare-add { display: inline-flex; align-items: center; gap: 3px; padding: 4px 7px; border: 1px solid #d4e4f6; border-radius: 7px; background: #f8fbff; color: #2569b5; font-size: 9.5px; font-weight: 750; cursor: pointer; }
-.sai-compare-add.is-added { border-color: #bfe8d2; background: #e9f8f0; color: #138a55; }
+/* ── Compare: a two-column spec sheet ──────────────────────────────── */
+.sai-compare { width: 100%; overflow: hidden; border: 1px solid var(--rule); border-radius: 2px; background: var(--sheet); }
+.sai-compare-head { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid var(--ink); }
+.sai-compare-head > div { display: grid; justify-items: center; gap: 6px; padding: 10px 8px; text-align: center; }
+.sai-compare-head > div + div { border-left: 1px solid var(--rule-soft); }
+.sai-compare-media { display: grid; place-items: center; width: 100%; height: 66px; border: 0; background: transparent; cursor: pointer; }
+.sai-compare-media img { max-width: 92%; max-height: 62px; object-fit: contain; }
+.sai-compare-head strong { color: var(--ink); font: 600 12px/1.25 var(--display); }
+.sai-compare-add { display: inline-flex; align-items: center; gap: 3px; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 2px; background: var(--sheet); color: var(--ink); font: 600 10px/1 var(--display); cursor: pointer; }
+.sai-compare-add:hover { border-color: var(--ink); }
+.sai-compare-add.is-added { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .sai-compare dl { margin: 0; }
-.sai-compare-row { display: grid; grid-template-columns: 62px 1fr 1fr; border-top: 1px solid #f1f4f7; }
+.sai-compare-row { display: grid; grid-template-columns: 66px 1fr 1fr; border-top: 1px solid var(--rule-soft); }
 .sai-compare-row:first-child { border-top: 0; }
-.sai-compare-row dt { padding: 7px 8px; background: #f8fafc; color: #7a8899; font-size: 9px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; }
-.sai-compare-row dd { margin: 0; padding: 7px 8px; color: #2a3a50; font-size: 10px; line-height: 1.35; overflow-wrap: anywhere; }
-.sai-compare-row dd + dd { border-left: 1px solid #f1f4f7; }
+.sai-compare-row dt { padding: 8px; background: var(--paper); color: var(--ink-3); font: 700 8.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.sai-compare-row dd { margin: 0; padding: 8px; color: var(--ink); font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.sai-compare-row dd + dd { border-left: 1px solid var(--rule-soft); }
 
-/* Advisor wizard step */
-.sai-advisor { width: 100%; padding: 11px; border: 1px solid #d9e7f7; border-radius: 14px; background: linear-gradient(180deg, #f5f9ff, #fff); }
-.sai-advisor-progress { display: flex; align-items: center; gap: 4px; margin-bottom: 7px; }
-.sai-advisor-progress i { flex: 1; height: 4px; border-radius: 4px; background: #dfe7f0; }
-.sai-advisor-progress i.is-done { background: #2177dd; }
-.sai-advisor-progress span { margin-left: 4px; color: #7890ab; font-size: 9.5px; font-weight: 800; }
-.sai-advisor > strong { display: block; margin-bottom: 8px; color: #172d48; font-size: 13px; font-weight: 750; letter-spacing: -.01em; }
+/* ── Advisor step ──────────────────────────────────────────────────── */
+.sai-advisor { width: 100%; padding: 12px; border: 1px solid var(--rule); border-radius: 2px; background: var(--sheet); }
+.sai-advisor-progress { display: flex; align-items: center; gap: 3px; margin-bottom: 9px; }
+.sai-advisor-progress i { flex: 1; height: 4px; background: var(--rule-soft); }
+.sai-advisor-progress i.is-done:nth-child(1) { background: var(--cyan); }
+.sai-advisor-progress i.is-done:nth-child(2) { background: var(--magenta); }
+.sai-advisor-progress i.is-done:nth-child(3) { background: var(--yellow); }
+.sai-advisor-progress span { margin-left: 6px; color: var(--ink-3); font: 700 9.5px/1 var(--mono); }
+.sai-advisor > strong { display: block; margin-bottom: 9px; color: var(--ink); font: 650 14px/1.2 var(--display); letter-spacing: -.02em; }
 .sai-advisor-choices { display: flex; flex-wrap: wrap; gap: 6px; }
-.sai-advisor-choices button {
-  padding: 8px 11px; border: 1px solid #c9dcf3; border-radius: 10px; background: #fff;
-  color: #1d5ea9; font-size: 11px; font-weight: 700; cursor: pointer;
-  transition: background .15s, border-color .15s, transform .15s;
-}
-.sai-advisor-choices button:hover { background: #2177dd; border-color: #2177dd; color: #fff; transform: translateY(-1px); }
-.sai-advisor-choices button.is-ghost { border-style: dashed; color: #7b8ea4; font-weight: 600; }
-.sai-advisor-choices button.is-ghost:hover { background: #eef3f8; border-color: #b6c6d8; color: #34475e; }
+.sai-advisor-choices button { padding: 8px 11px; border: 1px solid var(--rule); border-radius: 2px; background: var(--sheet); color: var(--ink); font: 600 11.5px/1.1 var(--display); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.sai-advisor-choices button:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sai-advisor-choices button.is-ghost { border-style: dashed; color: var(--ink-3); font-weight: 500; }
+.sai-advisor-choices button.is-ghost:hover { background: var(--paper); border-color: var(--ink-3); color: var(--ink); }
 
-/* One-tap contact */
+/* ── One-tap contact ───────────────────────────────────────────────── */
 .sai-contact-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
-.sai-contact-actions a {
-  display: flex; align-items: center; justify-content: center; gap: 5px; padding: 9px 4px;
-  border: 1px solid #d4e4f6; border-radius: 11px; background: #fff; color: #1d5ea9;
-  font-size: 11px; font-weight: 750; text-decoration: none;
+.sai-contact-actions a { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 4px; border: 1px solid var(--rule); border-radius: 2px; background: var(--sheet); color: var(--ink); font: 600 11.5px/1 var(--display); text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
+.sai-contact-actions a:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sai-contact-actions a:nth-child(2):hover { background: #1C8A4C; border-color: #1C8A4C; }
+
+/* ── Job ticket: perforated, numbered, ready to hand over ──────────── */
+.sai-tray {
+  position: relative; margin-bottom: 9px;
+  border: 1px solid var(--ink); border-radius: 2px;
+  background: var(--sheet);
 }
-.sai-contact-actions a:hover { background: #2177dd; border-color: #2177dd; color: #fff; }
-.sai-contact-actions a:nth-child(2):hover { background: #1fa855; border-color: #1fa855; }
+.sai-tray::before { content: ''; position: absolute; left: 10px; right: 10px; top: -1px; border-top: 2px dashed var(--paper); }
+.sai-tray-toggle { width: 100%; display: flex; align-items: baseline; gap: 10px; padding: 10px 12px 9px; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.sai-tray-no { font: 700 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.sai-tray-count { flex: 1; font-size: 11.5px; color: var(--ink-2); }
+.sai-tray-count strong { color: var(--ink); font-family: var(--mono); }
+.sai-tray-toggle small { color: var(--ink-2); font: 600 10px/1 var(--mono); text-decoration: underline; text-underline-offset: 3px; }
+.sai-tray-list { list-style: decimal-leading-zero; margin: 0; padding: 0 12px 6px 34px; max-height: 136px; overflow-y: auto; font: 500 10px/1 var(--mono); color: var(--ink-3); }
+.sai-tray-list li { padding: 4px 0; border-top: 1px dotted var(--rule); }
+.sai-tray-list li > * { vertical-align: middle; }
+.sai-tray-name { max-width: calc(100% - 28px); overflow: hidden; border: 0; padding: 0 0 0 4px; background: none; color: var(--ink); font: 500 11.5px/1.4 'Inter', system-ui, sans-serif; text-align: left; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.sai-tray-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sai-tray-remove { float: right; display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 2px; background: transparent; color: var(--ink-3); cursor: pointer; }
+.sai-tray-remove:hover { background: #FDE4EF; color: var(--magenta); }
+.sai-tray-actions { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--ink); }
+.sai-tray-send { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; border: 0; background: var(--ink); color: var(--paper); font: 650 12px/1 var(--display); cursor: pointer; }
+.sai-tray-send:hover { background: #000; }
+.sai-tray-wa { display: flex; align-items: center; gap: 6px; padding: 10px 14px; color: var(--ink); font: 600 11.5px/1 var(--display); text-decoration: none; }
+.sai-tray-wa:hover { background: #E6F4EC; color: #1C6E3F; }
 
-/* Enquiry tray */
-.sai-tray { margin-bottom: 9px; overflow: hidden; border: 1px solid #cfe2f7; border-radius: 13px; background: #f3f8ff; }
-.sai-tray-toggle { width: 100%; display: flex; align-items: center; gap: 8px; padding: 9px 11px; border: 0; background: transparent; color: #1d4f88; font-size: 11px; text-align: left; cursor: pointer; }
-.sai-tray-toggle > span { flex: 1; }
-.sai-tray-toggle small { color: #2b74cc; font-size: 10px; font-weight: 750; }
-.sai-tray-list { margin: 0; padding: 0 8px 6px; list-style: none; max-height: 132px; overflow-y: auto; }
-.sai-tray-list li { display: flex; align-items: center; gap: 6px; padding: 5px 4px; border-top: 1px solid #dfeaf7; }
-.sai-tray-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 0; background: none; color: #24364d; font-size: 11px; text-align: left; cursor: pointer; }
-.sai-tray-name:hover { color: #1765c2; text-decoration: underline; }
-.sai-tray-remove { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 6px; background: transparent; color: #8094ab; cursor: pointer; }
-.sai-tray-remove:hover { background: #fde8ea; color: #d43b48; }
-.sai-tray-send { width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; border: 0; background: #2177dd; color: #fff; font-size: 11.5px; font-weight: 750; cursor: pointer; }
-.sai-tray-send:hover { background: #1765c2; }
+/* ── Type-ahead ────────────────────────────────────────────────────── */
+.sai-typeahead { display: grid; margin: 10px 0 8px; border: 1px solid var(--ink); border-radius: 2px; background: var(--sheet); }
+.sai-agent-chat-footer .sai-typeahead { margin-top: 0; }
+.sai-typeahead button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 9px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.sai-typeahead button + button { border-top: 1px solid var(--rule-soft); }
+.sai-typeahead button:hover, .sai-typeahead button:focus-visible { background: var(--paper); outline: 0; }
+.sai-typeahead img { flex: 0 0 36px; width: 36px; height: 30px; object-fit: contain; }
+.sai-typeahead-dot { flex: 0 0 36px; height: 30px; background: var(--paper); }
+.sai-typeahead button > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sai-typeahead strong { overflow: hidden; color: var(--ink); font: 600 12px/1.2 var(--display); text-overflow: ellipsis; white-space: nowrap; }
+.sai-typeahead small { color: var(--ink-3); font: 500 9.5px/1 var(--mono); }
+.sai-typeahead button > svg { color: var(--ink-3); }
 
-.sai-agent-suggestions { max-width: 100%; }
-.sai-agent-message--bot .sai-agent-message-text { max-width: 94%; }
+.agent-sai-spotlight { outline: 2px solid var(--cyan, #00AEEF) !important; outline-offset: 9px; transition: outline-color .3s; }
 
+/* ── Small screens ─────────────────────────────────────────────────── */
 @media (max-width: 639px) {
-  .sai-agent-panel { width: calc(100vw - 26px); }
-  .sai-card { width: 150px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sai-card-media img, .sai-agent-wizard, .sai-advisor-choices button { transition: none; }
-}
-.sai-agent-header-title strong,
-.sai-agent-header-title small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.sai-agent-header .sai-agent-enquiry-badge { flex: 0 0 auto; }
-@media (max-width: 639px) {
+  .sai-agent-anchor { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); right: 15px; }
+  .sai-agent-anchor--left { right: auto; left: 15px; }
+  .sai-agent-panel { bottom: 69px; width: calc(100vw - 26px); max-height: calc(100dvh - 157px); }
+  .sai-agent-guide { padding: 16px 14px 12px; }
+  .sai-agent-trigger { width: 54px; height: 54px; }
+  .sai-agent-nudge--right { right: 63px; }
+  .sai-agent-nudge--left { left: 63px; }
+  .sai-agent-insight { bottom: 72px; width: 290px; }
   .sai-agent-header { gap: 3px; padding: 10px 8px; }
   .sai-agent-mini-avatar { margin: 0 4px; }
+  .sai-card { width: 152px; }
 }
-
-/* Type-ahead and message entrance */
-.sai-typeahead { display: grid; gap: 2px; margin: 10px 0 7px; padding: 4px; border: 1px solid #e1e8f0; border-radius: 13px; background: #fff; box-shadow: 0 8px 22px rgba(20,40,70,.08); }
-.sai-agent-chat-footer .sai-typeahead { margin-top: 0; }
-.sai-typeahead button { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 7px; border: 0; border-radius: 9px; background: transparent; text-align: left; cursor: pointer; }
-.sai-typeahead button:hover, .sai-typeahead button:focus-visible { background: #f1f6fc; outline: 0; }
-.sai-typeahead img { flex: 0 0 34px; width: 34px; height: 34px; object-fit: contain; border-radius: 8px; background: #f0f4f9; padding: 2px; }
-.sai-typeahead-dot { flex: 0 0 34px; height: 34px; border-radius: 8px; background: #eef3f8; }
-.sai-typeahead button > span:nth-child(2) { flex: 1; min-width: 0; display: grid; gap: 1px; }
-.sai-typeahead strong { overflow: hidden; color: #1d2d43; font-size: 11.5px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.sai-typeahead small { color: #8290a2; font-size: 9.5px; }
-.sai-typeahead button > svg { color: #8fa6bf; }
-.sai-agent-message { animation: sai-msg-in .32s cubic-bezier(.22,1,.36,1) both; }
-@keyframes sai-msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .sai-agent-message { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sai-agent-typing i, .sai-agent-message { animation: none; }
+  .sai-card-media img, .sai-agent-wizard { transition: none; }
+}

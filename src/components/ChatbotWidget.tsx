@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardList, Compass, Headphones, Layers3, Mic, RotateCcw, Send, Sparkles, Wand2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ClipboardList, Compass, Headphones, Layers3, MessageCircle, Mic, RotateCcw, Send, X } from 'lucide-react';
+import { companyInfo } from '@/data/products';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   getMachineCardById,
@@ -405,24 +406,33 @@ const ChatbotWidget = () => {
   const lastBotId = [...msgs].reverse().find(message => message.role === 'bot')?.id;
   const enquiryCount = enquiry.items.length;
 
+  /* A stable ticket number for this set of machines, like a job docket. */
+  const ticketNo = String(enquiry.items.reduce((sum, item) => (sum * 31 + [...item.id].reduce((a, c) => a + c.charCodeAt(0), 0)) % 9000, 7) + 1000);
+  const whatsappEnquiry = `https://wa.me/${companyInfo.phones[0].replace(/\D/g, '')}?text=${encodeURIComponent(
+    `Hi Sai Enterprises, I'd like a quote for:\n${enquiry.items.map((item, index) => `${index + 1}. ${item.name}`).join('\n')}${describeSetup(state) ? `\nMy setup: ${describeSetup(state)}` : ''}\n(Job ticket ${ticketNo} from your website)`,
+  )}`;
+
   const enquiryTray = enquiryCount > 0 && (
     <div className={`sai-tray ${trayOpen ? 'is-open' : ''}`}>
       <button type="button" className="sai-tray-toggle" onClick={() => setTrayOpen(value => !value)} aria-expanded={trayOpen}>
-        <ClipboardList size={15} />
-        <span><strong>{enquiryCount} machine{enquiryCount > 1 ? 's' : ''}</strong> in your enquiry</span>
+        <span className="sai-tray-no">Job ticket {ticketNo}</span>
+        <span className="sai-tray-count"><strong>{enquiryCount}</strong> machine{enquiryCount > 1 ? 's' : ''}</span>
         <small>{trayOpen ? 'Hide' : 'Review'}</small>
       </button>
       {trayOpen && (
-        <ul className="sai-tray-list">
+        <ol className="sai-tray-list">
           {enquiry.items.map(item => (
             <li key={item.id}>
               <button type="button" className="sai-tray-name" onClick={() => openCard(item)}>{item.name}</button>
               <button type="button" className="sai-tray-remove" onClick={() => enquiry.remove(item.id)} aria-label={`Remove ${item.name}`}><X size={12} /></button>
             </li>
           ))}
-        </ul>
+        </ol>
       )}
-      <button type="button" className="sai-tray-send" onClick={sendEnquiry}>Send enquiry to Sai <ArrowRight size={14} /></button>
+      <div className="sai-tray-actions">
+        <button type="button" className="sai-tray-send" onClick={sendEnquiry}>Send to Sai <ArrowRight size={14} /></button>
+        <a className="sai-tray-wa" href={whatsappEnquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={14} /> WhatsApp</a>
+      </div>
     </div>
   );
 
@@ -447,7 +457,7 @@ const ChatbotWidget = () => {
             onMouseLeave={() => { setHovering(false); insightTimer.current = window.setTimeout(() => setInsight(null), 3200); }}
           >
             <button type="button" className="sai-agent-insight-close" onClick={() => { setInsight(null); dismissUntil.current = Date.now() + 20000; }} aria-label="Dismiss Agent Sai suggestion"><X size={13} /></button>
-            <span className="sai-agent-insight-label"><Sparkles size={13} /> AGENT SAI NOTICED</span>
+            <span className="sai-agent-insight-label">Agent Sai</span>
             <strong>{insight.title}</strong>
             <p>{insight.body}</p>
             <div className="sai-agent-insight-actions">
@@ -461,7 +471,7 @@ const ChatbotWidget = () => {
             type="button" onClick={() => { setHintVisible(false); setOpen(true); setView('guide'); cue('excited'); }}
             initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }}
           >
-            <Sparkles size={14} strokeWidth={1.8} />
+            <i className="sai-agent-nudge-ink" aria-hidden="true" />
             <span>{guide.label}</span>
             <ArrowRight size={13} strokeWidth={1.8} />
           </motion.button>
@@ -480,7 +490,7 @@ const ChatbotWidget = () => {
             <header className="sai-agent-header">
               {view === 'chat' && <button className="sai-agent-icon-button" type="button" onClick={() => setView('guide')} aria-label="Back to guide"><ArrowLeft size={17} /></button>}
               <span className="sai-agent-mini-avatar"><SaiAvatar animation={animation} size={32} /></span>
-              <span className="sai-agent-header-title"><strong>Agent Sai</strong><small>{responding ? 'Thinking…' : 'Machinery advisor'}</small></span>
+              <span className="sai-agent-header-title"><strong>Agent Sai</strong><small>{responding ? 'Thinking…' : 'Machinery desk'}</small></span>
               {enquiryCount > 0 && (
                 <button className="sai-agent-enquiry-badge" type="button" onClick={() => { setView('chat'); setTrayOpen(true); }} aria-label={`Your enquiry: ${enquiryCount} machines`}>
                   <ClipboardList size={14} /><span>{enquiryCount}</span>
@@ -493,13 +503,13 @@ const ChatbotWidget = () => {
             {view === 'guide' ? (
               <div className="sai-agent-guide">
                 <div className="sai-agent-intro">
-                  <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> YOUR MACHINERY ADVISOR</div>
+                  <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> Sai Enterprises · Machinery desk</div>
                   <h2>What are you producing?</h2>
-                  <p>I’ll shortlist machines, compare them and build your enquiry.</p>
+                  <p>Tell me the job. I’ll find the machines, put them side by side and write up the quote request.</p>
                 </div>
                 <button className="sai-agent-wizard" type="button" onClick={startAdvisor}>
-                  <span className="sai-agent-wizard-icon"><Wand2 size={18} /></span>
-                  <span><strong>Find my machine</strong><em>3 quick questions → a ranked shortlist</em></span>
+                  <span className="sai-agent-wizard-steps" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span>
+                  <span><strong>Plan my line</strong><em>Three questions about your job, about a minute</em></span>
                   <ArrowRight size={16} />
                 </button>
                 {msgs.length > 0 && (
@@ -508,7 +518,7 @@ const ChatbotWidget = () => {
                   </button>
                 )}
                 <button className="sai-agent-context" type="button" onClick={insight ? actOnInsight : runGuide}>
-                  <span className="sai-agent-context-icon"><Sparkles size={16} strokeWidth={1.8} /></span>
+                  <span className="sai-agent-context-icon"><Compass size={16} strokeWidth={1.8} /></span>
                   <span><small>{insight ? 'YOUR CURRENT FOCUS' : 'ON THIS PAGE'}</small><strong>{insight?.title ?? guide.label}</strong><em>{insight?.body ?? guide.tip}</em></span>
                   <ArrowUpRight size={16} strokeWidth={1.8} />
                 </button>
@@ -532,7 +542,7 @@ const ChatbotWidget = () => {
             ) : (
               <>
                 <div className="sai-agent-chat" ref={scrollRef} aria-live="polite">
-                  <p className="sai-agent-chat-note">Tap <strong>+ Enquiry</strong> on any machine to build your quote request.</p>
+                  <p className="sai-agent-chat-note">Add machines to your job ticket with <strong>+ Enquiry</strong>.</p>
                   {msgs.map(message => {
                     const isLatest = message.role === 'bot' && message.id === lastBotId;
                     return (

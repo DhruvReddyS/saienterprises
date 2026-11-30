@@ -617,11 +617,23 @@ export const getChatbotReply = (query: string, state: ChatbotSessionState = {}):
   };
 };
 
-/** Live type-ahead: the machines a half-typed query is heading towards. */
+/** Live type-ahead and menu search: the machines a query is heading towards.
+    Plurals are folded ("cartons" → "carton"), and a job word with no machine
+    of that name ("cartons", "books") falls back to the machines for that job. */
 export const quickMatches = (query: string, limit = 3): MachineCard[] => {
-  const trimmed = query.trim();
-  if (trimmed.length < 2) return [];
-  return searchMachines(trimmed, productionMachines, limit)
-    .filter((result) => result.score >= 40)
-    .map((result) => toMachineCard(result.machine));
+  const normalized = normalize(query);
+  if (normalized.length < 2) return [];
+  const singular = normalized.split(' ').map((word) => (word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word)).join(' ');
+  const seen = new Set<string>();
+  const picks: SearchableMachine[] = [];
+  const add = (machines: SearchableMachine[]) => machines.forEach((machine) => {
+    if (!seen.has(machine.id)) { seen.add(machine.id); picks.push(machine); }
+  });
+
+  add(searchMachines(singular, productionMachines, limit).filter((result) => result.score >= 40).map((result) => result.machine));
+  if (picks.length < limit) {
+    const useCase = useCaseMap.find(({ keywords }) => hasAny(normalized, keywords) || hasAny(singular, keywords));
+    if (useCase) add(searchMachines(useCase.search, productionMachines, limit).map((result) => result.machine));
+  }
+  return picks.slice(0, limit).map((machine) => toMachineCard(machine));
 };

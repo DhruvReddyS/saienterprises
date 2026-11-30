@@ -62,7 +62,10 @@ const MachineryHub = () => {
 
     const previewId = searchParams.get('preview');
     if (previewId) {
-      setSelectedMachine(allMachines.find((machine) => machine.id === previewId) ?? null);
+      const found = allMachines.find((machine) => machine.id === previewId) ?? null;
+      setSelectedMachine(found);
+      /* Opened from a link (menu, chat, search): still counts as viewed. */
+      if (found) emitAgentSaiInteraction({ type: 'machine-preview', machine: { id: found.id, name: found.name, categoryName: found.categoryName, categorySlug: found.categorySlug, description: found.description ?? '' } });
     }
   }, [allMachines, searchParams]);
 
