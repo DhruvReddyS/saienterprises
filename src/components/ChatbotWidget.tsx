@@ -180,12 +180,15 @@ const ChatbotWidget = () => {
   useEffect(() => {
     if (open || insight || seenHints.current.has(hintKey) || seenHints.current.size >= 2) return;
     const timer = window.setTimeout(() => {
+      /* The home hero has its own Ask Sai button sitting in this corner;
+         a hint pill there would only cover it. */
+      if (location.pathname === '/' && window.scrollY < window.innerHeight * 0.6) return;
       seenHints.current.add(hintKey);
       setHintVisible(true);
       cue('curious', 1300);
     }, 1600);
     return () => window.clearTimeout(timer);
-  }, [hintKey, open, cue, insight]);
+  }, [hintKey, open, cue, insight, location.pathname]);
 
   useEffect(() => {
     if (!hintVisible) return;
@@ -512,7 +515,6 @@ const ChatbotWidget = () => {
           >
             <header className="sai-agent-header">
               {view === 'chat' && <button className="sai-agent-icon-button" type="button" onClick={() => setView('guide')} aria-label="Back to guide"><ArrowLeft size={17} /></button>}
-              <span className="sai-agent-mini-avatar"><SaiAvatar animation={animation} size={32} /></span>
               <span className="sai-agent-header-title"><strong>Agent Sai</strong><small>{responding ? 'Thinking…' : 'Machinery desk'}</small></span>
               {enquiryCount > 0 && (
                 <button className="sai-agent-enquiry-badge" type="button" onClick={() => { setView('chat'); setTrayOpen(true); }} aria-label={`Your enquiry: ${enquiryCount} machines`}>
@@ -526,13 +528,8 @@ const ChatbotWidget = () => {
             {view === 'guide' ? (
               <div className="sai-agent-guide">
                 <div className="sai-agent-intro">
-                  <div className="sai-agent-hello">
-                    <span className="sai-agent-hello-avatar"><SaiAvatar animation={animation} size={46} /></span>
-                    <div>
-                      <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> Sai is here to help</div>
-                      <h2>{dayGreeting}.</h2>
-                    </div>
-                  </div>
+                  <div className="sai-agent-eyebrow"><span className="sai-agent-status" /> Sai is here to help</div>
+                  <h2>{dayGreeting}.</h2>
                   <p>
                     {enquiryCount > 0
                       ? <>Welcome back. Your job ticket has <strong>{enquiryCount} machine{enquiryCount > 1 ? 's' : ''}</strong> waiting. Add more, or send it when you’re ready.</>

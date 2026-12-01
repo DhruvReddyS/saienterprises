@@ -1,0 +1,2006 @@
+{
+ "auto-feeder-half-cutting-machine": {
+  "specs": [
+   [
+    "Max. Width",
+    "24\""
+   ],
+   [
+    "Cut to Cut Min. Gap",
+    "16mm"
+   ],
+   [
+    "Motor",
+    "0.50 HP"
+   ],
+   [
+    "Net Weight",
+    "260 kgs"
+   ],
+   [
+    "Gross Weight",
+    "360 kgs"
+   ],
+   [
+    "Machine Size",
+    "60\", W:39\", H:43\" L"
+   ],
+   [
+    "Packing Size",
+    "43\", W / 43\", H:42\" L"
+   ]
+  ],
+  "notes": [
+   "Automatic Half Cutting, Micro Perforation, Creasing Machine ✓ Machine will be Supplied With 6 pcs.",
+   "Perforation Cutters, 2 pcs Single Creasers and 2pcs."
+  ]
+ },
+ "automatic-gluing-machine": {
+  "specs": [
+   [
+    "Case Size",
+    "W 80 -600 Gsm"
+   ],
+   [
+    "Sheet Thickness",
+    "80 – 200 Gsm"
+   ],
+   [
+    "Production Speed",
+    "7-30 pcs/min"
+   ],
+   [
+    "Power",
+    "5.5kv (415V)"
+   ],
+   [
+    "Weight",
+    "950 kg"
+   ]
+  ],
+  "notes": [
+   "Automatic Top Gluing Conveyer Automatic top gluing machine function as automation paper feed and adhesive application, capable of automatic temperature control, adjustable timing section conveyer."
+  ]
+ },
+ "automatic-notching-grooving-machine": {
+  "specs": [
+   [
+    "Minimum Board size",
+    "150 mm"
+   ],
+   [
+    "Maximum Board size",
+    "600 mm"
+   ],
+   [
+    "Minimum Cutting Width size",
+    "30 mm"
+   ],
+   [
+    "Maximum Cutting Width size",
+    "500 mm"
+   ],
+   [
+    "Board Thickness",
+    "1-6 mm"
+   ],
+   [
+    "Mechanical Speed",
+    "30 – 300 meters/min"
+   ],
+   [
+    "Power",
+    "1 hp"
+   ],
+   [
+    "Weight",
+    "800 kg"
+   ]
+  ],
+  "notes": [
+   "Automatic V – Grooving Machine Features: ✓ Rigid box V – Grooving machine is specifically designed for Box Makers."
+  ]
+ },
+ "automatic-paper-punching-machine": {
+  "specs": [
+   [
+    "Machine Size",
+    "2580*1200*1200 (mm) BC +1200mm"
+   ],
+   [
+    "Power Supply",
+    "AC380V"
+   ],
+   [
+    "Power",
+    "2.2KW"
+   ],
+   [
+    "Net Weight",
+    "1300KG"
+   ],
+   [
+    "Diameter",
+    "A3, A4, A5, 0.5-4mm"
+   ],
+   [
+    "Speed",
+    "100-130"
+   ]
+  ],
+  "notes": [
+   "Automatic Punching Machine This machine is new type of automatic punching machine developed and manufactured by our factory.",
+   "It is suitable for punching paper of various thickness.",
+   "Step by step mechanism is used for in the paper feeding part, which can adjust the speed and thickness of paper feeding and conveniently and quickly.",
+   "Combining with the action matching of the mechanical cam structure, the paper feeding positioning and punching can be realized.",
+   "In the paper feeding part, a mechanical needle type paper spitting mechanism is added to realize that the thickness of the paper can be assessed, and all kinds of mechanical actions are set in the order, with high efficiency.",
+   "Mould replacement and disassembly is simple and fast."
+  ]
+ },
+ "automatic-reel-to-sheet-separator": {
+  "specs": [],
+  "notes": [
+   "Automatic Reel To Sheet Separator . : FEEDER."
+  ]
+ },
+ "automatic-spiral-binding-machine": {
+  "specs": [],
+  "notes": [
+   "Automatic Spiral Binding and forming Machine Advantages: Forming different wires to spiral and binding into the book at the same time.",
+   "Changing mould and tooth pitch can bind different specification of wire.",
+   "Book binding and wire forming spiral finished at eh same time.",
+   "Convenience and efficiency after book binding completely, both ends can cut off and close up automatically."
+  ]
+ },
+ "automatic-wire-o-binding-machine": {
+  "specs": [
+   [
+    "Wire Specification",
+    "1/4 - 7/8 Inch"
+   ],
+   [
+    "Paper Width",
+    "Max. 520mm & Min. 30mm"
+   ],
+   [
+    "Binding Width",
+    "520mm"
+   ],
+   [
+    "Working Speed",
+    "1200 – 1700 books / hour"
+   ],
+   [
+    "Require extra air compressor",
+    "1.5 kw 6 – 8 pa"
+   ],
+   [
+    "Power source",
+    "220 V/Iph/50Hz"
+   ],
+   [
+    "Machine dimension",
+    "1800 x 950 x 1500mm"
+   ],
+   [
+    "Weight",
+    "0.3T"
+   ]
+  ],
+  "notes": [
+   "Suitable for loose leaf binding with double wire such as book, notebook and calendar.",
+   "Handling of double wire: Automatic cutting, insertion & closing.",
+   "Multi language interface design according to customer's requirement."
+  ]
+ },
+ "board-cutter": {
+  "specs": [
+   [
+    "Board Format Minimum",
+    "600mm"
+   ],
+   [
+    "Board Format Maximum",
+    "1,200mm"
+   ],
+   [
+    "Cutting Width Minimum",
+    "55mm"
+   ],
+   [
+    "Cutting Width Maximum",
+    "1,150mm"
+   ],
+   [
+    "Finished size width x length min",
+    "55 x 150mm"
+   ],
+   [
+    "Finished size width x length max",
+    "1,150 x 450mm"
+   ],
+   [
+    "Board Thickness",
+    "1 - 4mm"
+   ],
+   [
+    "Mechanical Speed",
+    "30-100 meters/min"
+   ]
+  ],
+  "notes": [
+   "The strip magazine for cutting blanks is quick and easy to attach.",
+   "Slippage free board feed to pull-in-rolls made of an effective rubber/ steel combination Technical Details."
+  ]
+ },
+ "board-to-board-pasting-machine": {
+  "specs": [
+   [
+    "Working Speed",
+    "10-65 Pcs/min"
+   ],
+   [
+    "Max. Pasting size",
+    "1100x680 mm"
+   ],
+   [
+    "Min. Pasting Size",
+    "280x380 mm"
+   ],
+   [
+    "Gram Weight before Laminating",
+    "157-800 g/m2"
+   ],
+   [
+    "Thickness After Laminating",
+    "0.30-2.00mm"
+   ],
+   [
+    "Motor Power",
+    "7KW"
+   ],
+   [
+    "Supply Voltage/ Frequency",
+    "3P 380V 50HZ"
+   ],
+   [
+    "Machine Weight",
+    "4500 kg"
+   ],
+   [
+    "Overall Dimensions (LxWxH)",
+    "2500x1880x1850 mm"
+   ]
+  ],
+  "notes": [
+   "Board to Board Pasting Machine The machine is beautiful in appearance and occupies less space.",
+   "Frequency conversion infinite speed regulation, bottom, surface paper by photo electric control, secondary gauge automatic control of paper feeding, simple operation, small amount of glue.",
+   "The paper is hard, smooth and neat after mounting (Cardboard, wine box, packing box etc.) Main Technical Parameter."
+  ]
+ },
+ "book-back-glueing-and-drying-machine": {
+  "specs": [
+   [
+    "Max. Book Size",
+    "460*350mm"
+   ],
+   [
+    "Min. Book Size",
+    "160*120mm"
+   ],
+   [
+    "Power",
+    "6kw"
+   ],
+   [
+    "Weight",
+    "650kg"
+   ],
+   [
+    "Machine Dimension",
+    "3080*800*1200mm"
+   ]
+  ],
+  "notes": []
+ },
+ "book-back-rounding": {
+  "specs": [
+   [
+    "Power Supply",
+    "220V, 50HZ"
+   ],
+   [
+    "Working Width Size（Max）",
+    "560*420mm"
+   ],
+   [
+    "Working Width Size（Min）",
+    "90*60mm"
+   ],
+   [
+    "Book Thickness",
+    "10-60mm"
+   ],
+   [
+    "Working Speed",
+    "3-25PCS/min"
+   ],
+   [
+    "Motor Power",
+    "0.4KW"
+   ],
+   [
+    "MachineDimensions(L×W×H)",
+    "975x900x1160mm"
+   ],
+   [
+    "Machine Weight",
+    "150kg"
+   ]
+  ],
+  "notes": [
+   "Book Block Rounding Machine Electric Book Block Rounding Machine is widely used in the book block rounding process of the hardback books and notebooks.",
+   "It uses frequency converter to adjust the roller speed, and users can adjust the speed to make different sizes of products.",
+   "Itgreatly increases the products quality and the efficiency and shortens the working time."
+  ]
+ },
+ "book-edge-gilding-machine": {
+  "specs": [
+   [
+    "Model No",
+    "300"
+   ],
+   [
+    "Gilding Temperature",
+    "130-180C"
+   ],
+   [
+    "Gilding Speed",
+    "2.7m/min"
+   ],
+   [
+    "Gilding width",
+    "620mm"
+   ],
+   [
+    "Gilding Height",
+    "300mm"
+   ],
+   [
+    "Voltage",
+    "220v/110v"
+   ],
+   [
+    "Power",
+    "2500w"
+   ],
+   [
+    "Packing Size",
+    "2080x920x1480mm"
+   ]
+  ],
+  "notes": [
+   "` Edge Polishing Gilding machine G.W 350KG `."
+  ]
+ },
+ "cardboard-shredding-machine": {
+  "specs": [
+   [
+    "Cutting Width",
+    "425MM"
+   ],
+   [
+    "Cardboard Thickness",
+    "7MM"
+   ],
+   [
+    "Cardboard Thickness Max",
+    "7 Ply Single"
+   ],
+   [
+    "Production Output (Volume)",
+    "150 To 170 Kg Per Hour"
+   ],
+   [
+    "Working Height (Mm)",
+    "900MM"
+   ],
+   [
+    "Motor Capacity (HP/KW)",
+    "3 HP"
+   ],
+   [
+    "Voltage",
+    "415/V"
+   ],
+   [
+    "Noise Level (Dba)",
+    "65DB"
+   ],
+   [
+    "Dimensions (L x W x H) Approx",
+    "700 X 480 X 970 MM"
+   ],
+   [
+    "Weight of the Machine (Kg)",
+    "225 KG"
+   ]
+  ],
+  "notes": [
+   "HC 425 CARDBOARD SHREDDER * Dust Collection With Vacuum - Charges Extra At actual Specifications: Length Of Material Continues Feeding Cardboard Size Any Production Output (Boxes) Continues."
+  ]
+ },
+ "carton-folding-and-gluing-machine": {
+  "specs": [
+   [
+    "Blank) For Lock",
+    "12 (L) X 10 cm (W)"
+   ],
+   [
+    "Footprint",
+    "7.95 X 1.15 mtrs. (26 Length X"
+   ],
+   [
+    "Width",
+    "X 4 ft)"
+   ],
+   [
+    "HY-TEK FG-65",
+    "HY-TEK FG-80"
+   ]
+  ],
+  "notes": [
+   "CARTON FOLDING & GLUING MACHINE HI SPEED FOLDER / GLUER FOR PASTING DUPLEX BOARD . : FEEDER UNIT :Pile of Carton blanks is placed in the feeder between two adjustable side plates.",
+   "Feeder belts pull the. bottom blank from the pile into the machine.",
+   "Feeder equipped with Electro magnetic clutch for instantaneous starting and braking.",
+   "PREFOLDER :Crease lines 1 & 3 are prefolded in this section and laid flat again & transfered to folding section.",
+   "Various attachments for lock-bottom, CD covers etc can be integrated here.",
+   "PRESSURISED TOP TRACK SYSTEM :Spring loaded Pin mounted with bearings to apply pressure."
+  ]
+ },
+ "corner-pasting-machine": {
+  "specs": [
+   [
+    "Power Supply",
+    "220 V/50 HZ"
+   ],
+   [
+    "Machine Power",
+    "700 W"
+   ],
+   [
+    "Minimum Box Size",
+    "40*40*10 mm"
+   ],
+   [
+    "Corner Pasting",
+    "20 pcs/min"
+   ],
+   [
+    "Size",
+    "800*500*1400 mm"
+   ],
+   [
+    "Weight",
+    "200 kg"
+   ]
+  ],
+  "notes": [
+   "` Corner Pasting Machine The rigid box corner pasting machine adopts manual carton turning and can accommodate many types of cartons.",
+   "It uses environmentally friendly hot melt adhesive tape for four corner positioning and forming.",
+   "The box corners formed are stiff and stable.",
+   "The machine uses electric single arm pressing device and is equipped with temperature control system.",
+   "With high efficiency, the machine becomes an essential piece of corner pasting equipment for the manufacturing of boxes."
+  ]
+ },
+ "cylindrical-round-box-making-machine": {
+  "specs": [
+   [
+    "Machine model",
+    "HN-BZ2820"
+   ],
+   [
+    "Box Diameter",
+    "60-320mm"
+   ],
+   [
+    "Box Height",
+    "20-200mm"
+   ],
+   [
+    "Working speed",
+    "5-10 pcs/minutes"
+   ],
+   [
+    "Machine dimension",
+    "L1500*W1000*H1600mm"
+   ],
+   [
+    "Machine weight",
+    "480Kg"
+   ]
+  ],
+  "notes": []
+ },
+ "dampener-roller-cleaner": {
+  "specs": [],
+  "notes": [
+   "Complete with stainless steel rollers & steel body to accommodate roller upto 60\" cleaning roller fabricted from high quality steel for stee for rust resistance."
+  ]
+ },
+ "die-punching": {
+  "specs": [
+   [
+    "Platen size (in mm)",
+    "28\"x40\" (710x1015)"
+   ],
+   [
+    "Inside chase",
+    "25\"x37\""
+   ],
+   [
+    "Output/ Hour",
+    "1600"
+   ],
+   [
+    "Pressure exerted (in ton)",
+    "250"
+   ],
+   [
+    "Power (HP)",
+    "5"
+   ],
+   [
+    "Floor space",
+    "65\"x55\""
+   ],
+   [
+    "Weight (approx.)",
+    "4800 kg"
+   ]
+  ],
+  "notes": [
+   "Die Cutting Machine size 28X40 . . : Strong connection of Die Cutter guarantee for perfect works under heaviest conditions.",
+   "Stationery platen & Moving platen made of special high tensible cast iron.",
+   "The platen is driven from the ball bearing mounted shaft.",
+   "Main gear shaft and connected arms are mounted on bronze bushes.",
+   "Electro Magnetic Clutch and Brake with push – botton control of the press for easy, efficient & safe operation.",
+   "Complete safety is ensured by full electric interlocking."
+  ]
+ },
+ "digital-heavy-duty-thermal-lamination-machine": {
+  "specs": [
+   [
+    "TOTAL POWER",
+    "7.5 HP -----(415v)"
+   ],
+   [
+    "MACHINE SPEED",
+    "20 / 25 MTRS PER/ MIN FOR THERMAL LAMINATION"
+   ]
+  ],
+  "notes": [
+   "Heavy Duty Thermal lamination size 15\" 1).",
+   "Thermal laminator with 2 hp ac variable speed drive with epicyclic speed reduction gear box.",
+   "Feather touch electric control panel comprising (‘ lg' vfi, overload relay), 10\" electrical heated, super polished chromed laminating roller with ceramic heater immersed in (imported thermic fluid).",
+   "Motorized hydraulic controlled lamination station (with pressure gauge).",
+   "Special heat resistant elastomer counter pressure roller, elevated thru hydraulic power pack, with auto slide mechanism during power disruption.",
+   "Duplex unwind stations with brake and film shifting mechanism."
+  ]
+ },
+ "edge-squaring-machine": {
+  "specs": [
+   [
+    "Book width (Max)",
+    "850 mm"
+   ],
+   [
+    "Spine Thickness (Min-max)",
+    "5-70 mm"
+   ],
+   [
+    "Book Height (Min)",
+    "100 mm"
+   ],
+   [
+    "System Pressure (Adjustable up to)",
+    "10000 kgs"
+   ],
+   [
+    "Squaring Pressure (Adjustable up to)",
+    "3600 kgs"
+   ],
+   [
+    "Electrical Load / Motor",
+    "2.25/3 Kw / hp"
+   ],
+   [
+    "Electrical Supply",
+    "400/440V AC 50 Hz 3PH"
+   ],
+   [
+    "Net Weight (Approx.)",
+    "1000 Kgs"
+   ]
+  ],
+  "notes": [
+   "These press machines are finding wide application use for finishing of Centre-stitches in exercise notebooks, magazines, booklets, balance sheets raw component and latest technology as per international standard norms.",
+   "In order to give square shape spine comparable to perfect bound notebooks, without any spoil, due to this it is highly demanded in the market.",
+   "Add value to your Center Stitched or Sewn Magazines, Exercise Notebooks, Booklets.",
+   "Edge Squaring Press provided by Sikandar Machines is a very useful machine to shape the spine of the books, exercise notebook.",
+   "Basically, the machine is used for flattening the back of the has resulted edge squaring press 3 up to 4 exercise note books with heavy duplex board and can be easily processed in less ¾ secs.",
+   "It has 3 modes Manual, Semi or Auto modes which can also operate in single or double strokes."
+  ]
+ },
+ "envelope-punching-machine": {
+  "specs": [
+   [
+    "MAXIMUM CUTTING FORCE",
+    "11.5 TONS"
+   ],
+   [
+    "STROKE",
+    "150 MM"
+   ],
+   [
+    "WORKTABLE SIZE",
+    "20\" X 25\""
+   ],
+   [
+    "MAIN MOTOR",
+    "5 HP THREE PHASE 440V/50HZ"
+   ]
+  ],
+  "notes": [
+   "Hydraulic Envelope Die Cutting Press Machine This is a Hydraulic Envelope Die Cutting Press Machine.",
+   "Most rigid machine to undertake full Load.",
+   "Operation with electric push button for safety.",
+   "Cutting force is more than sufficient required for all above jobs.",
+   "Day light area is adjustable, it is fitted with PLC control system for operation.",
+   "Table In and table out is Hydraulic Almost negligible maintenance than required in mechanical machines."
+  ]
+ },
+ "foil-stamping-machine": {
+  "specs": [
+   [
+    "Max. pressure",
+    "Up to 2500kg"
+   ],
+   [
+    "Effective Area of Electric Plate",
+    "200 x 300 MM"
+   ],
+   [
+    "Working Table Size",
+    "320×355mm（Adjustable）"
+   ],
+   [
+    "Stroke for Electrochemical Aluminum",
+    "0~500mm（Lateral）"
+   ],
+   [
+    "Motor Power for Electrochemical Aluminum",
+    "220V 11W（a group）"
+   ],
+   [
+    "Power for the Electric Plate",
+    "220V 1000W"
+   ],
+   [
+    "Constant Temperature Range",
+    "0℃~300℃"
+   ],
+   [
+    "Stamping Speed",
+    "1100（PC/H）"
+   ]
+  ],
+  "notes": []
+ },
+ "heavy-duty-power-box-stitching-machine-angular": {
+  "specs": [],
+  "notes": [
+   "Angular/Common Box Stitching Machine Size 52\" Angular Box Stitcher (ABS) is the most widely used stitcher in Indian and South Asian market.",
+   "We bring forth the best in class ABS stitchers running today in thousands of corrugation manufacturing unit.",
+   "Straight Model Available for Smaller Boxes.",
+   "Bottom sealing attachment is also available on order.",
+   "Selection of size can be decided on the basis of size of box.",
+   "The first essential to good stitching is a clean cut-off."
+  ]
+ },
+ "hot-foil-stamping-machine": {
+  "specs": [
+   [
+    "Stamping Force",
+    "5000 kgf"
+   ],
+   [
+    "Stamping Plate size",
+    "300 x 350 mm"
+   ],
+   [
+    "Table Size",
+    "400 x 450 mm"
+   ],
+   [
+    "Job Height",
+    "125 mm"
+   ],
+   [
+    "Heaters",
+    "1000 W x 2 Nos"
+   ],
+   [
+    "Power Consumption",
+    "3.2 KW, 3 Phase, 415 Volts, 50Hz"
+   ],
+   [
+    "Dimensions",
+    "1000mm x 1000mm x 1800mm ht"
+   ]
+  ],
+  "notes": [
+   "Hot foil stamping machine Hydraulic This machine is hydraulically operated and works on the UP/DOWN principle of stamping.",
+   "The operator has to place the object in position and start the cycle.",
+   "The cycle consists of stamping plate moving down and stays on the plate for the set stamping time.",
+   "The stamping time can be preset in steps of 100 milli seconds.",
+   "After this time the stamping plate moves up and the foil advances forward.",
+   "The Up/Down movement of the stamping plate is guided by two precision ground dove tail guides.The feeding and removal of the object is done manually."
+  ]
+ },
+ "hpm-fully-automatic-paper-cutting-machine": {
+  "specs": [
+   [
+    "Min. Cutting Size",
+    "2.5 / 3 cm"
+   ],
+   [
+    "Max. Clamp Pressure",
+    "30000 / 40000 N"
+   ],
+   [
+    "Max. Cutting Speed",
+    "45 / 46 time/min"
+   ],
+   [
+    "Main Motor",
+    "3 / 4 KW"
+   ],
+   [
+    "Net Weight",
+    "2300 / 3700 Kg"
+   ],
+   [
+    "Gross Weight",
+    "2500 / 4100 Kg"
+   ]
+  ],
+  "notes": [
+   "16-inch full touch display screen, with program setting.",
+   "German operating system is equipped to meet the operating habits of domestic users and guarantee convenient operation.",
+   "Mainboard adopted industrial chip imported from Italy.",
+   "Highly sensitive of the touch screen has real-time responses.",
+   "Equipped with signal amplification function and excellent anti-interference to avoid dimension errors due to drive aging.",
+   "Dimension in front of knife will be displayed to facilitate sizes for cutting."
+  ]
+ },
+ "hpm-heavy-duty-digital-programmable-paper-cutter": {
+  "specs": [
+   [
+    "Max Cutting Width",
+    "670 mm"
+   ],
+   [
+    "Max. Cutting Length",
+    "670 mm"
+   ],
+   [
+    "Max. Cutting Height",
+    "86 mm"
+   ],
+   [
+    "Max. Clamp Pressure",
+    "1500 N"
+   ],
+   [
+    "Cutting Speed",
+    "20 time/ min"
+   ],
+   [
+    "Main Motor",
+    "3 KW"
+   ],
+   [
+    "Front Table Length",
+    "670 mm"
+   ],
+   [
+    "Table Height",
+    "900 mm"
+   ],
+   [
+    "Supply Voltage",
+    "380 V"
+   ],
+   [
+    "Packaging Size",
+    "2060 * 1460 * 1750 mm"
+   ]
+  ],
+  "notes": [
+   "German Operating System is Equipped to meet the operating habits of domestic users and guarantee convenient operation.",
+   "Highly sensitive of touch screen reaction speed is more than 10 times that of other products.",
+   "Main board display support 60m/min, position display in place immediately.",
+   "Signal amplification function strong, anti-interreference avoid size error caused by drive required. aging.",
+   "Dimension in front of knife will be displayed to facilitate sizes for cutting.",
+   "Program storage capacity is 200programs, each program can store 500 items cutting size."
+  ]
+ },
+ "hpm-programmable-paper-cutter-system": {
+  "specs": [
+   [
+    "Plate Size (W×L)",
+    "130×160 cm"
+   ],
+   [
+    "Max. loading size (W×L)",
+    "110×128 cm"
+   ],
+   [
+    "Min. loading size (W×L)",
+    "45×56 cm"
+   ],
+   [
+    "Max. loading height",
+    "16.5 cm"
+   ],
+   [
+    "Max. Stacking height (with plate)",
+    "160 cm"
+   ],
+   [
+    "Min. table height from the floor",
+    "15 cm"
+   ],
+   [
+    "Max. loading weight",
+    "350 Kg"
+   ],
+   [
+    "Pressure setting",
+    "0.6 MPa"
+   ],
+   [
+    "Air Demand",
+    "0.6 MPa"
+   ],
+   [
+    "Air supply consumption",
+    "3 L /min"
+   ],
+   [
+    "Rated voltage",
+    "380/220 V"
+   ],
+   [
+    "Gross Power",
+    "5 Kw"
+   ],
+   [
+    "Min. grams of paper",
+    "50 g"
+   ],
+   [
+    "Loading Time",
+    "25-40 S"
+   ]
+  ],
+  "notes": [
+   "HPM PAPER CUTTING LINE 115 -Paper Cutting Line Performance.",
+   "Huayue cutting line, consisting of paper loader, paper cutter, paper unloader, etc.",
+   "With the latest industrial LCD touch screen, efficiency of cutting system reaches a whole new level.",
+   "Cutting line HPM-I-115, with a cutting height 165mm, giving it a significant advantage in terms of staff efficiency and high volume work.",
+   "Huayue cutting lines can perform perfectly in terms of efficiency, speed and streamlining of personnel.",
+   "The front loading cutting line can automatically transfer the paper stack to platform, and the finished unloading stack can go directly to the downstream printing machine, saving the printing machine preloading staff."
+  ]
+ },
+ "joint-forming": {
+  "specs": [
+   [
+    "Book Thickness",
+    "8-100mm"
+   ],
+   [
+    "Book Size",
+    "350mmx 500mm"
+   ],
+   [
+    "Power",
+    "3.5HP, 3 Phase, 415V"
+   ],
+   [
+    "Dimensions",
+    "L900 X W820 X H400"
+   ],
+   [
+    "Hydraulic Pressure",
+    "3000 Kgs"
+   ],
+   [
+    "Weight",
+    "600 Kgs"
+   ]
+  ],
+  "notes": [
+   "The Books are Pressed Immediately after casing-in and the joint in burnt-in at the same time.",
+   "Pressure and temperature of the joint bars can be adapted to the binding material.",
+   "Therefore, the joint is formed extremely well and.",
+   "Hydraulic book press of 3 ton for even pressing of book.",
+   "Heated formers for perfect joint formation.",
+   "Inter changeable guides for various applications."
+  ]
+ },
+ "knife-grinding-machine": {
+  "specs": [
+   [
+    "Grinding wheel size",
+    "φ200*100* 100mm"
+   ],
+   [
+    "Maximum mill knife width",
+    "Take 22° as standard 180 mm"
+   ],
+   [
+    "Table rotation",
+    "0—±90°"
+   ],
+   [
+    "Wheelhead rotational speed",
+    "1420 revolution /minutes"
+   ],
+   [
+    "Slide traveling speed",
+    "5 meters/minutes"
+   ],
+   [
+    "Walks the electrically operated power",
+    "0.55KW"
+   ],
+   [
+    "Wheelhead electrically operated power",
+    "1.5KW"
+   ],
+   [
+    "Electric power pumps",
+    "0.125KW"
+   ],
+   [
+    "The largest grinding length",
+    "1650 mm"
+   ],
+   [
+    "Outlook size",
+    "2645*900*1330 mm"
+   ],
+   [
+    "Weight",
+    "1500 kg"
+   ]
+  ],
+  "notes": [
+   "End surface knife grinder The end surface knife grinder is a foundation, Develops the successful third generation end surface knife grinder.",
+   "The machinery installs the knife to change the magnet chuck to install the knife function.",
+   "Raised the working efficiency Can quickly the more effective sharpening each kind of plane cutting tool.",
+   "The tool rest uses the turbine wheel worm drive Rotation freely 【Fuselage part】.",
+   "Hangs the wall type fuselage: The lathe bed uses the strong cast iron casting.",
+   "Wide guide rail: The stability is good Uses high-frequency quenching processing The intensity is high The wear-resisting performance is good HYDERABADH Mumbai Meerut Vizag 【Work table】."
+  ]
+ },
+ "label-punching-machine": {
+  "specs": [],
+  "notes": [
+   "Punching Machine Features and usages LPM Series punching machine is mainly product of our company.",
+   "It is Suitable for the production of labels, playing cards, aluminum plastic, New year card, notebook, envelopes of any design or size with an average production of about 900.000 production of high precision hourly.",
+   "The working process is completely stability."
+  ]
+ },
+ "large-format-film-separation": {
+  "specs": [
+   [
+    "Printer Type",
+    "5-Color 24-inch Printer"
+   ],
+   [
+    "Total",
+    "15,360"
+   ],
+   [
+    "Number of Nozzles",
+    "5,120 nozzles MBK"
+   ],
+   [
+    "Print Resolution (Up to)",
+    "2,400 x 1,200 dpi (Max)"
+   ],
+   [
+    "Standard Interfaces",
+    "10/100 Base-T/TX"
+   ],
+   [
+    "Ink Droplet Size",
+    "4 picoliter"
+   ],
+   [
+    "Ink Capacity",
+    "130ml per color"
+   ],
+   [
+    "Buffer Ram",
+    "256 MB dedicated file processing memory"
+   ],
+   [
+    "Maximum Roll Print Length",
+    "59 Feet (18 meters)2"
+   ],
+   [
+    "Printing speed A-0 size CAD",
+    "48 sec (economy mode )"
+   ],
+   [
+    "Languages",
+    "GARO, HP-GL/2, HP RTL"
+   ],
+   [
+    "Noise Level Approx",
+    "35 dB (A) or less Standby"
+   ],
+   [
+    "Acoustic Power",
+    "6.8 Bels"
+   ]
+  ],
+  "notes": []
+ },
+ "manual-gluing-machine": {
+  "specs": [
+   [
+    "Working Width",
+    "700 mm"
+   ],
+   [
+    "Speed",
+    "0 – 30m/min"
+   ],
+   [
+    "Power",
+    "90w"
+   ],
+   [
+    "Dimension",
+    "1060 x 470 x 460mm"
+   ],
+   [
+    "Weight",
+    "65 kg"
+   ],
+   [
+    "Voltage",
+    "220V"
+   ],
+   [
+    "Paper Thickness",
+    "80 – 450gsm"
+   ],
+   [
+    "Double Paper Thickness",
+    "450 + 450 = 900gsm"
+   ],
+   [
+    "Heating Time",
+    "30mins. 75°"
+   ],
+   [
+    "Heating Power",
+    "3KW"
+   ]
+  ],
+  "notes": [
+   "` Table Top Gluing Machine Cold and Hot Glue size 28\" `."
+  ]
+ },
+ "mini-offset-16x22": {
+  "specs": [
+   [
+    "Size",
+    "16″ x 22″"
+   ],
+   [
+    "Sheet Size (Max.)",
+    "406 x 560 mm"
+   ],
+   [
+    "Sheet Size (Min.)",
+    "120 x 160 mm"
+   ],
+   [
+    "Printing Area (Max.)",
+    "396 x 558 mm"
+   ],
+   [
+    "Plate Size",
+    "415 x 560 mm"
+   ],
+   [
+    "Blanket Size",
+    "450 x 575 x 1.9 mm"
+   ],
+   [
+    "Stock Handled (Max.)",
+    "300 gsm"
+   ],
+   [
+    "Stock Handled (Min.)",
+    "40 gsm"
+   ],
+   [
+    "No. of Ink Rollers",
+    "14 / Unit"
+   ],
+   [
+    "No. of Ink Form rollers",
+    "2 / Unit"
+   ],
+   [
+    "No. of Dampening Rollers",
+    "3 / Unit"
+   ],
+   [
+    "Speed (Max.)",
+    "2500 I.P.H.(7000 I.P.H. – Paper)"
+   ],
+   [
+    "Pile Height Feeder",
+    "375 mm"
+   ],
+   [
+    "Power Required",
+    "2.5HP"
+   ]
+  ],
+  "notes": []
+ },
+ "nipping-smashing-machine": {
+  "specs": [
+   [
+    "Book Width",
+    "330 mm"
+   ],
+   [
+    "Book Spine (Min-Max)",
+    "20 - 110 mm"
+   ],
+   [
+    "System Clamp Pressure",
+    "3000 kgs"
+   ],
+   [
+    "Kgs",
+    "4000"
+   ],
+   [
+    "Electrical Load / Motor",
+    "2.25/3 Kw / HP"
+   ],
+   [
+    "Electrical Supply",
+    "440 / 440V AC 50 Hz 3PH"
+   ],
+   [
+    "Net Weight (Approx.)",
+    "550 kgs"
+   ]
+  ],
+  "notes": [
+   "Press Machine find application to use to make hinges on the cover of magazines and notebook along with it is used in various books binding purpose.",
+   "In order to clamp the glue filled book, this machine is equipped with strong nipping board.",
+   "This press machine is fabricated using the top grade of basic component and innovative technology as per market norms.",
+   "Our Machine is energy efficient and has robust construction ensuring its hassle-free long service life.",
+   "Nipping is the process of reducing or knocking out the swell in for hard case and soft binding.",
+   "The book blocks should be rectangular in shape and free from gradients for quality and long life of the book."
+  ]
+ },
+ "paper-bag-making-machine": {
+  "specs": [
+   [
+    "Machine Model",
+    "Baby 12 Inch / Medium 20 inch / Standard 34 inch"
+   ],
+   [
+    "Size of paper",
+    "Width 5cm to 15, / Width 10cm to 28 cm, / Width 12cm to 42 cm,"
+   ],
+   [
+    "Bag in CM",
+    "Length 10cm to 28 / Length 17 cm to 45cm, / Length 18 cm to 65cm,"
+   ],
+   [
+    "Bag in inch's",
+    "Length 4 inch to 11 inch / Length 7 inch to 18 inch / Length 7 inch to 26 inch"
+   ],
+   [
+    "GSM of",
+    "20 to 12 GSM / 20 to 120 GSM"
+   ],
+   [
+    "Paper Roll width",
+    "35 cm to 14 inch Max / 60cm or 24 inch Max / 90cm or 36 inch Max"
+   ],
+   [
+    "Production per",
+    "300"
+   ],
+   [
+    "Drive motor AC",
+    "2HP / 3HP"
+   ],
+   [
+    "Floor Area",
+    "6x10 / 6x18 / 6x18 6x12"
+   ]
+  ],
+  "notes": []
+ },
+ "paper-baling-machine": {
+  "specs": [
+   [
+    "Cm / (inch)",
+    "69x64x36-58/(27x25x14-23)"
+   ],
+   [
+    "Baling Weight",
+    "60 to 100 kgs"
+   ],
+   [
+    "Tons",
+    "24 - 30"
+   ],
+   [
+    "Seconds",
+    "15 - 20"
+   ],
+   [
+    "Electrical Load / Motor",
+    "3.75 / 5 kw / HP"
+   ],
+   [
+    "Electrical Supply",
+    "380 / 415V AC 50 Hz 3Ph"
+   ],
+   [
+    "Overall Dimension",
+    "175 ltrs"
+   ],
+   [
+    "Hydraulic Oil Capacity",
+    "127x105x342 cms"
+   ],
+   [
+    "Net Weight (Approx.)",
+    "1550 kgs"
+   ]
+  ],
+  "notes": [
+   "Bailing Machine Hydraulic Press for handling of WASTE-Paper, Corrugated Boards, Stationery (shredded / Un shredded).",
+   "Hydraulic device, compact in design, ideally suited for the pressing of said WASTE and manually bundling the pressed bales for saving in storage space, transportation and manpower.",
+   "Easy simple operation of handling waste by single person.",
+   "One time activation of Switch for downward & upward movement of pressing platen.",
+   "The pressing function can be aborted for refilling fresh Waste material.",
+   "Tight wrapping of compressed waste and bound with Cords / Plastic straps / Hoops (wire) for ease of handling for onwards stacking / transportation, two (Front) Strapping Grooves for bundling incorporated."
+  ]
+ },
+ "paper-counter": {
+  "specs": [
+   [
+    "Sheets range *",
+    "40/350-500 µM 40/200-250 µM for \"LS\""
+   ],
+   [
+    "Pile capacity",
+    "150mm"
+   ],
+   [
+    "Sheets size min-max",
+    "A6-A3 (optional 50x70"
+   ],
+   [
+    "Tab-insertion max",
+    "999 / X (min.5)"
+   ],
+   [
+    "Counting precision (with good paper)*",
+    "100%"
+   ],
+   [
+    "Max counting speed *",
+    "1.000/min"
+   ],
+   [
+    "Standard (optional) table size",
+    "A3 (optional 50x70 cm /"
+   ],
+   [
+    "Included small plates types*",
+    "N°2-3 (80/350- N°2-(80/200-250GSM)"
+   ],
+   [
+    "Other optional",
+    "Base, touch screen 1/4 VGA,"
+   ],
+   [
+    "Power supply",
+    "230VAC mono, 50/60Hz, 5A"
+   ],
+   [
+    "Dimensions and weight",
+    "94X75X80cm - 110Kg"
+   ]
+  ],
+  "notes": [
+   "Paper Counter \"Dual System\" Sheets Counter PROTEC CM For Paper Cardboard and Plastics PROTEC CM is the tabletop compact sheets counter exploiting the \"DUAL SYSTEM\" technology.",
+   "No corner deformation and no scratching are produced at all and, if any, only imperceptible marks are impressed.",
+   "In spite of its reduced dimensions, PROTEC CM can count a wide range of sheets weights (from 40GSM to 500GSM).",
+   "Adjustments for changing the thickness of the sheets to be counted are Extremely quick, without any mechanical tools: in fact, it is necessary only the replacement, by hand, of two counting plates in a few seconds.",
+   "The traditional well refined mechanical system by B.MATIC guarantees a compact, sound paper counting machine.",
+   "New design Higher resolution touch screen, with multilingual interface."
+  ]
+ },
+ "paper-folding-machine": {
+  "specs": [
+   [
+    "Foldable max sheet size",
+    "660*1040mm"
+   ],
+   [
+    "Foldable mix sheet size",
+    "150*200mm"
+   ],
+   [
+    "Foldable sheet rotation range",
+    "40-200g/㎡"
+   ],
+   [
+    "Folding & rolling max line speed",
+    "170m/min"
+   ],
+   [
+    "Clasp knife max speed",
+    "200 strokes/min"
+   ],
+   [
+    "Total power",
+    "6kw"
+   ],
+   [
+    "Packing Size",
+    "main:2070*1630*1470mm"
+   ],
+   [
+    "Total packing weight",
+    "2590kgs"
+   ]
+  ],
+  "notes": [
+   "Combi-Folding Machine (with Electric control Knife） Combi-folding machine With electric control knife is a folio buckle-knife combination folding machine with a pile feeder or around feeder.",
+   "Parallel folding of the 660D can be carried out times with the buckle plates.",
+   "Right angle folding can be carried out 3 times combination the buckle plates and the folding knives.",
+   "At the same time of folding, perforating and creasing can be handled.",
+   "The standard machine is suitable for handling 8mo, functions of the standard machine.",
+   "This machine adopts Japan's Omron, servo-controlled transmission systems, PLC control system, high-precision photoelectric, close to detection system, Frequency Control, color display screen contact."
+  ]
+ },
+ "paper-shredding-machine": {
+  "specs": [
+   [
+    "Eco Model",
+    "SC5005V"
+   ],
+   [
+    "Width (mm)",
+    "500mm"
+   ],
+   [
+    "Shred Size (mm)",
+    "5mm/10mm"
+   ],
+   [
+    "Sheet Capacity",
+    "30 to 35 Sheets per pass"
+   ],
+   [
+    "Shred Capacity Per/ Hr",
+    "250-300KGS/HR"
+   ],
+   [
+    "Voltage",
+    "415V"
+   ],
+   [
+    "Motor HP",
+    "5HP"
+   ],
+   [
+    "Machine Dimension (inches) Approx",
+    "L33\" X W 28\" X H 45\""
+   ],
+   [
+    "Machine Weight (Approx.)",
+    "350kgs"
+   ]
+  ],
+  "notes": []
+ },
+ "passport-book-center-sewing-machine": {
+  "specs": [
+   [
+    "Max. Book Size",
+    "560mm (sewing side) x 430mm (book width)"
+   ],
+   [
+    "Min. Book Size",
+    "100mm (sewing side) x 240mm (book width)"
+   ],
+   [
+    "Book Thickness Range",
+    "1 – 6mm"
+   ],
+   [
+    "Sewing Speed",
+    "1000 – 1200 books (according to book size)"
+   ],
+   [
+    "Power",
+    "3.5KW 380V"
+   ],
+   [
+    "Air Supply (Prepared by user)",
+    "0.6MPa 8mm air pipe"
+   ],
+   [
+    "Machine Dimension",
+    "2500mm x 2200mm x 1560mm"
+   ],
+   [
+    "Weight",
+    "0.6T"
+   ]
+  ],
+  "notes": [
+   "Manual feeding, most of the production processes are finished automatically, which including central sewing, central folding, book pressing and finishing products delivery.",
+   "Within the specification, the book could be sewed as single/two/three/four blocks.",
+   "Production Flow Chart: HYDERABADH Mumbai Meerut Vizag Technical Parameters- Sewing Head China made, fames brand and top quality."
+  ]
+ },
+ "pile-lifter": {
+  "specs": [
+   [
+    "Max. Loading Capacity",
+    "1500 Kg"
+   ],
+   [
+    "Max, power",
+    "1.5 Kw"
+   ],
+   [
+    "Packing Size",
+    "2240x1940x1750 Mm"
+   ],
+   [
+    "Gross Weight",
+    "870 kg"
+   ]
+  ],
+  "notes": []
+ },
+ "pile-turner": {
+  "specs": [
+   [
+    "Plate Width",
+    "1300 mm"
+   ],
+   [
+    "Max. Paper Size",
+    "1200 x 900 mm"
+   ],
+   [
+    "Min. Paper Size",
+    "500 x 400 mm"
+   ],
+   [
+    "Max. Layer Height",
+    "1600 mm"
+   ],
+   [
+    "Min. Layer Height",
+    "700 mm"
+   ],
+   [
+    "Max. Layer Weight",
+    "2000 kg"
+   ],
+   [
+    "Gross Power",
+    "12 kw"
+   ],
+   [
+    "Net Weight",
+    "3400 kg"
+   ],
+   [
+    "Gross Weight",
+    "3600 kg"
+   ],
+   [
+    "Machine Size (L x W x H)",
+    "2920x2020x2220 mm"
+   ],
+   [
+    "Packing Size (L x W x H)",
+    "3100x2200x2100 mm"
+   ]
+  ],
+  "notes": [
+   "Pile Turner SFZ1300LA 1.Machine Performance: Function for pile turner is: turner the paper; blowing; remove impurities; drying; alignment; stack jogger.",
+   "Greatly reduced the impurities and others into the printing machine, extend the life of the printing machine."
+  ]
+ },
+ "plate-backing-oven": {
+  "specs": [
+   [
+    "Max plate Area",
+    "750x 1120mm"
+   ],
+   [
+    "Power Load",
+    "3 Phase,440v,7.5 kw"
+   ]
+  ],
+  "notes": [
+   "In addition to this, provided thermosetting ovens are checked on several parameters to ensure their defect free performance Features.",
+   "At time 4 plate can Bake Machine Size Motor ½ hp."
+  ]
+ },
+ "power-punching-machine": {
+  "specs": [
+   [
+    "Length of Bed",
+    "24\""
+   ],
+   [
+    "Width of Bed",
+    "8\""
+   ],
+   [
+    "Dist. from Bed to Ram",
+    "4\""
+   ],
+   [
+    "No. of stroke per minute",
+    "30 to 35"
+   ],
+   [
+    "Power required",
+    "1 H. P"
+   ],
+   [
+    "Max Punching Length (Device)",
+    "24\""
+   ],
+   [
+    "Min Punching Length (Device)",
+    "14\""
+   ],
+   [
+    "Accessories supplied with the",
+    "1 B.H.P. 3 Phase electric motor AC/ 1440 rpm ONE"
+   ]
+  ],
+  "notes": [
+   "Technical Data Machine Belt, Pully HYDERABADH Mumbai Meerut Vizag."
+  ]
+ },
+ "reel-to-sheeting-machine": {
+  "specs": [],
+  "notes": [
+   "Electrical control panel comprsing (VFI and MCB).",
+   "Mechanical sheet counter, change gear set.",
+   "Reel stand with brake, mounted on heavy duty channel :1 No."
+  ]
+ },
+ "roller-pressing-machine": {
+  "specs": [],
+  "notes": [
+   "Roller pressing Machine  Operation Mode - Manual  Max."
+  ]
+ },
+ "screen-plate-exposure-machine": {
+  "specs": [],
+  "notes": [
+   "Plate Exposure Machine Size 38 x 48 Inches.",
+   "Special Fast & absolutely clean in operation.",
+   "Using 3 KVA Instant Start Metal Halide Tube for Fast Exposure.",
+   "Control with Fully Automatic Digital Timer with Light Sensor.",
+   "User Friendly Microcomputer for Accurate Exposure control."
+  ]
+ },
+ "screen-printing-machine": {
+  "specs": [],
+  "notes": [
+   "Screen Printing machine 20 x 30 Semi Automatic Screen Printing machine.",
+   "Mechanical Cam operated system gives acurrate registration.",
+   "High power vacuum suction Bed for paper grip.",
+   "Variable speed contoller to match with operator hand."
+  ]
+ },
+ "semi-automatic-case-maker": {
+  "specs": [
+   [
+    "Min. Case Size",
+    "150mm X 150mm"
+   ],
+   [
+    "Max. Case Size",
+    "420mm X 700mm"
+   ],
+   [
+    "Paper Thickness",
+    "60gsm-130gsm"
+   ],
+   [
+    "Board Thickness",
+    "0.5mm-5mm"
+   ],
+   [
+    "Turning-In Width",
+    "15mm-30mm"
+   ],
+   [
+    "Production",
+    "300 Case/Hr"
+   ],
+   [
+    "Power",
+    "2.5HP (Single Phase)"
+   ],
+   [
+    "Dimension",
+    "H- 1025mm X L-2700mm X W-800mm"
+   ],
+   [
+    "Weight",
+    "750 Kgs. (Approx.)"
+   ]
+  ],
+  "notes": [
+   "Semi Automatic Case Maker CB-310 Size 25\" The Gluing Roller are made of stainless steel for rust free and long life.",
+   "Special regulation knobs are given for fine adjustment of the glue thickness, on any kind of material.",
+   "Both adhesive like cold glue and hot glue can be done.",
+   "The registration of card board on the sheet already glued, it permits the exact position of the sheet as regards the two boards and the spine strip following the print reference on the sheet, it can be easily adjustable system.",
+   "The single turning unit is designed very flexible to work different kinds of material which ensure a tight corner wrap.",
+   "After board fixing, the case should insert manually in to the turning in unit for the first turn and other three sides."
+  ]
+ },
+ "semi-automatic-case-maker-active-dual": {
+  "specs": [
+   [
+    "Min. case Size",
+    "100mm x 160mm"
+   ],
+   [
+    "Max. Cse Size",
+    "450mm x 800mm"
+   ],
+   [
+    "Paper Thickness",
+    "60gsm-170gsm"
+   ],
+   [
+    "Board Thickness",
+    "1.5mm-5mm"
+   ],
+   [
+    "Tuming-in Width",
+    "15mm-30mm"
+   ],
+   [
+    "Production",
+    "350cases/hr"
+   ],
+   [
+    "Power",
+    "4.5 HP, 3 Phase, 415V"
+   ],
+   [
+    "Dimensions",
+    "H1025mm X L2500mm X W1000mm"
+   ],
+   [
+    "Weight",
+    "650Kgs"
+   ]
+  ],
+  "notes": [
+   "Automatic Case Make Active Dual All the Operations are Executed by the operator seated in front of the machine.",
+   "The Operator passes the cover material into the gluing unit where it receives an even coating of hot gelatin glue.",
+   "Utilizing foot switches, the operator controls the air suction plate for perfect registering of the cover material and to activate the board register bars.",
+   "This allows accurate manual placement of the board places by the operator.",
+   "Turning in of the cover material on all four edges takes places in only two passes of the case by the operator.",
+   "This process is enhanced by the use of brush rollers & pressing rollers an added benefit is that the ‘active' model can also handle cases with a central window cut-out for photo album production."
+  ]
+ },
+ "semi-automatic-three-knife-trimmer": {
+  "specs": [
+   [
+    "Max. Cutting Size (mm)",
+    "420*300"
+   ],
+   [
+    "Min. Cutting Size (mm)",
+    "80*80"
+   ],
+   [
+    "Max. Cutting Height (mm)",
+    "100"
+   ],
+   [
+    "Min. Cutting Book Height (mm)",
+    "8"
+   ],
+   [
+    "Min. Single Cutting Height (mm)",
+    "5"
+   ],
+   [
+    "Cutting Speed (Times/m)",
+    "28"
+   ],
+   [
+    "Power (Kw)",
+    "7"
+   ],
+   [
+    "The pressure (Pu)",
+    "6"
+   ],
+   [
+    "Overall Dimension (L*W*H/mm)",
+    "2800*2350*1700"
+   ],
+   [
+    "Machine Weight (kg)",
+    "About 2800"
+   ]
+  ],
+  "notes": [
+   "The machine can change the version flexibly when cutting small batches, and the debugging is convenient and fast.",
+   "Humanized Computer Interface boot interface: The main interface is reasonably designed, and each main function module is clear at a glance in the main interface, which is easy to operate.",
+   "Boot Interface: The function of the presser foot can be adjusted on the touch screen.",
+   "Shutdown protection function: The function of stop protection and prompt on the touch screen when the cutting blade is not sharp.",
+   "Multiple Protection, Safe Production Double Protection: Double Protection the Operation is Equipped with double protection of surface photo sensor and light curtain.",
+   "Anti Rupture Device: Equipped with a device to prevent the back of the book cracking."
+  ]
+ },
+ "sewing-machine": {
+  "specs": [
+   [
+    "Maximum size of Book",
+    "18\" x 9 ¾\" / 24\" x 9 ¾\""
+   ],
+   [
+    "Minimum size of Book",
+    "4\" x 3 ¼\""
+   ],
+   [
+    "Stitching Area",
+    "15 ¾\" / 20\""
+   ],
+   [
+    "Net weight ( approx)",
+    "700 kgs / 900 kgs"
+   ],
+   [
+    "Gross weight (approx)",
+    "900 kgs / 1100 kgs"
+   ],
+   [
+    "Speed",
+    "70 sections p.m. 70 sections p.m"
+   ],
+   [
+    "Motor",
+    "0.5 H.P"
+   ],
+   [
+    "Space required",
+    "5'X6' / 6'x6'"
+   ]
+  ],
+  "notes": [
+   "The company has installed a record number of machines through the length and breadth of the country.",
+   "Production Speed The construction and working of the machine permit maximum speed of 70 sections per minute.",
+   "However , the actual output depends upon size of section, type of paper, kind of fold and the skill of the operator.",
+   "Technical Data : Provided with Magnetic Brake."
+  ]
+ },
+ "sheet-pasting-machine": {
+  "specs": [],
+  "notes": [
+   "Three Hard Chromed Rolls, SS trey, Electricals This machine is meant for the gluing of 2 ply corrugated sheets to make corrugated board of different ply (3/5/7/9).",
+   "The rolls of the machine are evenly finished to ensure even gluing of the boards. this machine is simply designed, strong in construction and is easy to operate.",
+   "Hard chromed Rolls ,Steel rolls and can be Optional accessories Rubber Coated or PU Rolls Counter AC Drive Technical Data Size Sheet Feed (Min/Max) Motor H.P 55\" 15\"/50\"."
+  ]
+ },
+ "slant-die-cutting-machine": {
+  "specs": [],
+  "notes": [
+   "Auto Slant Die Cutting Machine HYDERABADH Mumbai Meerut Vizag."
+  ]
+ },
+ "slitting-and-rewinding-machine": {
+  "specs": [
+   [
+    "Parent Roll Width",
+    "24\" / 42\" / 62\""
+   ],
+   [
+    "Parent Roll Dia",
+    "40\" / 50\""
+   ],
+   [
+    "Min. Slitted Roll Width",
+    "1\" (25 mm)"
+   ],
+   [
+    "Slitted Roll Dia",
+    "16\""
+   ],
+   [
+    "Operating Speed",
+    "0-180 Mtr/Min"
+   ]
+  ],
+  "notes": [
+   "Centre / Surface Slitting / Rewinding Machine Engineered to guarantee impeccable performance and configured to slit different substrates like paper, film, foil, non-wovens.",
+   "Master Control Panel with individual controls at slitting & rewinding ends.",
+   "SPECIFICATIONS : STANDARD SIZE 24\" 42\" 62\" *Production speed is subject to substrate and operating parameters."
+  ]
+ },
+ "strip-gumming-water-based-laminator": {
+  "specs": [
+   [
+    "Paper Stock",
+    "90 - 450 g/m²/td>"
+   ],
+   [
+    "Laminating Speed (Aqueous)",
+    "0 - 45 m/min*"
+   ],
+   [
+    "Adhesive Coating speed",
+    "2500 - 3000 sheets / hour (18\" X 23\")**"
+   ]
+  ],
+  "notes": [
+   "Strip Gumming & Water Based Laminator . : FEEDER.",
+   "Coating station with bars for optimal adhesive coat-weight.",
+   "IR Heaters with individual thermostat controls for optimal energy management.",
+   "Film slitting attachment spring loaded for primary unwind station.",
+   "Feeding Manual Laminating Pressure Mechanical STANDARD SIZE : MM 600 800 900 *Production speed is subject to substrate and operating parameters ** Production speed is subject to substrate and operating parameters."
+  ]
+ },
+ "thermal-water-base-laminator-with-sheeter": {
+  "specs": [
+   [
+    "Paper Stock",
+    "90 - 450 g/m²"
+   ],
+   [
+    "Laminating Speed (Aqueous)",
+    "0 - 45 m/min*"
+   ],
+   [
+    "Laminating Speed (Thermal)",
+    "0 - 25 m/min*"
+   ]
+  ],
+  "notes": [
+   "THERMAL / AQUEOUS LAMINATOR WITH INTEGRATED SHEET SEPARATOR . : LAMINATOR.",
+   "Dual advantage of Thermal and Water based lamination.",
+   "Water based laminating coating station with supplementary adhesive tank (20 - 25 kg capacity) FEEDER.",
+   "Pneumatically controlled in-feed Nip Rollers for precision sheeting.",
+   "Synchronized single drive for Thermal in-line sheeting."
+  ]
+ },
+ "twin-book-press": {
+  "specs": [
+   [
+    "System Clamp Pressure",
+    "6000 kgs / 8000 kgs / 10,000 kgs"
+   ],
+   [
+    "Hydraulic Oil Capacity",
+    "35 Ltrs"
+   ],
+   [
+    "Net Weight Approx",
+    "700 Kgs / 850 Kgs / 1050 Kgs"
+   ]
+  ],
+  "notes": [
+   "While the lower deck is being used for pressing the stack of books etc. the upper deck can be loaded for next cycle. ✓ PLC can be set to meet specific requirement of boards/ cards/sheets.",
+   "The system would release the stack of book from either upper/lower deck after a pre set time.",
+   "Thereby ensuring all books are pressed uniformly. ✓ Control Panel is equipped with mains Switch, Pump ON/ OFF Switch.",
+   "Switch for operating the system in Manual Mode.",
+   "PLC Manual / Auto Mode Switch and Emergency Switch."
+  ]
+ },
+ "twin-corner-cutting": {
+  "specs": [
+   [
+    "Pile (Stack) Height (Maximum)",
+    "65 mm"
+   ],
+   [
+    "Punching Stoke",
+    "115 mm"
+   ],
+   [
+    "Size of Working Table (Area)",
+    "370x460 mm"
+   ],
+   [
+    "Distance Between Dies (Min-Max)",
+    "85-410 mm"
+   ],
+   [
+    "Tools / die Range (Min-Max)",
+    "R-3 TO R-14 kgs"
+   ],
+   [
+    "Hydraulic Oil Capacity",
+    "35 liters"
+   ],
+   [
+    "Net Weight (Approx.)",
+    "350 kgs"
+   ]
+  ],
+  "notes": [
+   "Avail from us technically advanced assortment of Twin Corner Cutting Machine which is ideal for cutting papers and books.",
+   "These machines find wide application use in notebook fabrication industries where holding and pre-pressing action is conceded out by a fixed device and on finishing of the cycle.",
+   "These cutting machines are two sharp cutting heads in order to cut both the book corner simultaneously.",
+   "Further, we make avail this Twin Corner Cutting Machine in varied capacity range and size in order to meet exact need of the client.",
+   "Twin Corner Cutting Press machine is used for rounding book, exercise Note Book, Diaries, Catalogues and other Stationary articles etc.",
+   "It is connected with different tools ranging from R-3 to R-14 mm."
+  ]
+ },
+ "water-base-double-side-laminator": {
+  "specs": [
+   [
+    "Paper Stock",
+    "90 - 450 g/m²"
+   ],
+   [
+    "Laminating Speed (Aqueous)",
+    "0 - 45 m/min*"
+   ]
+  ],
+  "notes": [
+   "Water Base Double Side Laminator Incredible Features : All incorporated in one Laminator.",
+   "Anodized Aluminum feed table with novel grooved belt adjustment mechanism.",
+   "Duplex unwinding stations with ribbed cones and laterally micro adjustable.",
+   "Duplex rewinding stations mounted on ball bearings.",
+   "Film perforating attachment for off line sheeter.",
+   "Supplementary adhesive tank (20 - 25 kg capacity)."
+  ]
+ }
+}

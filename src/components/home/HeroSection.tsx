@@ -5,9 +5,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Download, MessageCircle } from 'lucide-react';
-import { openAgentSai } from '@/lib/agentSaiEvents';
-import { productCategories } from '@/data/products';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import hpmLane from '@/assets/machine_png/Sai & HPM/HPM Lane.png';
 import hpm115 from '@/assets/machine_png/Sai & HPM/HPM 115.png';
 import hpmDigital from '@/assets/machine_png/Sai & HPM/HPM Digital Paper Cutter.png';
@@ -90,9 +88,6 @@ const SAI_FACTS = [
   { figure: '2,000+', text: 'clients across India and East Africa' },
   { figure: 'HPM', text: 'sole agent in India, with 490+ cutters placed' },
 ];
-
-const catalogueName = (productId: string) =>
-  productCategories.flatMap((category) => category.products).find((product) => product.id === productId)?.name;
 
 const HeroSection = () => {
   const heroRef = useRef<HTMLElement>(null);
@@ -251,9 +246,6 @@ const HeroSection = () => {
                 <Download size={14} /> PDF
               </a>
             )}
-            <button type="button" className="hero-bar__ghost hero-bar__ask" onClick={() => openAgentSai({ prompt: catalogueName(current.productId) ?? current.title })}>
-              <MessageCircle size={14} /> Ask Sai
-            </button>
           </div>
         </div>
       </div>
@@ -600,18 +592,20 @@ const HeroSection = () => {
           position: absolute; inset: 0; z-index: 3;
           font: inherit; font-style: normal; letter-spacing: inherit; white-space: nowrap;
           pointer-events: none;
-          animation: clean-ink-sweep 2.2s .15s cubic-bezier(.16,1,.3,1) both;
+          animation: clean-ink-sweep 2.8s .15s cubic-bezier(.16,1,.3,1) both;
         }
         .clean-ink::before {
           content: attr(data-text);
           color: transparent; -webkit-text-stroke: 0;
-          background: linear-gradient(90deg, #00AEEF 0%, #EC008C 48%, #FFE600 100%);
+          background: linear-gradient(90deg, #3FD0FF 0%, #00B7FF 22%, #FF2DB3 50%, #FF5FA2 64%, #FFF13A 100%);
           -webkit-background-clip: text; background-clip: text;
+          filter: brightness(1.18) saturate(1.35) drop-shadow(0 0 18px rgba(255,45,179,.45)) drop-shadow(0 0 34px rgba(0,183,255,.35));
         }
         @keyframes clean-ink-sweep {
           0% { clip-path: inset(0 100% 0 0); opacity: 1; }
-          40% { clip-path: inset(0 0 0 0); opacity: 1; }
-          100% { clip-path: inset(0 0 0 100%); opacity: .15; }
+          35% { clip-path: inset(0 0 0 0); opacity: 1; }
+          70% { clip-path: inset(0 0 0 0); opacity: 1; }
+          100% { clip-path: inset(0 0 0 100%); opacity: .2; }
         }
 
         .clean-machine-halo::after {
@@ -959,7 +953,8 @@ const HeroSection = () => {
         .hero-bar {
           position: absolute; z-index: 6; left: 0; right: 0; bottom: 0;
           display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: end; gap: 48px;
-          padding: 48px clamp(25px,4.5vw,70px) 34px;
+          /* The right edge keeps clear of Agent Sai's button in the corner. */
+          padding: 48px max(clamp(25px,4.5vw,70px), 120px) 34px clamp(25px,4.5vw,70px);
           background: linear-gradient(180deg, transparent, rgba(4,8,14,.72) 45%, rgba(4,8,14,.92));
         }
 
@@ -1026,8 +1021,6 @@ const HeroSection = () => {
           .hero-bar__right p { font-size: 13.5px; }
           .hero-bar__actions { margin-top: 12px; }
           .hero-bar__primary, .hero-bar__ghost { height: 42px; padding: 0 16px; font-size: 10.5px; }
-          /* Agent Sai's own button sits in this corner on phones. */
-          .hero-bar__ask { display: none; }
           .clean-headline span,
           .clean-headline strong { font-size: clamp(43px, 14vw, 78px); }
           .clean-machine-stage { top:22%; width:124vw; height:33%; }

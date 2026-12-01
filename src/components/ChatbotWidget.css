@@ -122,7 +122,6 @@
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
 }
-.sai-agent-mini-avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; overflow: hidden; border-radius: 50%; background: #0A0D13; }
 .sai-agent-header-title { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .sai-agent-header-title strong { overflow: hidden; color: var(--ink); font: 650 14px/1.1 var(--display); letter-spacing: -.02em; white-space: nowrap; text-overflow: ellipsis; }
 .sai-agent-header-title small { overflow: hidden; color: var(--ink-3); font: 500 9.5px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
@@ -376,7 +375,6 @@
   .sai-agent-nudge--left { left: 63px; }
   .sai-agent-insight { bottom: 72px; width: 290px; }
   .sai-agent-header { gap: 3px; padding: 10px 8px; }
-  .sai-agent-mini-avatar { margin: 0 4px; }
   .sai-card { width: 152px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -399,9 +397,6 @@
 .sai-agent-insight, .sai-agent-nudge { border-radius: 16px; overflow: hidden; }
 .sai-agent-nudge { border-radius: 999px; }
 
-/* A proper hello */
-.sai-agent-hello { display: flex; align-items: center; gap: 12px; }
-.sai-agent-hello-avatar { display: grid; place-items: center; flex: 0 0 52px; height: 52px; overflow: hidden; border-radius: 50%; background: #0A0D13; box-shadow: 0 0 0 4px #fff, 0 6px 16px rgba(10,13,19,.2); }
 .sai-agent-intro h2 { margin: 6px 0 0; font-size: 26px; }
 .sai-agent-intro > p { margin-top: 12px; }
 .sai-agent-intro > p strong { color: var(--ink); }
@@ -492,7 +487,7 @@
 .sai-agent-guide { padding: 10px 18px 16px; }
 .sai-agent-intro { padding-bottom: 18px; }
 
-.sai-agent-wizard { border-radius: 999px; padding: 10px 18px 10px 10px; margin-bottom: 10px; }
+.sai-agent-wizard { border-radius: 14px; padding: 16px 18px 16px 16px; margin-bottom: 10px; }
 .sai-agent-wizard-steps i { width: 22px; height: 22px; border-radius: 50%; }
 .sai-agent-wizard strong { font-size: 14px; }
 .sai-agent-wizard em { font-size: 11px; }

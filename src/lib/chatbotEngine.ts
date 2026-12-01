@@ -1,4 +1,6 @@
 import { companyInfo, consumables, productCategories } from '@/data/products';
+import { getCatalogueDocument } from '@/data/catalogueDocuments';
+import catalogueKnowledge from '@/data/machineKnowledge.json';
 import { getMachineEnquiryMessage } from '@/lib/machineContent';
 import {
   flattenMachines,
@@ -124,6 +126,50 @@ export const getMachineCardById = (id: string) => {
   return machine ? toMachineCard(machine) : undefined;
 };
 
+/* ── What Sai knows about each machine ───────────────────────────────
+   Facts come from Sai's own catalogue PDFs (scripts/extract-catalogue-
+   knowledge.py) first, then the product data. Nothing here is invented. */
+type MachineKnowledge = { specs: [string, string][]; notes: string[] };
+const KNOWLEDGE = catalogueKnowledge as unknown as Record<string, MachineKnowledge>;
+const knowledgeOf = (machine: SearchableMachine): MachineKnowledge => KNOWLEDGE[machine.id] ?? { specs: [], notes: [] };
+
+/** Every spec Sai can quote for a machine, catalogue PDF first. */
+export const machineSpecs = (machine: SearchableMachine): [string, string][] => {
+  const seen = new Set<string>();
+  const out: [string, string][] = [];
+  const add = (label: string, value: string) => {
+    const key = label.toLowerCase();
+    if (!seen.has(key) && value) { seen.add(key); out.push([label, value]); }
+  };
+  knowledgeOf(machine).specs.forEach(([label, value]) => add(label, value));
+  Object.entries(machine.specifications ?? {}).forEach(([label, value]) => add(label, value));
+  if (machine.sizes?.length) add('Sizes', machine.sizes.slice(0, 5).join(', '));
+  return out;
+};
+
+/** Four or five plain points about any of the 109 machines. */
+export const machinePoints = (machine: SearchableMachine): string[] => {
+  const facts = knowledgeOf(machine);
+  const specs = machineSpecs(machine).slice(0, 3);
+  const highlight = facts.notes.find((note) => note.length < 170 && !note.toLowerCase().includes(machine.name.toLowerCase().slice(0, 12)))
+    ?? machine.features?.slice(0, 2).join(' · ');
+  const companions = getWorkflowDependencies(machine, indexedMachines);
+  const alternatives = companions.length ? [] : alternativesTo(machine, 2);
+  const pdf = getCatalogueDocument(machine.id);
+  return [
+    `**What it does:** ${machine.description}`,
+    `**Where it fits:** ${machine.categoryName}, ${machine.resolvedSubcategory.toLowerCase()}.`,
+    specs.length ? `**Key specs:** ${specs.map(([label, value]) => `${label} ${value}`).join(' · ')}` : '',
+    highlight ? `**Good to know:** ${highlight.replace(/\.$/, '')}.` : '',
+    companions.length
+      ? `**Works with:** ${companions.map((item) => item.name).join(', ')}.`
+      : alternatives.length ? `**Close alternatives:** ${alternatives.map((item) => item.name).join(', ')}.` : '',
+    pdf
+      ? '**Support:** Full technical sheet available as a PDF. Sai installs, commissions and services it.'
+      : '**Support:** Sai installs, commissions and services it, and shares the detailed specs on request.',
+  ].filter(Boolean).slice(0, 5);
+};
+
 /* ── Compare ─────────────────────────────────────────────────────────── */
 
 const parseCompareQuery = (query: string) => {
@@ -138,13 +184,25 @@ const listOr = (values: string[] | undefined, count: number, fallback: string) =
 const buildCompareRows = (left: SearchableMachine, right: SearchableMachine): CompareRow[] => {
   const leftDeps = getWorkflowDependencies(left, indexedMachines).map((item) => item.name);
   const rightDeps = getWorkflowDependencies(right, indexedMachines).map((item) => item.name);
+  const leftSpecs = machineSpecs(left);
+  const rightSpecs = machineSpecs(right);
+  const specOf = (specs: [string, string][], label: string) => specs.find(([l]) => l.toLowerCase() === label.toLowerCase())?.[1];
+  /* Specs both machines list side by side first, then each one's headline figure. */
+  const shared = leftSpecs.filter(([label]) => specOf(rightSpecs, label)).slice(0, 3)
+    .map(([label, value]) => ({ label, left: value, right: specOf(rightSpecs, label) as string }));
+  const headline = shared.length ? [] : [{
+    label: 'Key spec',
+    left: leftSpecs[0] ? `${leftSpecs[0][0]}: ${leftSpecs[0][1]}` : '—',
+    right: rightSpecs[0] ? `${rightSpecs[0][0]}: ${rightSpecs[0][1]}` : '—',
+  }];
   return [
-    { label: 'Brand', left: left.resolvedBrand, right: right.resolvedBrand },
     { label: 'Stage', left: left.categoryName, right: right.categoryName },
-    { label: 'Sizes', left: listOr(left.sizes, 2, 'On request'), right: listOr(right.sizes, 2, 'On request') },
-    { label: 'Strengths', left: listOr(left.features, 2, '—'), right: listOr(right.features, 2, '—') },
-    { label: 'Best for', left: listOr(left.applications, 2, '—'), right: listOr(right.applications, 2, '—') },
+    { label: 'Type', left: left.resolvedSubcategory, right: right.resolvedSubcategory },
+    ...shared,
+    ...headline,
+    { label: 'Strengths', left: listOr(left.features, 2, knowledgeOf(left).notes[0] ?? '—'), right: listOr(right.features, 2, knowledgeOf(right).notes[0] ?? '—') },
     { label: 'Pairs with', left: listOr(leftDeps, 2, '—'), right: listOr(rightDeps, 2, '—') },
+    { label: 'Tech sheet', left: getCatalogueDocument(left.id) ? 'PDF available' : 'On request', right: getCatalogueDocument(right.id) ? 'PDF available' : 'On request' },
   ].filter((row) => row.label === 'Stage' || row.left !== row.right);
 };
 
@@ -201,7 +259,9 @@ const keyWords = (name: string) => normalize(name).split(' ').filter((word) => w
 
 const alternativesTo = (machine: SearchableMachine, limit: number) => {
   const words = keyWords(machine.name);
-  const sameStage = productionMachines.filter((candidate) => candidate.categorySlug === machine.categorySlug);
+  /* Consumables look among consumables; machines among machines. */
+  const pool = machine.categorySlug === 'allied' ? indexedMachines : productionMachines;
+  const sameStage = pool.filter((candidate) => candidate.categorySlug === machine.categorySlug);
   return recommendMachines(machine, sameStage, sameStage.length)
     .map((item, index) => {
       const candidate = item.machine;
@@ -372,23 +432,30 @@ const machineReply = (top: SearchableMachine, state: ChatbotSessionState): Chatb
   const companions = getWorkflowDependencies(top, indexedMachines);
   const related = alternativesTo(top, 3).filter((machine) => !companions.some((item) => item.id === machine.id));
   return {
-    text: `${top.description}${top.features?.length ? `\n\n**Highlights:** ${top.features.slice(0, 3).join(' · ')}` : ''}${top.sizes?.length ? `\n**Sizes:** ${top.sizes.slice(0, 4).join(', ')}` : ''}`,
+    text: `**${top.name}**\n${machinePoints(top).map((point) => `• ${point}`).join('\n')}`,
     cards: [
       toMachineCard(top, 'Best match'),
       ...companions.slice(0, 2).map((machine) => toMachineCard(machine, 'Completes the line')),
       ...related.slice(0, 1).map((machine) => toMachineCard(machine, 'Alternative')),
     ],
-    suggestions: [{ label: 'What else do I need with it?' }, { label: 'Show similar machines' }],
+    suggestions: [
+      ...(machineSpecs(top).length > 3 ? [{ label: `All specs of ${top.name}` }] : []),
+      { label: 'What else do I need with it?' },
+      { label: 'Show similar machines' },
+    ],
     state: { ...state, lastMachineId: top.id, lastCategorySlug: top.categorySlug },
   };
 };
 
 /* The machine a question is about, if it names one: an exact name inside the
    question wins, otherwise search whatever is left once the question words go. */
-const QUESTION_WORDS = new Set(['what', 'else', 'do', 'i', 'need', 'with', 'it', 'goes', 'go', 'pair', 'pairs', 'complete', 'line', 'workflow', 'a', 'an', 'the', 'for', 'this', 'that', 'before', 'after', 'my', 'dependencies', 'should', 'buy', 'along', 'machine']);
+const QUESTION_WORDS = new Set(['what', 'else', 'do', 'i', 'need', 'with', 'it', 'goes', 'go', 'pair', 'pairs', 'complete', 'line', 'workflow', 'a', 'an', 'the', 'for', 'this', 'that', 'before', 'after', 'my', 'dependencies', 'should', 'buy', 'along', 'machine',
+  'speed', 'fast', 'size', 'width', 'length', 'weight', 'power', 'motor', 'pressure', 'clamp', 'dimension', 'dimensions', 'capacity', 'thickness',
+  'spec', 'specs', 'specification', 'specifications', 'details', 'technical', 'sheet', 'all', 'tell', 'max', 'maximum', 'min', 'minimum',
+  'is', 'are', 'can', 'handle', 'how', 'much', 'kya', 'kitna', 'its', 'of', 'me']);
 const namedMachine = (normalized: string) => {
   const padded = ` ${normalized} `;
-  const exact = productionMachines
+  const exact = indexedMachines
     .filter((machine) => padded.includes(` ${normalize(machine.name)} `))
     .sort((a, b) => b.name.length - a.name.length)[0];
   if (exact) return exact;
@@ -653,7 +720,7 @@ const HINGLISH: Record<string, string> = {
 };
 
 /* Words people use that are not in the catalogue but must never be "corrected". */
-const KEEP = new Set(('about after again also because before being below between both could does doing during each from have having here into just like more most much need only other over same should some such than that their them then there these they this those through under until very want what when where which while would your yours small large cheap price show tell good thanks hello quote quotation').split(' '));
+const KEEP = new Set(('width height length weight speed power motor pressure clamp cutting capacity thickness diameter voltage size sizes specs spec maximum minimum about after again also because before being below between both could does doing during each from have having here into just like more most much need only other over same should some such than that their them then there these they this those through under until very want what when where which while would your yours small large cheap price show tell good thanks hello quote quotation').split(' '));
 
 const INTENT_WORDS = ['compare', 'versus', 'price', 'pricing', 'quotation', 'delivery', 'install', 'installation', 'service', 'maintenance', 'warranty', 'training', 'brochure', 'catalogue', 'contact', 'whatsapp', 'email', 'office', 'address', 'recommend', 'suggest', 'cheap', 'budget', 'automatic', 'manual', 'volume', 'alternative', 'similar', 'spares', 'consumables'];
 
@@ -814,6 +881,43 @@ const smartReply = (raw: string, cleaned: string, state: ChatbotSessionState): C
     if (sayingEnough && asking) {
       const { filled, assumed } = fillAssumptions(advisor);
       return adviseNow(filled, assumed, { ...state, advisor: {} }, raw);
+    }
+  }
+
+  /* Spec questions: "speed of the wire-o machine", "all specs of perfect binder". */
+  const SPEC_ASPECTS: Array<[string[], string[]]> = [
+    [['speed', 'fast', 'output', 'per hour', 'per minute', 'cycles'], ['speed', 'output', 'cycle', 'production']],
+    [['size', 'width', 'format', 'length', 'sheet', 'big', 'large'], ['size', 'width', 'format', 'length', 'sheet', 'diameter', 'height']],
+    [['weight', 'heavy'], ['weight']],
+    [['power', 'motor', 'kw', 'electric', 'electricity'], ['motor', 'power', 'kw', 'voltage', 'electric']],
+    [['pressure', 'clamp', 'force'], ['pressure', 'clamp', 'force']],
+    [['dimension', 'footprint', 'space', 'floor'], ['dimension', 'footprint', 'overall', 'space']],
+    [['thickness', 'spine', 'thick'], ['thickness', 'spine', 'thick']],
+    [['capacity', 'load', 'pile'], ['capacity', 'load', 'pile']],
+  ];
+  const wantsAllSpecs = hasAny(cleaned, ['all specs of', 'specs of', 'specifications of', 'specification of', 'technical details', 'tech specs', 'full specs', 'spec sheet']);
+  const aspect = SPEC_ASPECTS.find(([asks]) => hasAny(cleaned, asks));
+  const namedForSpecs = (wantsAllSpecs || aspect) ? namedMachine(cleaned) : undefined;
+  const asksAboutIt = hasAny(cleaned, ['what', 'how', 'which', 'tell', 'max', 'min', 'maximum', 'minimum', 'of', 'kya', 'kitna', 'it', 'its']);
+  if (wantsAllSpecs || (aspect && (namedForSpecs || asksAboutIt))) {
+    const subject = namedForSpecs ?? (state.lastMachineId ? indexedMachines.find((m) => m.id === state.lastMachineId) : undefined);
+    if (subject) {
+      const specs = machineSpecs(subject);
+      /* A rate in the value ("20 pcs/min", "700 B/H") is a speed even when the label doesn't say so. */
+      const isRate = (value: string) => /\/\s?(min|minute|hour|hr|h)\b|per (min|minute|hour)|b\/h|cuts|cycles/i.test(value);
+      const matching = aspect && !wantsAllSpecs
+        ? specs.filter(([label, value]) => aspect[1].some((word) => label.toLowerCase().includes(word)) || (aspect[1].includes('speed') && isRate(value)))
+        : specs;
+      const shown = (matching.length ? matching : specs).slice(0, 8);
+      const pdf = getCatalogueDocument(subject.id);
+      return {
+        text: shown.length
+          ? `**${subject.name}**${matching.length || wantsAllSpecs ? '' : ' (that exact figure isn’t listed; here’s what is)'}\n${shown.map(([label, value]) => `• **${label}:** ${value}`).join('\n')}${pdf ? '\n\nThe full technical sheet is in the PDF on its page.' : ''}`
+          : `Sai’s catalogue doesn’t list detailed specs for **${subject.name}** yet. The team shares the full sheet on request.`,
+        cards: [toMachineCard(subject)],
+        suggestions: [{ label: 'What else do I need with it?' }, { label: 'Talk to the Sai team' }],
+        state: { ...state, advisorActive: false, lastMachineId: subject.id, lastCategorySlug: subject.categorySlug, lastIntent: 'machine', lastQuery: raw },
+      };
     }
   }
 
