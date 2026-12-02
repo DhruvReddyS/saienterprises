@@ -1,0 +1,53 @@
+{
+  "site": "https://saienterprises.info",
+  "pages": [
+    {
+      "path": "/",
+      "name": "Home",
+      "title": "Sai Enterprises | Graphic Machinery Suppliers, India & East Africa",
+      "description": "Sai Enterprises supplies pre-press, press, post-press and corrugation machinery across India and East Africa. Sole authorized HPM agent in India with 4000+ machines placed.",
+      "changefreq": "weekly",
+      "priority": "1.0"
+    },
+    {
+      "path": "/machinery",
+      "name": "Machinery",
+      "title": "Printing & Packaging Machinery Catalogue | Sai Enterprises",
+      "description": "Browse 100+ pre-press, printing, post-press, paper cutting, binding, corrugation and allied machines from Sai Enterprises, with catalogues and specifications for each.",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    {
+      "path": "/hpm",
+      "name": "HPM",
+      "title": "HPM Paper Cutting Machinery in India | Sai Enterprises",
+      "description": "Explore HPM programmable paper cutters, pile handling and finishing machinery through Sai Enterprises, HPM's sole India agent since 2000.",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/about",
+      "name": "About",
+      "title": "About Sai Enterprises | Graphic Machinery Expertise Since 2000",
+      "description": "Meet the founders and team behind Sai Enterprises, a trusted graphic machinery partner serving print and packaging businesses across India and international markets since 2000.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/contact",
+      "name": "Contact",
+      "title": "Contact Sai Enterprises | Machinery Enquiries & Support",
+      "description": "Contact Sai Enterprises in Hyderabad for printing and packaging machinery enquiries, installation, spares and service support across India and East Africa.",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/brochure",
+      "name": "Brochure",
+      "title": "Graphic Machinery Brochure | Sai Enterprises",
+      "description": "View or download the Sai Enterprises machinery brochure covering printing, paper cutting, binding, finishing, corrugation and packaging equipment.",
+      "changefreq": "monthly",
+      "priority": "0.6"
+    }
+  ]
+}

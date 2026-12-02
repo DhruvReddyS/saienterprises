@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { clearEnquiryList } from '@/lib/agentSaiEnquiry';
-import { setPageMeta } from '@/lib/seo';
+import { setRouteMeta } from '@/lib/seo';
 import { motion, AnimatePresence } from 'framer-motion';
 import Header from '@/components/Header';
 import { CinematicFooter } from '@/components/ui/motion-footer';
@@ -383,10 +383,7 @@ const ContactPage = () => {
   const formStartedAt = useRef(Date.now());
 
   useEffect(() => {
-    setPageMeta(
-      'Contact Sai Enterprises | Machinery Enquiries & Support',
-      'Contact Sai Enterprises for printing and packaging machinery enquiries, quotations, installation, spares and service support across India and East Africa.',
-    );
+    setRouteMeta('/contact');
   }, []);
 
   const [form, setForm] = useState(() => {

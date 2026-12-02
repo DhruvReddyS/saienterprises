@@ -11,7 +11,8 @@ import { openAgentSai } from '@/lib/agentSaiEvents';
    with the three places people were most likely heading. */
 const NotFound = () => {
   useEffect(() => {
-    setPageMeta('Page not found | Sai Enterprises', 'This page has moved or never existed. Browse machinery or talk to the Sai team.');
+    setPageMeta({ title: 'Page not found | Sai Enterprises', description: 'This page has moved or never existed. Browse machinery or talk to the Sai team.', index: false });
+    document.getElementById('page-jsonld')?.remove();
   }, []);
 
   return (

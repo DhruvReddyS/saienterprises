@@ -20,6 +20,15 @@
 
   RewriteRule ^index\.html$ - [L]
 
+  # Old address for the HPM page, kept so existing links and rankings carry over.
+  RewriteRule ^partners/?$ /hpm [R=301,L]
+
+  # Main pages get their own pre-built HTML (title, description, canonical,
+  # social preview) from dist/_routes, written by scripts/prerender-meta.mjs.
+  # The address bar keeps the clean URL; the app takes over as usual.
+  RewriteCond %{DOCUMENT_ROOT}/_routes/$1.html -f
+  RewriteRule ^([a-z-]+)/?$ /_routes/$1.html [L]
+
   # Real files and directories are served as-is (assets, PDFs, images).
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -56,7 +65,7 @@
   <FilesMatch "\.(js|css|woff2?|webp|png|jpe?g|svg)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "index\.html$">
+  <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 

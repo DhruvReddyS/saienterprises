@@ -1,4 +1,4 @@
-# https://saienterprises.in robots.txt
+# https://saienterprises.info robots.txt
 # Allow all reputable crawlers
 User-agent: *
 Allow: /
@@ -18,4 +18,4 @@ Disallow: /
 # Crawl politeness
 Crawl-delay: 1
 
-Sitemap: https://saienterprises.in/sitemap.xml
+Sitemap: https://saienterprises.info/sitemap.xml

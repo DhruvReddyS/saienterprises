@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { setPageMeta } from '@/lib/seo';
+import { setRouteMeta } from '@/lib/seo';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Header from '@/components/Header';
 import { CinematicFooter } from '@/components/ui/motion-footer';
@@ -439,10 +439,7 @@ const AboutPage = () => {
   const heroOn = true;
 
   useEffect(() => {
-    setPageMeta(
-      'About Sai Enterprises | Graphic Machinery Expertise',
-      'Meet the founders and team behind Sai Enterprises, a trusted graphic machinery partner serving print and packaging businesses across India and international markets.',
-    );
+    setRouteMeta('/about');
   }, []);
 
   return (

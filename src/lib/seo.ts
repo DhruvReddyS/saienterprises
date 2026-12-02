@@ -1,3 +1,5 @@
+import pageMeta from '@/data/pageMeta.json';
+
 /**
  * Per-page SEO helper.
  * Updates <title>, description, canonical, OG, Twitter, and og:url for SPA route changes.
@@ -9,9 +11,13 @@ export interface PageMetaOptions {
   image?: string;
   keywords?: string;
   type?: 'website' | 'article' | 'product';
+  /** false keeps the page out of search results (the 404 page). */
+  index?: boolean;
 }
 
-const SITE = 'https://saienterprises.in';
+
+const SITE = pageMeta.site;
+const ROBOTS_INDEX = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const DEFAULT_OG = `${SITE}/og-image.jpg`;
 
 function setMetaByName(name: string, content: string) {
@@ -65,6 +71,9 @@ export function setPageMeta(
   document.title = title;
 
   if (desc) setMetaByName('description', desc);
+  const robots = opts.index === false ? 'noindex, follow' : ROBOTS_INDEX;
+  setMetaByName('robots', robots);
+  setMetaByName('googlebot', robots);
   if (opts.keywords) setMetaByName('keywords', opts.keywords);
 
   // Open Graph
@@ -118,4 +127,20 @@ export function setBreadcrumbs(items: { name: string; path: string }[]) {
       item: `${SITE}${it.path}`,
     })),
   });
+}
+
+/**
+ * Meta for one of the site's main pages, read from src/data/pageMeta.json so the
+ * app and the crawler HTML written at build time (scripts/prerender-meta.mjs)
+ * always say the same thing. Inner pages also get a breadcrumb trail.
+ */
+export function setRouteMeta(path: string) {
+  const page = pageMeta.pages.find((p) => p.path === path);
+  if (!page) return;
+  setPageMeta({ title: page.title, description: page.description, canonical: `${SITE}${page.path}` });
+  if (path === '/') {
+    document.getElementById('page-jsonld')?.remove();
+  } else {
+    setBreadcrumbs([{ name: 'Home', path: '/' }, { name: page.name, path: page.path }]);
+  }
 }

@@ -10,15 +10,11 @@ import GlobalPresenceSection from '@/components/home/GlobalPresenceSection';
 import WhySaiSection from '@/components/home/WhySaiSection';
 import ClientsSection from '@/components/home/ClientsSection';
 import CTAWithVerticalMarquee from '@/components/ui/cta-with-text-marquee';
-import { setPageMeta } from '@/lib/seo';
+import { setRouteMeta } from '@/lib/seo';
 
 const Index = () => {
   useEffect(() => {
-    setPageMeta(
-      'Sai Enterprises | Graphic Machinery Suppliers, India & East Africa',
-      'Sai Enterprises supplies pre-press, press, post-press and corrugation machinery across India and East Africa. Sole authorized HPM agent in India with 4000+ machines placed.',
-      'https://saienterprises.in/',
-    );
+    setRouteMeta('/');
   }, []);
 
   return (

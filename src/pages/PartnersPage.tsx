@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { setPageMeta } from '@/lib/seo';
+import { setRouteMeta } from '@/lib/seo';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Header from '@/components/Header';
@@ -427,10 +427,7 @@ const PartnersPage = () => {
   const pCount2000 = useCounter(2000, proofOn);
 
   useEffect(() => {
-    setPageMeta(
-      'HPM Paper Cutting Machinery | Sai Enterprises',
-      'Explore HPM paper cutters, pile handling and finishing machinery through Sai Enterprises, sole India agent since 2000.',
-    );
+    setRouteMeta('/hpm');
   }, []);
 
   const filteredProducts = activeCat === 'All'

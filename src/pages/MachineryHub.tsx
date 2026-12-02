@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, FileText } from 'lucide-react';
-import { setPageMeta } from '@/lib/seo';
+import { setRouteMeta } from '@/lib/seo';
 import Header from '@/components/Header';
 import { CinematicFooter } from '@/components/ui/motion-footer';
 import PageTransition from '@/components/PageTransition';
@@ -34,10 +34,7 @@ const MachineryHub = () => {
   const categoryStripRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setPageMeta(
-      'Printing & Packaging Machinery Catalogue | Sai Enterprises',
-      'Browse pre-press, printing, post-press, paper cutting, binding, corrugation and allied machinery from Sai Enterprises.',
-    );
+    setRouteMeta('/machinery');
   }, []);
 
   useEffect(() => {
