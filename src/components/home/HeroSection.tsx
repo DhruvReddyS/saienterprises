@@ -104,20 +104,16 @@ const machines: HeroMachine[] = [
 
 const CYCLE_MS = 5600;
 
-/* "IN MOTION." letter by letter, each in the logo's inks from cyan through
-   magenta to yellow. The letters are drawn from data attributes, so the
-   heading's real text stays a single, clean "PRECISION IN MOTION." */
-const INK_STOPS = [[0x00, 0xae, 0xef], [0xec, 0x00, 0x8c], [0xff, 0xf2, 0x00]];
-const inkAt = (t: number) => {
-  const span = t * (INK_STOPS.length - 1);
-  const from = INK_STOPS[Math.floor(span)];
-  const to = INK_STOPS[Math.min(Math.floor(span) + 1, INK_STOPS.length - 1)];
-  const k = span - Math.floor(span);
-  return `rgb(${from.map((c, i) => Math.round(c + (to[i] - c) * k)).join(',')})`;
-};
-const INK_LETTERS = [...'IN MOTION.'].map((ch, index, all) => ({
+/* "IN MOTION." inks in with the logo's four process colours only, in the
+   logo's own order: C, M, Y, then K. No blended shades in between. The
+   letters are drawn from data attributes, so the heading's real text stays a
+   single, clean "PRECISION IN MOTION." */
+const LOGO_INKS = { c: '#00AEEF', m: '#EC008C', y: '#FFF200', k: '#000000' } as const;
+const INK_PLAN: (keyof typeof LOGO_INKS)[] = ['c', 'c', 'c', 'm', 'm', 'y', 'y', 'k', 'k', 'k'];
+const INK_LETTERS = [...'IN MOTION.'].map((ch, index) => ({
   ch: ch === ' ' ? '\u00a0' : ch,
-  ink: inkAt(index / (all.length - 1)),
+  plate: INK_PLAN[index],
+  ink: LOGO_INKS[INK_PLAN[index]],
 }));
 
 /* Ink for each figure row, in the logo's process order. */
@@ -236,9 +232,10 @@ const HeroSection = () => {
         <strong>
           IN MOTION.
           {/* A pass of process ink across the outline each time the machine changes. */}
+          <i className="clean-ink-wash" key={`wash-${active}`} aria-hidden="true"><b /><b /><b /></i>
           <i className="clean-ink" key={`ink-${active}`} aria-hidden="true">
             {INK_LETTERS.map((letter, index) => (
-              <b key={index} data-ch={letter.ch} style={{ '--i': index, '--ink': letter.ink } as CSSProperties} />
+              <b key={index} data-ch={letter.ch} data-plate={letter.plate} style={{ '--i': index, '--ink': letter.ink } as CSSProperties} />
             ))}
           </i>
         </strong>
@@ -664,6 +661,32 @@ const HeroSection = () => {
           animation: clean-ink-take 3.6s cubic-bezier(.22,.8,.3,1) both;
           animation-delay: calc(.25s + var(--i) * 75ms);
         }
+        /* Black ink on a dark page keeps a fine light edge so it still reads as ink. */
+        .clean-ink > b[data-plate="k"]::before { -webkit-text-stroke: 1px rgba(232,237,245,.55); }
+
+        /* The light from each ink blooms behind its letters and blends into the
+           hero (screen mode mixes it with the background and the machine).
+           Black has no light of its own, so it casts none. */
+        .clean-ink-wash {
+          position: absolute; z-index: -1; left: -14%; right: -14%; top: -90%; bottom: -110%;
+          pointer-events: none; font-style: normal;
+        }
+        .clean-ink-wash > b {
+          position: absolute; top: 0; bottom: 0; width: 46%;
+          border-radius: 50%;
+          mix-blend-mode: screen; filter: blur(46px);
+          opacity: 0;
+          animation: clean-ink-wash 2.6s cubic-bezier(.3,.7,.3,1) both;
+        }
+        .clean-ink-wash > b:nth-child(1) { left: 0%;  background: radial-gradient(closest-side, rgba(0,174,239,.55), transparent); animation-delay: .3s; }
+        .clean-ink-wash > b:nth-child(2) { left: 27%; background: radial-gradient(closest-side, rgba(236,0,140,.5), transparent);  animation-delay: .52s; }
+        .clean-ink-wash > b:nth-child(3) { left: 50%; background: radial-gradient(closest-side, rgba(255,242,0,.38), transparent); animation-delay: .68s; }
+        @keyframes clean-ink-wash {
+          0%   { opacity: 0; transform: scale(.7); }
+          35%  { opacity: 1; transform: scale(1); }
+          100% { opacity: 0; transform: scale(1.15); }
+        }
+
         @keyframes clean-ink-take {
           0%   { opacity: 0; filter: blur(7px); transform: translateY(2px) scale(1.04); }
           16%  { opacity: 1; filter: blur(0);   transform: none; }
@@ -1107,7 +1130,7 @@ const HeroSection = () => {
           .clean-headline strong { font-size: clamp(43px, 14vw, 78px); }
           .clean-machine-stage { top:22%; width:124vw; height:33%; }
         }
-        @media (prefers-reduced-motion: reduce) { .clean-headline span,.clean-headline strong,.hero-bar__left h2,.hero-bar__right,.hero-plate > div,.clean-machine-stage,.clean-ink,.clean-machine-halo::after { animation:none; } .clean-ink { display:none; } }
+        @media (prefers-reduced-motion: reduce) { .clean-headline span,.clean-headline strong,.hero-bar__left h2,.hero-bar__right,.hero-plate > div,.clean-machine-stage,.clean-ink,.clean-machine-halo::after { animation:none; } .clean-ink, .clean-ink-wash { display:none; } }
       `}</style>
     </section>
   );
