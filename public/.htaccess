@@ -18,6 +18,11 @@
     Options -MultiViews
   </IfModule>
 
+  # One address for the whole site: www. redirects to the bare domain so
+  # search engines never see two copies of every page.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
   RewriteRule ^index\.html$ - [L]
 
   # Old address for the HPM page, kept so existing links and rankings carry over.
