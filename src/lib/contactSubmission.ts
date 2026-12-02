@@ -58,8 +58,11 @@ export async function submitContactInquiry(
     }),
   });
 
-  const result = await response.json().catch(() => null) as { success?: boolean; message?: string } | null;
-  if (!response.ok || result?.success === false) {
+  // FormSubmit answers success as the string "true"/"false", not a boolean. An
+  // unactivated inbox comes back 200 with success "false", which must not read
+  // as sent.
+  const result = await response.json().catch(() => null) as { success?: boolean | string; message?: string } | null;
+  if (!response.ok || String(result?.success) === 'false') {
     throw new Error(result?.message || `Submission failed (${response.status}).`);
   }
 

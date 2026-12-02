@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { companyInfo } from '@/data/products';
 
-const fallbackSocialHref = 'https://saienterprises.info/';
 const whatsappNumber = companyInfo.phones[0].replace(/\D/g, '');
 const whatsappMessage = 'Hi, I found your website and want to enquire about graphic machinery.';
 
@@ -14,28 +13,6 @@ const socialItems = [
     icon: (
       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
         <path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.7V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.2v2.3H8V14h2.4v8h3.1z" />
-      </svg>
-    ),
-  },
-  {
-    label: 'Instagram',
-    href: fallbackSocialHref,
-    background: 'linear-gradient(180deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%)',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
-        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-        <circle cx="12" cy="12" r="3.8" />
-        <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    label: 'LinkedIn',
-    href: fallbackSocialHref,
-    background: '#0A66C2',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-        <path d="M6.4 8.3a1.8 1.8 0 1 1 0-3.6 1.8 1.8 0 0 1 0 3.6zM4.9 19.3V9.8H8v9.5H4.9zm4.9 0V9.8h3v1.3h.1c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.1h-3.1v-4.5c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3v4.6H9.8z" />
       </svg>
     ),
   },
