@@ -2,6 +2,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { Link } from 'react-router-dom';
@@ -12,6 +13,8 @@ import hpmDigital from '@/assets/machine_png/Sai & HPM/HPM Digital Paper Cutter.
 import hpmThreeKnife from '@/assets/machine_png/Sai & HPM/Three Knife Trimmer.png';
 import hpmPileTurner from '@/assets/machine_png/Sai & HPM/Pile Turner.png';
 import hpmLogo from '@/assets/optimized/hpm-logo.webp';
+import badge24 from '@/assets/optimized/badge-24.webp';
+import badgeLargest from '@/assets/optimized/badge-largest.webp';
 import BrandImage from '@/components/BrandImage';
 import { getCatalogueDocument } from '@/data/catalogueDocuments';
 
@@ -23,7 +26,8 @@ type HeroMachine = {
   image: string;
   imageClass: string;
   productId: string;
-  specs: [string, string, string];
+  /** Figures from Sai's catalogue sheet for this machine, biggest first. */
+  figures: { value: string; label: string }[];
 };
 
 const machines: HeroMachine[] = [
@@ -35,7 +39,11 @@ const machines: HeroMachine[] = [
     image: hpmLane,
     imageClass: 'clean-machine--lane',
     productId: 'hpm-programmable-paper-cutter-system',
-    specs: ['Automated handling', 'Modular workflow', 'High-output line'],
+    figures: [
+      { value: '110 × 128 cm', label: 'max. loading size' },
+      { value: '160 cm', label: 'max. stacking height' },
+      { value: '350 kg', label: 'max. loading weight' },
+    ],
   },
   {
     eyebrow: 'Industrial programmable cutter',
@@ -45,7 +53,11 @@ const machines: HeroMachine[] = [
     image: hpm115,
     imageClass: 'clean-machine--115',
     productId: 'hpm-fully-automatic-paper-cutting-machine',
-    specs: ['16-inch touch control', 'Hydraulic clamp', 'Servo backgauge'],
+    figures: [
+      { value: '45–46 /min', label: 'max. cutting speed' },
+      { value: '40,000 N', label: 'max. clamp pressure' },
+      { value: '16-inch', label: 'touch-screen programming' },
+    ],
   },
   {
     eyebrow: 'Compact digital precision',
@@ -55,7 +67,11 @@ const machines: HeroMachine[] = [
     image: hpmDigital,
     imageClass: 'clean-machine--digital',
     productId: 'hpm-heavy-duty-digital-programmable-paper-cutter',
-    specs: ['670 mm format', 'Programmed cutting', 'Compact footprint'],
+    figures: [
+      { value: '670 mm', label: 'max. cutting width' },
+      { value: '86 mm', label: 'max. cutting height' },
+      { value: '20 /min', label: 'cutting speed' },
+    ],
   },
   {
     eyebrow: 'Book-block finishing',
@@ -65,7 +81,10 @@ const machines: HeroMachine[] = [
     image: hpmThreeKnife,
     imageClass: 'clean-machine--trimmer',
     productId: 'automatic-feeding-three-knife-trimmer',
-    specs: ['Three-edge trim', 'Automated cycle', 'Book production'],
+    figures: [
+      { value: '3 edges', label: 'trimmed square in one cycle' },
+      { value: 'Auto-feed', label: 'book blocks loaded automatically' },
+    ],
   },
   {
     eyebrow: 'Intelligent material handling',
@@ -75,19 +94,52 @@ const machines: HeroMachine[] = [
     image: hpmPileTurner,
     imageClass: 'clean-machine--turner',
     productId: 'pile-turner',
-    specs: ['Pile aeration', 'Stack alignment', 'Automated turning'],
+    figures: [
+      { value: '2,000 kg', label: 'max. layer weight' },
+      { value: '1200 × 900 mm', label: 'max. paper size' },
+      { value: '1600 mm', label: 'max. layer height' },
+    ],
   },
 ];
 
 const CYCLE_MS = 5600;
 
-/* What Sai stands behind, beside every machine on the hero. */
-const SAI_FACTS = [
-  { figure: '24+', text: 'years selling and servicing print machinery' },
-  { figure: '4,000+', text: 'machines installed on print floors' },
-  { figure: '2,000+', text: 'clients across India and East Africa' },
-  { figure: 'HPM', text: 'sole agent in India, with 490+ cutters placed' },
-];
+/* "IN MOTION." letter by letter, each in the logo's inks from cyan through
+   magenta to yellow. The letters are drawn from data attributes, so the
+   heading's real text stays a single, clean "PRECISION IN MOTION." */
+const INK_STOPS = [[0x00, 0xae, 0xef], [0xec, 0x00, 0x8c], [0xff, 0xf2, 0x00]];
+const inkAt = (t: number) => {
+  const span = t * (INK_STOPS.length - 1);
+  const from = INK_STOPS[Math.floor(span)];
+  const to = INK_STOPS[Math.min(Math.floor(span) + 1, INK_STOPS.length - 1)];
+  const k = span - Math.floor(span);
+  return `rgb(${from.map((c, i) => Math.round(c + (to[i] - c) * k)).join(',')})`;
+};
+const INK_LETTERS = [...'IN MOTION.'].map((ch, index, all) => ({
+  ch: ch === ' ' ? '\u00a0' : ch,
+  ink: inkAt(index / (all.length - 1)),
+}));
+
+/* Ink for each figure row, in the logo's process order. */
+const ROW_INKS = ['#00AEEF', '#EC008C', '#FFE600'];
+
+/* Counts a figure up once, the first time the hero is on screen. */
+const CountUp = ({ to, suffix = '' }: { to: number; suffix?: string }) => {
+  const [value, setValue] = useState(to);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / 1600, 1);
+      setValue(Math.round(to * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [to]);
+  return <>{value.toLocaleString('en-IN')}{suffix}</>;
+};
 
 const HeroSection = () => {
   const heroRef = useRef<HTMLElement>(null);
@@ -184,7 +236,11 @@ const HeroSection = () => {
         <strong>
           IN MOTION.
           {/* A pass of process ink across the outline each time the machine changes. */}
-          <i className="clean-ink" key={`ink-${active}`} data-text="IN MOTION." aria-hidden="true" />
+          <i className="clean-ink" key={`ink-${active}`} aria-hidden="true">
+            {INK_LETTERS.map((letter, index) => (
+              <b key={index} data-ch={letter.ch} style={{ '--i': index, '--ink': letter.ink } as CSSProperties} />
+            ))}
+          </i>
         </strong>
       </h1>
 
@@ -201,26 +257,29 @@ const HeroSection = () => {
       </div>
 
       {/* Either side of the machine: what this one does, and who stands behind it. */}
-      <aside className="hero-side hero-side--left" key={`features-${active}`} aria-label={`${current.title} features`}>
+      <aside className="hero-side hero-side--left" key={`figures-${active}`} aria-label={`${current.title} figures`}>
         <span className="hero-side__label">{current.eyebrow}</span>
-        <ul>
-          {current.specs.map((spec, index) => (
-            <li key={spec} style={{ animationDelay: `${120 + index * 90}ms` }}>
-              <span>{String(index + 1).padStart(2, '0')}</span>{spec}
-            </li>
-          ))}
-        </ul>
-      </aside>
-
-      <aside className="hero-side hero-side--right" aria-label="About Sai Enterprises">
-        <span className="hero-side__label">Why buy through Sai</span>
-        <dl>
-          {SAI_FACTS.map((fact) => (
-            <div key={fact.figure}>
-              <dt>{fact.figure}</dt>
-              <dd>{fact.text}</dd>
+        <dl className="hero-plate">
+          {current.figures.map((figure, index) => (
+            <div key={figure.label} style={{ animationDelay: `${140 + index * 110}ms`, '--ink': ROW_INKS[index % ROW_INKS.length] } as CSSProperties}>
+              <dt>{figure.value}</dt>
+              <dd>{figure.label}</dd>
             </div>
           ))}
+        </dl>
+        <span className="hero-side__source">From the HPM spec sheet</span>
+      </aside>
+
+      <aside className="hero-side hero-side--right" aria-label="Why buy through Sai">
+        <span className="hero-side__label">Why buy through Sai</span>
+        <div className="hero-proof__seals">
+          <img src={badge24} alt="24 years in graphic machinery" loading="lazy" decoding="async" />
+          <img src={badgeLargest} alt="India's largest paper cutter distributor" loading="lazy" decoding="async" />
+        </div>
+        <dl className="hero-proof">
+          <div><dt><CountUp to={4000} suffix="+" /></dt><dd>machines installed on print floors</dd></div>
+          <div><dt><CountUp to={2000} suffix="+" /></dt><dd>clients across India and East Africa</dd></div>
+          <div className="hero-proof__hpm"><dt><BrandImage src={hpmLogo} alt="HPM" /></dt><dd>sole agent in India, 490+ cutters placed</dd></div>
         </dl>
       </aside>
 
@@ -588,24 +647,28 @@ const HeroSection = () => {
           100% { opacity: 1; transform: translateX(-50%); filter: none; clip-path: inset(-50% -50% -50% -50%); }
         }
 
+        /* Ink taking to the type letter by letter, left to right as a roller
+           would lay it: each letter comes up soft, then settles sharp in the
+           logo's colours. The word holds, then lifts back to the outline. */
         .clean-ink {
           position: absolute; inset: 0; z-index: 3;
           font: inherit; font-style: normal; letter-spacing: inherit; white-space: nowrap;
           pointer-events: none;
-          animation: clean-ink-sweep 2.8s .15s cubic-bezier(.16,1,.3,1) both;
         }
-        .clean-ink::before {
-          content: attr(data-text);
-          color: transparent; -webkit-text-stroke: 0;
-          background: linear-gradient(90deg, #3FD0FF 0%, #00B7FF 22%, #FF2DB3 50%, #FF5FA2 64%, #FFF13A 100%);
-          -webkit-background-clip: text; background-clip: text;
-          filter: brightness(1.18) saturate(1.35) drop-shadow(0 0 18px rgba(255,45,179,.45)) drop-shadow(0 0 34px rgba(0,183,255,.35));
+        .clean-ink > b { font: inherit; letter-spacing: inherit; }
+        .clean-ink > b::before {
+          content: attr(data-ch);
+          /* The outline text above uses a transparent fill; the ink sets its own. */
+          color: var(--ink); -webkit-text-fill-color: var(--ink); -webkit-text-stroke: 0;
+          display: inline-block; opacity: 0;
+          animation: clean-ink-take 3.6s cubic-bezier(.22,.8,.3,1) both;
+          animation-delay: calc(.25s + var(--i) * 75ms);
         }
-        @keyframes clean-ink-sweep {
-          0% { clip-path: inset(0 100% 0 0); opacity: 1; }
-          35% { clip-path: inset(0 0 0 0); opacity: 1; }
-          70% { clip-path: inset(0 0 0 0); opacity: 1; }
-          100% { clip-path: inset(0 0 0 100%); opacity: .2; }
+        @keyframes clean-ink-take {
+          0%   { opacity: 0; filter: blur(7px); transform: translateY(2px) scale(1.04); }
+          16%  { opacity: 1; filter: blur(0);   transform: none; }
+          72%  { opacity: 1; filter: blur(0);   transform: none; }
+          100% { opacity: 0; filter: blur(2px); transform: none; }
         }
 
         .clean-machine-halo::after {
@@ -984,24 +1047,43 @@ const HeroSection = () => {
         .hero-side { position: absolute; z-index: 5; top: 41%; width: var(--side-w); }
         .hero-side--left { left: clamp(25px,4.5vw,70px); }
         .hero-side--right { right: clamp(25px,4.5vw,70px); text-align: right; }
-        .hero-side__label { display: block; margin-bottom: 14px; color: #8cc6ff; font: 600 10.5px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
-        .hero-side ul { margin: 0; padding: 0; list-style: none; }
-        .hero-side li {
-          display: flex; align-items: baseline; gap: 12px; padding: 11px 0;
-          border-top: 1px solid rgba(160,202,248,.14);
-          color: #eef5fd; font: 500 15px/1.3 var(--font-display); letter-spacing: -.01em;
+        .hero-side__label { display: block; margin-bottom: 16px; color: #8cc6ff; font: 600 10.5px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+        .hero-side--left .hero-side__label { max-width: 210px; }
+
+        /* Left: the machine's data plate */
+        .hero-plate { margin: 0; display: grid; gap: 4px; }
+        .hero-plate > div {
+          position: relative; padding: 8px 0 8px 16px;
           animation: hero-bar-in .55s cubic-bezier(.16,1,.3,1) both;
         }
-        .hero-side li:last-child { border-bottom: 1px solid rgba(160,202,248,.14); }
-        .hero-side li span { flex: none; color: rgba(140,198,255,.6); font: 600 10px/1 var(--font-mono); }
-        .hero-side dl { margin: 0; }
-        .hero-side dl > div { padding: 10px 0; border-top: 1px solid rgba(160,202,248,.14); }
-        .hero-side dl > div:last-child { border-bottom: 1px solid rgba(160,202,248,.14); }
-        .hero-side dt { color: #fff; font: 600 22px/1 var(--font-display); letter-spacing: -.035em; }
-        .hero-side dd { margin: 4px 0 0; color: rgba(214,229,246,.66); font-size: 12px; line-height: 1.4; }
+        .hero-plate > div::before {
+          content: ''; position: absolute; left: 0; top: 13px; bottom: 13px; width: 3px; border-radius: 2px;
+          background: var(--ink); box-shadow: 0 0 12px var(--ink);
+        }
+        .hero-plate dt { color: #fff; font: 600 clamp(22px, 1.9vw, 30px)/1.05 var(--font-display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .hero-plate dd { margin: 5px 0 0; color: rgba(214,229,246,.62); font-size: 12.5px; line-height: 1.35; }
+        .hero-side__source { display: block; margin-top: 14px; color: rgba(160,190,222,.45); font: 500 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+
+        /* Right: proof, with Sai's own seals */
+        .hero-proof__seals { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+        .hero-proof__seals img { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); transition: transform .3s cubic-bezier(.16,1,.3,1); }
+        .hero-proof__seals img:hover { transform: rotate(-8deg) scale(1.06); }
+        .hero-proof { margin: 0; display: grid; gap: 2px; }
+        .hero-proof > div { padding: 8px 0; border-top: 1px solid rgba(160,202,248,.12); }
+        .hero-proof dt { color: #fff; font: 600 clamp(22px, 1.85vw, 30px)/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+        .hero-proof dd { margin: 5px 0 0; color: rgba(214,229,246,.62); font-size: 12.5px; line-height: 1.35; }
+        .hero-proof__hpm dt img { height: 34px; width: auto; margin-left: auto; display: block; filter: brightness(1.15); }
 
         @media (max-width: 1000px) {
           .hero-bar { grid-template-columns: 1fr; gap: 14px; }
+        }
+        /* Shorter laptop screens: the seals step aside so the columns never
+           reach the bar at the bottom. */
+        @media (max-height: 820px) {
+          .hero-proof__seals { display: none; }
+          .hero-side { top: 39%; }
+          .hero-plate > div, .hero-proof > div { padding: 6px 0 6px 16px; }
+          .hero-proof > div { padding: 6px 0; }
         }
         /* With the sides showing, the machine keeps to the space between them. */
         .clean-hero { --side-w: clamp(180px, 15vw, 230px); --side-edge: clamp(25px, 4.5vw, 70px); }
@@ -1025,7 +1107,7 @@ const HeroSection = () => {
           .clean-headline strong { font-size: clamp(43px, 14vw, 78px); }
           .clean-machine-stage { top:22%; width:124vw; height:33%; }
         }
-        @media (prefers-reduced-motion: reduce) { .clean-headline span,.clean-headline strong,.hero-bar__left h2,.hero-bar__right,.hero-side li,.clean-machine-stage,.clean-ink,.clean-machine-halo::after { animation:none; } .clean-ink { display:none; } }
+        @media (prefers-reduced-motion: reduce) { .clean-headline span,.clean-headline strong,.hero-bar__left h2,.hero-bar__right,.hero-plate > div,.clean-machine-stage,.clean-ink,.clean-machine-halo::after { animation:none; } .clean-ink { display:none; } }
       `}</style>
     </section>
   );
